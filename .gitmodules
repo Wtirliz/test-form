@@ -1,0 +1,3 @@
+[submodule "deploy-scripts-hestia"]
+	path = deploy-scripts-hestia
+	url = git@bitbucket.org:wpwpbz/deploy-scripts-hestia.git

@@ -1,0 +1,52 @@
+image: atlassian/default-image:2
+
+pipelines:
+  branches:
+    feature/*:
+      - step:
+          name: Deploy to feature branch
+          deployment: staging-feature
+          script:
+            - git submodule update --init --recursive --remote deploy-scripts-hestia
+            - envsubst '$BITBUCKET_BRANCH $DOMAIN_PREFIX $DOMAIN_SUFFIX $SSH_USER $SSH_PASSWORD $BITBUCKET_REPO_FULL_NAME $SLACK_URL' < deploy-scripts-hestia/deploy.sh > deploy-out.sh
+
+            - pipe: atlassian/ssh-run:0.3.0
+              variables:
+                  SSH_USER: root
+                  SERVER: $SSH_HOST
+                  MODE: 'script'
+                  COMMAND: 'deploy-out.sh'
+                  ENV_VARS: >-
+                    BRANCH=${BITBUCKET_BRANCH}
+    development:
+      - step:
+          name: Deploy to feature branch
+          deployment: staging-feature
+          script:
+            - git submodule update --init --recursive --remote deploy-scripts-hestia
+            - envsubst '$BITBUCKET_BRANCH $DOMAIN_PREFIX $DOMAIN_SUFFIX $SSH_USER $SSH_PASSWORD $BITBUCKET_REPO_FULL_NAME $SLACK_URL' < deploy-scripts-hestia/deploy.sh > deploy-out.sh
+
+            - pipe: atlassian/ssh-run:0.3.0
+              variables:
+                  SSH_USER: root
+                  SERVER: $SSH_HOST
+                  MODE: 'script'
+                  COMMAND: 'deploy-out.sh'
+                  ENV_VARS: >-
+                    BRANCH=${BITBUCKET_BRANCH}
+    master:
+      - step:
+          name: Deploy to feature branch
+          deployment: staging-feature
+          script:
+            - git submodule update --init --recursive --remote deploy-scripts-hestia
+            - envsubst '$BITBUCKET_BRANCH $DOMAIN_PREFIX $DOMAIN_SUFFIX $SSH_USER $SSH_PASSWORD $BITBUCKET_REPO_FULL_NAME $SLACK_URL' < deploy-scripts-hestia/deploy.sh > deploy-out.sh
+
+            - pipe: atlassian/ssh-run:0.3.0
+              variables:
+                  SSH_USER: root
+                  SERVER: $SSH_HOST
+                  MODE: 'script'
+                  COMMAND: 'deploy-out.sh'
+                  ENV_VARS: >-
+                    BRANCH=${BITBUCKET_BRANCH}                                            

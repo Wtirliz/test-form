@@ -1,0 +1,36 @@
+.idea
+beget.info
+wp-content/uploads/
+wp-content/cache/
+.well-known
+_fnd2
+.cache
+wp-content/ewww
+wp-content/logs
+wp-content/upgrade
+wp-content/w3tc-config
+wp-content/smush-webp
+wp-content/uploads-webpc
+wp-content/wp-rocket-config
+wp-content/backups-dup-lite
+wp-content/backups-dup
+wp-content/ai1wm-backups
+wp-content/webp-express
+.ssh
+wp-config.php
+.bash_history
+.gitconfig
+.htaccess
+debug.log
+wp-content/updraft
+wp-content/wflogs
+wp-content/ewww
+*.log
+# Default ignored files
+/shelf/
+/workspace.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
