@@ -1,66 +1,80 @@
 /* ==========================================================================
    HEADER
    ========================================================================== */
-.test-block{
-  .row1920{
+.test-block {
+  .row1920 {
     display: flex;
+
     > * {
       width: 50%;
     }
   }
 }
+
 header {
   position: relative;
   z-index: 10;
   border-bottom: 1px solid #ebebeb;
   will-change: transform, opacity;
+
   .row {
     height: 120px;
     @include for-size(row) {
       height: 40px;
     }
   }
+
   #logo {
     opacity: 1;
     color: #181818;
+
     &:hover {
       opacity: .8;
     }
   }
 }
+
 /* ==========================================================================
    Main Navigation
    ========================================================================== */
 .main_nav {
   font-size: 0;
+
   * {
     line-height: 1;
   }
+
   a {
     display: block;
+
     &:hover {
       text-decoration: none;
     }
   }
+
   .level_a {
     position: relative;
+
     li {
       position: relative;
       z-index: 0;
       display: inline-block;
     }
+
     > li {
       > a {
         font-size: 14px;
         padding: 5px 20px;
         color: #181818;
       }
+
       &.current-menu-item,
       &:hover {
         > a {
           color: $a;
         }
       }
+
       &.menu-item-has-children {
         &:before {
           position: absolute;
@@ -71,12 +85,14 @@ header {
           height: 52px;
           content: '';
         }
+
         &:hover {
           > .sub-menu {
             display: block;
           }
         }
       }
+
       > .sub-menu {
         position: absolute;
         z-index: 100;
@@ -87,19 +103,23 @@ header {
         border-top: 3px solid lighten($menu, 10%);
         border-bottom: 3px solid lighten($menu, 10%);
         background: $menu;
+
         .sub-menu {
           display: block;
           padding-left: 10px;
         }
+
         li {
           display: block;
           list-style-type: none;
         }
+
         a {
           font-size: 13px;
           line-height: 1.3;
           padding: 3px 15px;
           color: #ffffff;
+
           &:hover {
             text-decoration: none;
             background: lighten($menu, 20%);
@@ -118,4 +138,529 @@ footer {
   padding: 20px 0;
   background: #212122;
   color: #ffffff;
+}
+
+/* ==========================================================================
+   Title-page section
+   ========================================================================== */
+.title-page-section {
+  margin: 200px 0;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 80px 0;
+  }
+  @include for-size($xs) {
+    margin: 60px 0 40px;
+  }
+
+  .row1286 {
+    width: 1286px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+
+    .title-page-wrapper {
+      h1 {
+        font-weight: 400;
+        font-size: 80px;
+        line-height: 100%;
+        letter-spacing: -0.01em;
+        color: #171717;
+        padding-bottom: 40px;
+        @include for-size($row) {
+          font-size: 60px;
+        }
+        @include for-size($sm) {
+          font-size: 50px;
+        }
+        @include for-size($xs) {
+          font-size: 40px;
+        }
+      }
+
+      .description {
+        font-weight: 400;
+        font-size: 20px;
+        max-width: 718px;
+        @include for-size($row) {
+          font-size: 18px;
+        }
+        @include for-size($xs) {
+          font-size: 16px;
+        }
+
+        &.black {
+          color: #171717;
+        }
+
+        &.gray {
+          color: #a9a9a9;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Banner full section
+   ========================================================================== */
+.banner-full-section {
+  border-radius: 0 200px 0 0;
+  background: #def6e9;
+  overflow: hidden;
+  position: relative;
+  margin: 200px 0;
+  @include for-size($row) {
+    border-radius: 0 160px 0 0;
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    border-radius: 0 130px 0 0;
+    margin: 80px 0;
+  }
+  @include for-size($xs) {
+    border-radius: 0 100px 0 0;
+    margin: 40px 0 80px;
+  }
+
+  .row-full {
+    .banner-full-wrapper {
+      .image-bg {
+        width: 100vw;
+        height: 46.4vw;
+        object-fit: cover;
+        @include for-size($row) {
+          height: 55.6vh;
+        }
+      }
+      .video-bg {
+        width: 100vw;
+        height: 46.4vw;
+        object-fit: cover;
+        @include for-size($row) {
+          height: 55.6vh;
+        }
+      }
+
+      .description-section {
+        position: absolute;
+        left: 50%;
+        bottom: 60px;
+        font-weight: 500;
+        font-size: 20px;
+        line-height: 99%;
+        letter-spacing: -0.02em;
+        color: #efe464;
+        text-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.19);
+        transform: translate(-50%, 0);
+        font-family: $font;
+        @include for-size($row) {
+          font-size: 18px;
+          bottom: 50px;
+        }
+        @include for-size($xs) {
+          font-size: 16px;
+          bottom: 40px;
+        }
+        @include for-size($xs) {
+          font-size: 14px;
+          bottom: 30px;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Title two color section
+   ========================================================================== */
+.title-two-color-section {
+  margin: 200px 0;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 80px 0;
+  }
+
+  .row1156 {
+    width: 1156px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+  }
+
+  .title-two-color-wrapper {
+    text-align: center;
+    @include for-size($xs) {
+      margin: 0 auto;
+      width: 82.3%;
+    }
+
+    .title-color {
+      font-weight: 400;
+      font-size: 60px;
+      line-height: 100%;
+      @include for-size($row) {
+        font-size: 50px;
+      }
+      @include for-size($sm) {
+        font-size: 40px;
+      }
+      @include for-size($xs) {
+        font-size: 36px;
+      }
+
+      &.black {
+        color: #171717;
+      }
+
+      &.gray {
+        color: #a9a9a9;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Image and info section
+   ========================================================================== */
+.image-and-info-section {
+  margin: 100px 0;
+  overflow: hidden;
+  .row1548 {
+    width: 1548px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+    .image-and-info-wrapper {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      @include for-size($sm){
+      flex-direction: column;
+      }
+      .media-block {
+        max-width: 829px;
+        width: 53.55%;
+        margin-right: 65px;
+        border-radius: 0 117px 0 0;
+        overflow: hidden;
+        transition: 0.3s all ease;
+        @include for-size(1728px){
+          margin-right: 3.76vw;
+        }
+        @include for-size($sm){
+          border-radius: 0 60px 0 0;
+          max-width: 100%;
+          width: 100%;
+        }
+        &:hover {
+          border-radius: 0;
+        }
+        .image-bg {
+          width: 100%;
+          max-height: 714px;
+          height: 42vw;
+          object-fit: cover;
+          @include for-size($sm) {
+            height: 55.6vh;
+          }
+          @include for-size($xs) {
+            min-height: 383px;
+            height: 46vh;
+          }
+        }
+        .video-bg {
+          width: 100%;
+          max-height: 714px;
+          height: 42vw;
+          object-fit: cover;
+          @include for-size($sm) {
+            height: 55.6vh;
+          }
+          @include for-size($xs) {
+            min-height: 383px;
+            height: 46vh;
+          }
+        }
+      }
+      .info-block {
+        max-width: 568px;
+        width: 36.69%;
+        margin-right: 65px;
+        padding-top: 60px;
+        @include for-size(1728px){
+          margin-right: 3.76vw;
+        }
+        @include for-size($sm){
+          max-width: 100%;
+          width: 100%;
+          padding-top: 20px;
+        }
+        .sub-heading {
+          font-weight: 700;
+          font-size: 16px;
+          color: #171717;
+          margin-bottom: 10px;
+        }
+        h3 {
+          font-weight: 400;
+          font-size: 40px;
+          line-height: 99%;
+          color: #171717;
+          margin-bottom: 20px;
+          @include for-size($row){
+            font-size: 34px;
+          }
+          @include for-size($xs){
+            font-size: 30px;
+          }
+        }
+        .wys {
+          margin-bottom: 20px;
+          p {
+            font-weight: 400;
+            font-size: 16px;
+            color: #171717;
+            &:last-child {
+              padding-bottom: 0;
+            }
+            @include for-size($xs){
+              font-size: 14px;
+            }
+          }
+        }
+        .btn-arrow {
+          font-weight: 700;
+          font-size: 14px;
+          line-height: 100%;
+          color: #a9a9a9;
+          position: relative;
+          padding-right: 16px;
+          &:before {
+            position: absolute;
+            top: 50%;
+            transform: translate(0, -50%);
+            right: 0;
+            content: '';
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            width: 7px;
+            height: 12px;
+            background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%23A9A9A9'/%3E%3C/svg%3E%0A");
+          }
+          &:hover {
+            padding-right: 26px;
+            text-decoration: none;
+          }
+        }
+        &.small-title {
+          h3 {
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 100%;
+            letter-spacing: 0.01em;
+            margin-bottom: 10px;
+          }
+          .wys {
+            p {
+              font-size: 14px;
+              line-height: 120%;
+            }
+          }
+        }
+      }
+      &.right {
+        flex-direction: row-reverse;
+        @include for-size($sm){
+          flex-direction: column;
+        }
+        .media-block {
+          margin-right: 0!important;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Big image section
+   ========================================================================== */
+.big-image-section {
+  margin: 100px 0;
+  overflow: hidden;
+  .row-full {
+    .big-image-wrapper {
+      position: relative;
+      .image-bg {
+        width: 100vw;
+        height: 52.8vw;
+        object-fit: cover;
+        @include for-size($row) {
+          height: 55.6vh;
+        }
+        @include for-size($sm){
+          height: 70.2vh;
+        }
+        @include for-size($xs){
+          height: 81.2vh;
+        }
+      }
+      .video-bg {
+        width: 100vw;
+        height: 52.8vw;
+        object-fit: cover;
+        @include for-size($row) {
+          height: 55.6vh;
+        }
+        @include for-size($sm){
+          height: 70.2vh;
+        }
+        @include for-size($xs){
+          height: 81.2vh;
+        }
+      }
+      .info-block {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        backdrop-filter: blur(40px);
+        background: rgba(181, 181, 181, 0.5);
+        border-radius: 0 20px 0 0;
+        padding: 20px;
+        max-width: 518px;
+        width: 90%;
+        @include for-size($xs){
+        top: unset;
+          bottom: 30px;
+          transform: translate(-50%, 0);
+          border-radius: 0 35px 0 0;
+        }
+        h3 {
+          color: #fff;
+          font-weight: 700;
+          font-size: 20px;
+          line-height: 100%;
+          padding-bottom: 10px;
+        }
+        .wys {
+          color: #fff;
+          margin-bottom: 27px;
+          p {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 120%;
+            &:last-child {
+              padding-bottom: 0;
+            }
+          }
+        }
+        .btn-arrow {
+          font-weight: 700;
+          font-size: 14px;
+          line-height: 100%;
+          color: #35a8f3;
+          position: relative;
+          padding-right: 16px;
+          &:before {
+            position: absolute;
+            top: 50%;
+            transform: translate(0, -50%);
+            right: 0;
+            content: '';
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            width: 7px;
+            height: 12px;
+            background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%2335A8F3' /%3E%3C/svg%3E");          }
+          &:hover {
+            padding-right: 26px;
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Title and button section
+   ========================================================================== */
+.title-and-button-section {
+  margin: 200px 0;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 80px 0;
+  }
+  .row1548 {
+    width: 1548px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+    .title-and-button-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      .title-big {
+        font-weight: 400;
+        font-size: 80px;
+        line-height: 100%;
+        letter-spacing: -0.01em;
+        text-align: center;
+        color: #171717;
+        padding-bottom: 40px;
+        @include for-size($row) {
+          font-size: 60px;
+        }
+        @include for-size($sm) {
+          font-size: 50px;
+        }
+        @include for-size($xs) {
+          padding-bottom: 20px;
+          font-size: 30px;
+        }
+      }
+      .btn-pink {
+        border-radius: 40px;
+        padding: 16px 33px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffe4f2;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 100%;
+        color: #171717;
+        @include for-size($sm){
+          padding: 22px 35px;
+          font-size: 14px;
+        }
+        @include for-size($xs){
+          padding: 22px 35px;
+          font-size: 12px;
+        }
+        &:hover {
+          border-radius: 0;
+          text-decoration: none;
+        }
+      }
+    }
+  }
 }
