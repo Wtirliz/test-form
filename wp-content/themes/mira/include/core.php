@@ -51,7 +51,11 @@ function my_acf_block_render_assets() {
     wp_enqueue_style( 'main_acf', get_template_directory_uri() . '/assets/scss/main.css', '', '1.0' );
     wp_enqueue_style( 'main_acf_admin', get_template_directory_uri() . '/assets/scss/admin-blocks.css', '', '1.0' );
 }
-
+add_action('admin_enqueue_scripts', 'load_admin_styles');
+function load_admin_styles()
+{
+    wp_enqueue_style('main_acf_admin', get_template_directory_uri() . '/assets/scss/admin-blocks.css', '', '1.0');
+}
 
 /* Register multiple widgets
    ========================================================================== */

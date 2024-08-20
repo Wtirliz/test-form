@@ -13,12 +13,21 @@ $b: #f1b820;
 $link: $a;
 // button color
 $btn: #3b5993;
-
 $border: #cccccc;
-$text: #333333;
+$text: #171717;
 $menu: $a;
 
-$inputH: 40px;
+$white: #ffffff;
+$light_gray: #F1F1F1;
+$dark_gray: #A9A9A9;
+$dark: #171717;
+$green: #02CA82;
+$light_pink: #FFE4F2;
+$gold: #EFE464;
+$blue: #35A8F3;
+$dark_gold: #A4A82A;
+
+$inputH: 33px;
 
 //social media color
 $facebook: #3b5993;
@@ -35,7 +44,16 @@ $yelp: #d32323;
    ========================================================================== */
 //custom icon fonts
 // @include declare-font('font-name', 'font-layout', font-weight, font-style);
-$font: 'font_regular', Helvetica, Arial, sans-serif;
+$font: 'Store Norske Skandia', sans-serif;
+@include declare-font('Store Norske Skandia', 'SkandiaSN-Regular', 400, normal);
+@include declare-font('Store Norske Skandia', 'SkandiaSN-Bold', bold, normal);
+@include declare-font('Store Norske Skandia', 'SkandiaSN-Italic', 400, italic);
+$font_second: 'Store Norske Tango', sans-serif;
+@include declare-font('Store Norske Tango', 'TangoSN-Regular', 400, normal);
+@include declare-font('Store Norske Tango', 'TangoSN-Bold', bold, normal);
+@include declare-font('Store Norske Tango', 'TangoSN-BoldTi', bold, italic);
+$font_third: 'Store Norske Tango Ti', sans-serif;
+@include declare-font('Store Norske Tango Ti', 'TangoSN-RegularTi', 400, italic);
 /* MAIN  FILES
    ========================================================================== */
 @import 'components/reset';
@@ -47,3 +65,4 @@ $font: 'font_regular', Helvetica, Arial, sans-serif;
 @import 'components/global';
 // style for custom page
 @import 'components/pages';
+@import 'components/default';

@@ -12,6 +12,7 @@ require_once 'include/acf/acf-settings.php';
 require_once 'include/gutenberg.php';
 //require_once 'include/woocommerce.php';
 // require_once('include/cpt.php');
+require_once('include/gutenberg.php');
 
 //update image  size
 // add_image_size( '2048x2048_cropped', '2048', '2048', true );
@@ -106,35 +107,4 @@ function my_acf_admin_head() {
     <?php
 }
 add_action('acf/input/admin_head', 'my_acf_admin_head');
-
-// check function exists
-if( function_exists('acf_register_block') ) {
-
-    // register a testimonial block
-    acf_register_block(array(
-        'name'              => 'test', // Name/key block
-        'title'             => __('Test WPWP'),
-        'description'       => __('A custom test block.'),
-        'render_callback'   => 'my_acf_block_render_callback',
-        'render_template'   => 'my_acf_block_render_callback',
-        'enqueue_assets'   => 'my_acf_block_render_assets',
-        'category'          => 'formatting',
-        'icon'              => 'admin-comments', // icon in Gutenberg
-        'keywords'          => array( 'test', 'test2' ),
-    ));
-
-    // register home first block
-    acf_register_block(array(
-        'name'              => 'information-wpwp', // Name/key block
-        'title'             => __('Information Block'),
-        'description'       => __('Information about of war'),
-        'render_callback'   => 'my_acf_block_render_callback',
-        'render_template'   => 'my_acf_block_render_callback',
-        'enqueue_assets'   => 'my_acf_block_render_assets',
-        'category'          => 'formatting',
-        'icon'              => 'chart-bar', // icon in Gutenberg
-        'keywords'          => array( 'war', 'test2', 'test2' ),
-    ));
-
-}
 
