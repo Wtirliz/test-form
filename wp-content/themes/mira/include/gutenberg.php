@@ -9,13 +9,13 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'core/heading',
         'core/list',
         'core/list-item',
-        'core/quote',
         'acf/title-page-section',
         'acf/banner-section-about-us',
         'acf/title-two-color-section',
         'acf/media-and-info-section',
         'acf/fullscreen-image-transparent-text-block',
-        'acf/title-and-button-section'
+        'acf/title-and-button-section',
+        'acf/text-block'
     );
 
         return $default_allowed_blocks;
@@ -85,7 +85,7 @@ if( function_exists('acf_register_block') ) {
         'supports' => array(
             'anchor' => true
         ),
-        'icon' => 'editor-textcolor',
+        'icon' => 'index-card',
         'keywords' => array('Block', 'section', 'block', 'media', 'image', 'video', 'text', 'info'),
     ));
 
@@ -101,7 +101,7 @@ if( function_exists('acf_register_block') ) {
         'supports' => array(
             'anchor' => true
         ),
-        'icon' => 'editor-textcolor',
+        'icon' => 'cover-image',
         'keywords' => array('Block', 'section', 'block', 'media', 'image', 'video', 'text', 'info'),
     ));
 
@@ -117,7 +117,20 @@ if( function_exists('acf_register_block') ) {
         'supports' => array(
             'anchor' => true
         ),
-        'icon' => 'editor-textcolor',
+        'icon' => 'editor-paste-text',
         'keywords' => array('Block', 'section', 'block', 'heading', 'title', 'button', 'text'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'text-block',
+        'title' => __('Text block'),
+        'mode' => 'edit',
+        'description' => __('Text block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'custom-blocks',
+        'icon' => 'superhero-alt',
+        'keywords' => array('text', 'block'),
     ));
 }
