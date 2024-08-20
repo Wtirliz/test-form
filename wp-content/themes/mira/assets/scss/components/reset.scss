@@ -99,18 +99,36 @@ table {
    ========================================================================== */
 h1, h2, h3, h4, h5, h6 {
   font-weight: 400;
+  font-style: normal;
 }
 
 h1 {
-
+  font-family: $font_second;
+  font-size: 80px;
+  line-height: 100%;
+  letter-spacing: -0.01em;
+  @include for-size (576px) {
+    font-size: 40px;
+  }
 }
 
 h2 {
-
+  font-family: $font_second;
+  font-size: 60px;
+  line-height: 99%;
+  letter-spacing: -0.02em;
+  @include for-size (576px) {
+    font-size: 36px;
+  }
 }
 
 h3 {
-
+  font-family: $font_second;
+  font-size: 30px;
+  line-height: 126%;
+  @include for-size (576px) {
+    font-size: 24px;
+  }
 }
 
 h4 {
@@ -119,8 +137,20 @@ h4 {
 
 p {
   padding-bottom: 20px;
-  line-height: 1.5;
+  line-height: 1.25;
+  &:last-child {
+    padding-bottom: 0;
+  }
 }
+.large-number{
+  font-size: 60px;
+  line-height: 107%;
+  @include for-size (576px) {
+    font-size: 40px;
+    line-height: 160px;
+ }
+}
+
 a {
   color: $link;
   outline: 0;
@@ -128,7 +158,6 @@ a {
   @include transition();
   &:hover {
     outline: 0;
-    text-decoration: underline;
   }
 }
 img {
@@ -158,5 +187,77 @@ i {
   }
   ::-webkit-scrollbar-thumb:hover {
     background: darken($a, 5%);
+  }
+}
+
+.btn-global {
+  cursor: pointer;
+  user-select: none;
+  will-change: transform;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1;
+  font-weight: bold;
+  border-radius: 40px;
+  color: $dark;
+  background-color: $green;
+  &:hover {
+    border-radius: 5px;
+    text-decoration: none;
+  }
+  &.big {
+    padding: 16px 40px;
+    font-size: 16px;
+  }
+  &.small {
+    padding: 9px 31px;
+    font-size: 14px;
+  }
+}
+.link {
+  color: $blue;
+  position: relative;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  @media screen and (max-width: 576px) {
+    font-size: 13px;
+  }
+  &:after {
+    content: '';
+    position: absolute;
+    right: -16px;
+    top: 3px;
+    display: block;
+    width: 6.5px;
+    height: 11.2px;
+    transition: all 0.3s ease;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62541L1.25225 11.6353L0 10.383L4.38375 5.99928L0 1.61553L1.25225 0.363281L6.26212 5.37316C6.42815 5.53923 6.52142 5.76445 6.52142 5.99928C6.52142 6.23411 6.42815 6.45933 6.26212 6.62541Z' fill='%2335A8F3'/%3E%3C/svg%3E%0A");
+    @media screen and (max-width: 576px) {
+      top: 2px;
+      width: 6px;
+      height: 10.5px;
+    }
+  }
+  &:hover {
+    color: #1D93E0;
+    &:after {
+      right: -26px;
+      background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62931L1.25225 11.6392L0 10.3869L4.38375 6.00319L0 1.61944L1.25225 0.367188L6.26212 5.37706C6.42815 5.54314 6.52142 5.76836 6.52142 6.00319C6.52142 6.23802 6.42815 6.46324 6.26212 6.62931Z' fill='%231D93E0'/%3E%3C/svg%3E%0A");
+    }
+  }
+}
+
+.row634 {
+  width: 634px;
+  max-width: 96%;
+  margin: 0 auto;
+  @media screen and (max-width: 576px) {
+    max-width: 89.84%;
   }
 }

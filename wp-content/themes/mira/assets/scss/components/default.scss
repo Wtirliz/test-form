@@ -1,0 +1,115 @@
+.error-page {
+  main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    article {
+      max-width: 521px;
+      width: 96%;
+      margin: 0 auto;
+      text-align: center;
+      @media screen and (max-width: 576px) {
+        width: 89.84%;
+      }
+      h1 {
+        font-size: 40px;
+        line-height: 100%;
+        letter-spacing: -0.01em;
+        margin-bottom: 20px;
+        @media screen and (max-width: 576px) {
+          font-size: 30px;
+          width: 75%;
+          margin: 0 auto 20px auto;
+        }
+      }
+      p {
+        font-size: 20px;
+        @media screen and (max-width: 576px) {
+          font-size: 16px;
+        }
+      }
+      a {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 100%;
+        color: $dark_gray;
+        position: relative;
+        @media screen and (max-width: 576px) {
+          font-size: 13px;
+        }
+        &:before {
+          content: '';
+          width: 6.5px;
+          height: 11.2px;
+          display: block;
+          position: absolute;
+          left: -16px;
+          top: 3px;
+          transition: all 0.3s ease;
+          background-repeat: no-repeat;
+          background-size: contain;
+          background-position: center;
+          background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.498619 6.89152L5.50849 11.9014L6.76074 10.6491L2.37699 6.26539L6.76074 1.88164L5.50849 0.629395L0.498619 5.63927C0.332593 5.80535 0.239326 6.03056 0.239326 6.26539C0.239326 6.50023 0.332593 6.72544 0.498619 6.89152Z' fill='%23A9A9A9'/%3E%3C/svg%3E%0A");
+          @media screen and (max-width: 576px) {
+            width: 6px;
+            height: 10.5px;
+            top: 2px;
+          }
+        }
+        &:hover:before {
+          left: -26px;
+        }
+      }
+    }
+  }
+}
+
+.text-block {
+  margin: 220px 0;
+  @media screen and (max-width: 576px) {
+    margin: 100px 0;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    @media screen and (max-width: 576px) {
+      font-size: 16px;
+    }
+  }
+  h2, h3, h4, h5 {
+    font-size: 20px;
+    text-align: center;
+    width: 92%;
+    margin: 0 auto 20px auto;
+    @media screen and (max-width: 576px) {
+      text-align: left;
+      width: 100%;
+      font-size: 14px;
+    }
+  }
+  p:first-of-type {
+    margin-top: 100px;
+    @media screen and (max-width: 576px) {
+      margin-top: 70px;
+    }
+  }
+  p, ul, ol {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 130%;
+    color: #000000;
+    padding-bottom: 15px;
+    &.empty_paragraph {
+      font-size: 0;
+    }
+    a {
+      font-size: inherit;
+      color: $blue;
+    }
+  }
+}
