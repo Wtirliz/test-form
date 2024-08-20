@@ -1,0 +1,123 @@
+<?php
+//Remove custom gutenberg blocks
+add_filter('allowed_block_types', 'custom_allowed_block_types', 10, 2);
+
+function custom_allowed_block_types($allowed_blocks, $post){
+
+    $default_allowed_blocks = array(
+        'core/paragraph',
+        'core/heading',
+        'core/list',
+        'core/list-item',
+        'core/quote',
+        'acf/title-page-section',
+        'acf/banner-section-about-us',
+        'acf/title-two-color-section',
+        'acf/media-and-info-section',
+        'acf/fullscreen-image-transparent-text-block',
+        'acf/title-and-button-section'
+    );
+
+        return $default_allowed_blocks;
+
+}
+
+// check function exists
+if( function_exists('acf_register_block') ) {
+
+    acf_register_block(array(
+        'name' => 'title-page-section',
+        'title' => __('Title page section'),
+        'mode' => 'edit',
+        'description' => __('Title and description section'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'welcome-view-site',
+        'keywords' => array('Block', 'section', 'block', 'banner', 'title'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'banner-section-about-us',
+        'title' => __('Banner section about-us'),
+        'mode' => 'edit',
+        'description' => __('Fullscreen image or video section about-us'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'superhero',
+        'keywords' => array('Block', 'section', 'block', 'banner', 'image', 'video'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'title-two-color-section',
+        'title' => __('Title two color section'),
+        'mode' => 'edit',
+        'description' => __('Title section with black and gray color'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'editor-textcolor',
+        'keywords' => array('Block', 'section', 'block', 'title', 'black', 'gray'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'media-and-info-section',
+        'title' => __('Media and info section'),
+        'mode' => 'edit',
+        'description' => __('Section with image or video and info'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'editor-textcolor',
+        'keywords' => array('Block', 'section', 'block', 'media', 'image', 'video', 'text', 'info'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'fullscreen-image-transparent-text-block',
+        'title' => __('Big image with transparent info block'),
+        'mode' => 'edit',
+        'description' => __('Full width image and transparent block with info'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'editor-textcolor',
+        'keywords' => array('Block', 'section', 'block', 'media', 'image', 'video', 'text', 'info'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'title-and-button-section',
+        'title' => __('Title and button section'),
+        'mode' => 'edit',
+        'description' => __('Big title and pink button'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'editor-textcolor',
+        'keywords' => array('Block', 'section', 'block', 'heading', 'title', 'button', 'text'),
+    ));
+}

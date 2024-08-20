@@ -9,6 +9,7 @@ require_once 'include/plugins/init.php';
 // Custom functionality
 require_once 'include/core.php';
 require_once 'include/acf/acf-settings.php';
+require_once 'include/gutenberg.php';
 //require_once 'include/woocommerce.php';
 // require_once('include/cpt.php');
 
