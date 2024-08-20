@@ -208,8 +208,12 @@ i {
     text-decoration: none;
   }
   &.big {
-    padding: 16px 40px;
+    padding: 16px 40.5px;
     font-size: 16px;
+    @media screen and (max-width: 576px) {
+      font-size: 14px;
+      padding: 14px 40.5px;
+    }
   }
   &.small {
     padding: 9px 31px;
