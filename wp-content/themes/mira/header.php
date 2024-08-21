@@ -14,25 +14,32 @@
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?> >
-<?php wp_body_open(); ?>
+<?php wp_body_open();
+$logo_image = get_field( 'logo_image', 'options' );
+$logo_text = get_field( 'logo_text', 'options' );
+?>
 <div id="wrap">
     <header class="header">
-        <div class="wrap flex v-center">
-            <a href="<?php echo site_url(); ?>/" id="logo">
-				<?php if ( get_field( 'logo', 'options' ) ): ?>
-                    <img src="<?php the_field( 'logo', 'options' ); ?>" alt="logo">
-				<?php endif; ?>
+        <div class="row1670 flex v-center">
+            <a href="<?php echo site_url(); ?>/" class="logo_image">
+                <?php if  ($logo_image) { ?>
+                    <img src="<?php echo $logo_image?>" alt="logo">
+                <?php }?>
             </a>
-            <nav class="main_nav  mobile_hide">
-				<?php
-				$main_nav = array(
-					'theme_location' => 'main_menu',
-					'menu'           => '',
-					'container'      => false,
-					'menu_class'     => 'level_a'
-				);
-				wp_nav_menu( $main_nav );
-				?>
-            </nav>
+            <a href="<?php echo site_url(); ?>/" class="logo_text">
+                <?php if  ($logo_text) { ?>
+                    <img src="<?php echo $logo_text?>" alt="logo">
+                <?php }?>
+            </a>
+            <div class="wrapper">
+                <div class="show-number">
+                    <span class="text">Call Now</span>
+                    <a class="num" href="#">801 - 505 5860</a>
+                </div>
+                <a href="#" class="burger desctop_hide">
+                    <span class="burger-icon "></span>
+                    <span class="burger-icon "></span>
+                </a>
+            </div>
         </div>
     </header>
