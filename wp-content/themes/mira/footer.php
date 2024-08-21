@@ -95,7 +95,7 @@ $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
                         </span>
                     <?php } ?>
                     <div class="form-subscribe">
-                        <?php echo do_shortcode('[mc4wp_form id=36]');?>
+                        <?php echo do_shortcode('[mc4wp_form id=66]');?>
                     </div>
                 </div>
             </div>
