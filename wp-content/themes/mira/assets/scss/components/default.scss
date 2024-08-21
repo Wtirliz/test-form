@@ -138,6 +138,7 @@
     font-size: 14px;
     background-color: $light_gray;
     border: none;
+    border-radius: 0 10px 0 0;
   }
 
   .wrap-btn {
@@ -167,6 +168,9 @@
       text-decoration: none !important;
       background-color: transparent;
       cursor: pointer;
+      &:hover {
+        color: $blue;
+      }
     }
   }
 }
