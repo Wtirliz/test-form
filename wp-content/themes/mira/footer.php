@@ -91,7 +91,7 @@ $form_subscribe = get_field( 'form_subscribe', 'options' );
                         <img src="<?php echo $image_menu?>" alt="logo">
                     <?php }?>
                     <?php if ($text_after_the_picture) { ?>
-                        <span>
+                        <span class="text">
                             <?php echo $text_after_the_picture; ?>
                         </span>
                     <?php } ?>

@@ -1389,7 +1389,7 @@ div.wpcf7 form.submitting .ajax-loader {
   -o-object-fit: cover;
      object-fit: cover;
 }
-.mobile_menu_container .bottom-content .image_with_input span {
+.mobile_menu_container .bottom-content .image_with_input span.text {
   font-style: normal;
   font-size: 14px;
   line-height: 93%;
@@ -2538,8 +2538,42 @@ footer {
   color: #35A8F3;
 }
 
+.form-subscribe {
+  position: relative;
+}
 .form-subscribe .mc4wp-form-fields {
   position: relative;
+}
+.form-subscribe .invalid .wpcf7-response-output {
+  display: none !important;
+}
+.form-subscribe .wpcf7 {
+  position: relative;
+}
+.form-subscribe .wpcf7 .wpcf7-form.sent .wpcf7-response-output {
+  display: block;
+  position: absolute;
+  font-size: 14px;
+  color: #02CA82;
+  left: 0;
+  border-radius: 0 10px 0 0;
+  height: 41px;
+  line-height: 41px;
+  text-align: start;
+  background: #F1F1F1;
+  top: 0;
+  padding: 0 0 0 17px;
+  margin: 0;
+  max-width: 100%;
+}
+.form-subscribe .wpcf7 .wpcf7-not-valid-tip {
+  font: 500 14px/1 "Store Norske Skandia", sans-serif;
+  left: 17px;
+  border-radius: 0 10px 0 0;
+  height: 41px;
+  line-height: 41px;
+  text-align: start;
+  background: #F1F1F1;
 }
 .form-subscribe form label {
   margin-bottom: 0;

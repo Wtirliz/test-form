@@ -23,6 +23,26 @@
             $(this).find('.text').hide();
             $(this).find('.num').show();
         });
+
+        //form
+        function contactFormEmptySpace() {
+            $('.wpcf7-form-control').each(function (index) {
+                $(this).on("input", function () {
+                    if ($(this).val().charAt(0) === ' ') {
+                        $(this).val('');
+                    }
+                });
+            });
+        }
+        contactFormEmptySpace();
+
+        document.addEventListener( 'wpcf7submit', function( event ) {
+            $(".wpcf7-not-valid-tip").remove();
+        }, false );
+
+        document.addEventListener( 'wpcf7mailsent', function( event ) {
+            $('.wpcf7-response-output').show();
+        }, false );
     });
 }(jQuery));
 
