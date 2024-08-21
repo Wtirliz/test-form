@@ -512,9 +512,13 @@ div.wpcf7 form.submitting .ajax-loader {
     //}
     .row1670 {
       display: flex;
+
     }
-    .left-content {
+    .left-content, .additional_link {
       width: calc(50% - 53px);
+      @media screen and (max-width: 1140px) {
+        display: none;
+      }
       a {
         margin-bottom: 10px;
         font-family: $font_second;
@@ -523,8 +527,16 @@ div.wpcf7 form.submitting .ajax-loader {
         font-size: 30px;
         line-height: 100%;
         color: $dark;
+        @media screen and (max-width: 620px) {
+          font-size: 20px;
+        }
         &:hover {
           color: $blue;
+        }
+        &:last-child {
+          @media screen and (max-width: 768px) {
+            margin-bottom: 0;
+          }
         }
       }
     }
@@ -539,8 +551,47 @@ div.wpcf7 form.submitting .ajax-loader {
       display: flex;
       align-items: flex-end;
       padding-bottom: 30px;
-      .privacy-links {
+      @media screen and (max-width: 768px) {
+        flex-direction: column;
+        align-items: start;
+      }
+      .wrapper-links {
         width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        @media screen and (max-width: 768px) {
+          width: 100%;
+          flex-direction: row;
+          justify-content: space-between;
+          margin-bottom: 30px;
+        }
+        @media screen and (max-width: 620px) {
+         flex-direction: column;
+        }
+      }
+      .additional_link {
+        display: none;
+        width: 100%;
+        margin-bottom: 20px;
+        @media screen and (max-width: 1140px) {
+          display: block;
+        }
+        @media screen and (max-width: 768px) {
+          width: calc(50% - 15px);
+        }
+        @media screen and (max-width: 620px) {
+          width: 100%;
+        }
+      }
+      .privacy-links {
+        @media screen and (max-width: 768px) {
+          width: calc(50% - 15px);
+        }
+        @media screen and (max-width: 620px) {
+          width: 100%;
+        }
         a {
           font-family: $font_second;
           font-style: normal;
@@ -548,6 +599,9 @@ div.wpcf7 form.submitting .ajax-loader {
           font-size: 20px;
           line-height: 100%;
           color: $dark;
+          @media screen and (max-width: 620px) {
+            font-size: 16px;
+          }
           &:hover {
             color: $blue;
           }
@@ -558,6 +612,9 @@ div.wpcf7 form.submitting .ajax-loader {
       }
       .image_with_input {
         width: 50%;
+        @media screen and (max-width: 768px) {
+          width: 100%;
+        }
         img {
           max-width: 276px;
           width: 100%;
@@ -627,11 +684,22 @@ div.wpcf7 form.submitting .ajax-loader {
       column-count: 2;
       height: 480px;
       column-fill: auto;
-      margin-bottom: 25px;
+      margin-bottom: 20px;
+      @media screen and (max-width: 768px) {
+        height: unset;
+        column-fill: balance;
+        column-gap: 30px;
+      }
+      @media screen and (max-width: 620px) {
+        column-count: 1;
+      }
       > li {
         width: 100%;
         min-width: max-content;
-        padding-right: 15px;
+        padding-right: 25px;
+        @media screen and (max-width: 768px) {
+          padding-right: 0;
+        }
         > a {
           font-family: $font_second;
           font-style: normal;
@@ -640,6 +708,15 @@ div.wpcf7 form.submitting .ajax-loader {
           line-height: 100%;
           color: $dark;
           padding-bottom: 20px;
+          @media screen and (max-width: 992px) {
+            font-size: 52px;
+          }
+          @media screen and (max-width: 768px) {
+            font-size: 46px;
+          }
+          @media screen and (max-width: 620px) {
+            font-size: 38px;
+          }
           &:hover {
             color: $dark_gold;
           }

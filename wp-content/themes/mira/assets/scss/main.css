@@ -1225,10 +1225,15 @@ div.wpcf7 form.submitting .ajax-loader {
   display: -ms-flexbox;
   display: flex;
 }
-.mobile_menu_container .left-content {
+.mobile_menu_container .left-content, .mobile_menu_container .additional_link {
   width: calc(50% - 53px);
 }
-.mobile_menu_container .left-content a {
+@media screen and (max-width: 1140px) {
+  .mobile_menu_container .left-content, .mobile_menu_container .additional_link {
+    display: none;
+  }
+}
+.mobile_menu_container .left-content a, .mobile_menu_container .additional_link a {
   margin-bottom: 10px;
   font-family: "Store Norske Tango", sans-serif;
   font-style: normal;
@@ -1237,8 +1242,18 @@ div.wpcf7 form.submitting .ajax-loader {
   line-height: 100%;
   color: #171717;
 }
-.mobile_menu_container .left-content a:hover {
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .left-content a, .mobile_menu_container .additional_link a {
+    font-size: 20px;
+  }
+}
+.mobile_menu_container .left-content a:hover, .mobile_menu_container .additional_link a:hover {
   color: #35A8F3;
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .left-content a:last-child, .mobile_menu_container .additional_link a:last-child {
+    margin-bottom: 0;
+  }
 }
 .mobile_menu_container .center-content {
   display: -webkit-box;
@@ -1262,8 +1277,81 @@ div.wpcf7 form.submitting .ajax-loader {
           align-items: flex-end;
   padding-bottom: 30px;
 }
-.mobile_menu_container .bottom-content .privacy-links {
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .bottom-content {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: start;
+  }
+}
+.mobile_menu_container .bottom-content .wrapper-links {
   width: 50%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: flex-end;
+  height: 100%;
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .bottom-content .wrapper-links {
+    width: 100%;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    margin-bottom: 30px;
+  }
+}
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .bottom-content .wrapper-links {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+  }
+}
+.mobile_menu_container .bottom-content .additional_link {
+  display: none;
+  width: 100%;
+  margin-bottom: 20px;
+}
+@media screen and (max-width: 1140px) {
+  .mobile_menu_container .bottom-content .additional_link {
+    display: block;
+  }
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .bottom-content .additional_link {
+    width: calc(50% - 15px);
+  }
+}
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .bottom-content .additional_link {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .bottom-content .privacy-links {
+    width: calc(50% - 15px);
+  }
+}
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .bottom-content .privacy-links {
+    width: 100%;
+  }
 }
 .mobile_menu_container .bottom-content .privacy-links a {
   font-family: "Store Norske Tango", sans-serif;
@@ -1273,6 +1361,11 @@ div.wpcf7 form.submitting .ajax-loader {
   line-height: 100%;
   color: #171717;
 }
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .bottom-content .privacy-links a {
+    font-size: 16px;
+  }
+}
 .mobile_menu_container .bottom-content .privacy-links a:hover {
   color: #35A8F3;
 }
@@ -1281,6 +1374,11 @@ div.wpcf7 form.submitting .ajax-loader {
 }
 .mobile_menu_container .bottom-content .image_with_input {
   width: 50%;
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .bottom-content .image_with_input {
+    width: 100%;
+  }
 }
 .mobile_menu_container .bottom-content .image_with_input img {
   max-width: 276px;
@@ -1351,14 +1449,37 @@ div.wpcf7 form.submitting .ajax-loader {
   -webkit-column-fill: auto;
      -moz-column-fill: auto;
           column-fill: auto;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .level_a {
+    height: unset;
+    -webkit-column-fill: balance;
+       -moz-column-fill: balance;
+            column-fill: balance;
+    -webkit-column-gap: 30px;
+       -moz-column-gap: 30px;
+            column-gap: 30px;
+  }
+}
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .level_a {
+    -webkit-column-count: 1;
+       -moz-column-count: 1;
+            column-count: 1;
+  }
 }
 .mobile_menu_container .level_a > li {
   width: 100%;
   min-width: -webkit-max-content;
   min-width: -moz-max-content;
   min-width: max-content;
-  padding-right: 15px;
+  padding-right: 25px;
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .level_a > li {
+    padding-right: 0;
+  }
 }
 .mobile_menu_container .level_a > li > a {
   font-family: "Store Norske Tango", sans-serif;
@@ -1368,6 +1489,21 @@ div.wpcf7 form.submitting .ajax-loader {
   line-height: 100%;
   color: #171717;
   padding-bottom: 20px;
+}
+@media screen and (max-width: 992px) {
+  .mobile_menu_container .level_a > li > a {
+    font-size: 52px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .level_a > li > a {
+    font-size: 46px;
+  }
+}
+@media screen and (max-width: 620px) {
+  .mobile_menu_container .level_a > li > a {
+    font-size: 38px;
+  }
 }
 .mobile_menu_container .level_a > li > a:hover {
   color: #A4A82A;
