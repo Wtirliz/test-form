@@ -59,6 +59,9 @@
             top: 2px;
           }
         }
+        &:hover {
+          color: $dark;
+        }
         &:hover:before {
           left: -26px;
         }
@@ -110,6 +113,64 @@
     a {
       font-size: inherit;
       color: $blue;
+    }
+  }
+}
+
+.form-subscribe {
+
+  .mc4wp-form-fields {
+    position: relative;
+  }
+
+  form {
+    label {
+      margin-bottom: 0;
+      @include for-size(576px) {
+        margin-bottom: 20px;
+      }
+    }
+  }
+
+  input[type=email] {
+    height: 41px;
+    padding: 14px 80px 14px 17px;
+    font-size: 14px;
+    background-color: $light_gray;
+    border: none;
+    border-radius: 0 10px 0 0;
+  }
+
+  .wrap-btn {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+  }
+
+  .submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s all ease;
+    text-decoration: none !important;
+    position: relative;
+
+    input {
+      padding: 13px 17px;
+      transition: 0.3s all ease;
+      height: 41px;
+      border: none !important;
+      font-family: $font;
+      font-weight: bold;
+      font-size: 14px;
+      text-align: center;
+      color: $dark;
+      text-decoration: none !important;
+      background-color: transparent;
+      cursor: pointer;
+      &:hover {
+        color: $blue;
+      }
     }
   }
 }

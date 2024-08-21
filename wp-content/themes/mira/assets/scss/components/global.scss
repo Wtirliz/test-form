@@ -447,7 +447,7 @@ div.wpcf7 form.submitting .ajax-loader {
 .desctop_hide {
   display: none;
 }
-@include for-size(row) {
+
   .mobile_hide {
     display: none;
   }
@@ -455,23 +455,28 @@ div.wpcf7 form.submitting .ajax-loader {
     display: block;
   }
   .burger {
-    position: absolute;
-    z-index: 101;
-    top: 13px;
-    right: 10px;
-    margin-right: 10px;
-    text-align: left;
+    height: 7px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    will-change: transform;
+
     .burger-icon {
-      display: inline-block;
-      @include burger(18px, 2px, 4px, $a);
+      background-color: $dark;
+      width: 19px;
+      height: 2px;
+      display: block;
+      transition: all 0.3s ease;
+      will-change: transform;
+
     }
+
     &.is-active {
-      .burger-icon {
-        @include burger-to-cross;
+      .burger-icon:first-of-type {
+        transform: rotate(-45deg) translateY(3.5px);
       }
-      .burger-icon::before,
-      .burger-icon::after {
-        background: #ffffff;
+      .burger-icon:last-of-type {
+        transform: rotate(45deg) translateY(-3.5px);
       }
     }
   }
@@ -482,24 +487,153 @@ div.wpcf7 form.submitting .ajax-loader {
     top: 0;
     right: 0;
     overflow-x: hidden;
-    overflow-y: scroll;
-    width: 80%;
-    max-width: 480px;
+    width: 100%;
     height: 100vh;
-    padding: 5px;
-    border-top: 40px solid darken($menu, 10%);
-    border-bottom: 3px solid darken($menu, 10%);
-    background: $menu;
+    padding: 116px 0 0 0;
+    background-color: $white;
     will-change: transform, opacity;
-    @include transform (translateX(110%));
+    display: flex;
+    @include transform (translateY(-110%));
     @include transition(all, .2s, ease-in-out);
-    @include for-size(sm) {
-      width: 100%;
-      max-width: 100%;
+    overflow-y: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      width: 0;
     }
-    nav {
-      margin-bottom: 40px;
+    //@include for-size(992px) {
+    //  align-items: unset;
+    //  padding-bottom: 0;
+    //  max-height: 670px;
+    //}
+    //@include for-size(576px) {
+    //  max-height: 546px;
+    //  padding-top: 86px;
+    //}
+    .row1670 {
+      display: flex;
+
     }
+    .left-content, .additional_link {
+      width: calc(50% - 53px);
+      @media screen and (max-width: 1140px) {
+        display: none;
+      }
+      a {
+        margin-bottom: 10px;
+        font-family: $font_second;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 30px;
+        line-height: 100%;
+        color: $dark;
+        @media screen and (max-width: 620px) {
+          font-size: 20px;
+        }
+        &:hover {
+          color: $blue;
+        }
+        &:last-child {
+          @media screen and (max-width: 768px) {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+    .center-content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .bottom-content {
+      margin-top: auto;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 30px;
+      @media screen and (max-width: 768px) {
+        flex-direction: column;
+        align-items: start;
+      }
+      .wrapper-links {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        @media screen and (max-width: 768px) {
+          width: 100%;
+          flex-direction: row;
+          justify-content: space-between;
+          margin-bottom: 30px;
+        }
+        @media screen and (max-width: 620px) {
+         flex-direction: column;
+        }
+      }
+      .additional_link {
+        display: none;
+        width: 100%;
+        margin-bottom: 20px;
+        @media screen and (max-width: 1140px) {
+          display: block;
+        }
+        @media screen and (max-width: 768px) {
+          width: calc(50% - 15px);
+        }
+        @media screen and (max-width: 620px) {
+          width: 100%;
+        }
+      }
+      .privacy-links {
+        @media screen and (max-width: 768px) {
+          width: calc(50% - 15px);
+        }
+        @media screen and (max-width: 620px) {
+          width: 100%;
+        }
+        a {
+          font-family: $font_second;
+          font-style: normal;
+          font-weight: 400;
+          font-size: 20px;
+          line-height: 100%;
+          color: $dark;
+          @media screen and (max-width: 620px) {
+            font-size: 16px;
+          }
+          &:hover {
+            color: $blue;
+          }
+          &:not(:last-child) {
+            margin-bottom: 10px;
+          }
+        }
+      }
+      .image_with_input {
+        width: 50%;
+        @media screen and (max-width: 768px) {
+          width: 100%;
+        }
+        img {
+          max-width: 276px;
+          width: 100%;
+          border-radius: 0 42px 0 0;
+          margin-bottom: 30px;
+          max-height: 159px;
+          object-fit: cover;
+        }
+        span {
+          font-style: normal;
+          font-size: 14px;
+          line-height: 93%;
+          letter-spacing: -0.01em;
+          margin-bottom: 20px;
+          display: block;
+        }
+      }
+    }
+
     li {
       position: relative;
     }
@@ -507,7 +641,7 @@ div.wpcf7 form.submitting .ajax-loader {
       z-index: 10;
       display: block;
       &:hover {
-        text-decoration: none;
+        //text-decoration: none;
       }
     }
     .sub-anchor {
@@ -547,16 +681,50 @@ div.wpcf7 form.submitting .ajax-loader {
       }
     }
     .level_a {
+      column-count: 2;
+      height: 480px;
+      column-fill: auto;
+      margin-bottom: 20px;
+      @media screen and (max-width: 768px) {
+        height: unset;
+        column-fill: balance;
+        column-gap: 30px;
+      }
+      @media screen and (max-width: 620px) {
+        column-count: 1;
+      }
       > li {
-        border-bottom: 1px solid lighten($menu, 5%);
+        &.current-menu-item {
+          > a {
+            color: $dark_gold;
+            pointer-events: none;
+          }
+        }
+        width: 100%;
+        min-width: max-content;
+        padding-right: 25px;
+        @media screen and (max-width: 768px) {
+          padding-right: 0;
+        }
         > a {
-          font-size: 14px;
-          line-height: 30px;
-          height: 30px;
-          padding-left: 20px;
-          color: #ffffff;
+          font-family: $font_second;
+          font-style: normal;
+          font-weight: 400;
+          font-size: 60px;
+          line-height: 100%;
+          color: $dark;
+          padding-bottom: 20px;
+          @media screen and (max-width: 992px) {
+            font-size: 52px;
+          }
+          @media screen and (max-width: 768px) {
+            font-size: 46px;
+          }
+          @media screen and (max-width: 620px) {
+            font-size: 38px;
+          }
           &:hover {
-            background: lighten($menu, 5%);
+            color: $dark_gold;
           }
         }
       }
@@ -570,25 +738,31 @@ div.wpcf7 form.submitting .ajax-loader {
       position: absolute;
       z-index: 100;
       width: 100%;
-      height: 100vh;
+      height: 100%;
       margin: 0 auto;
       content: '';
       background: rgba(0, 0, 0, .7);
       @include transition(all, .2s, ease-in-out);
     }
-    .burger {
-      position: fixed;
-      span {
-        position: relative;
-        z-index: 101;
-      }
+    .show-number {
+      display: none;
     }
     .mobile_menu_container {
       opacity: 1;
       @include transform (translateX(0));
     }
   }
+
+.mobile_menu_active.padding-scroll {
+  padding-right: 13px;
+  .mobile_menu_container {
+    padding-right: 13px;
+  }
+  header {
+    padding-right: 13px;
+  }
 }
+
 
 .alignleft {
   float: left;
