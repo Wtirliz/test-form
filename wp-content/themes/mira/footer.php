@@ -16,6 +16,7 @@ $image_menu = get_field( 'image_menu', 'options' );
 $additional_links = get_field( 'additional_links', 'options' );
 $privacy_links = get_field( 'privacy_links', 'options' );
 $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
+$form_subscribe = get_field( 'form_subscribe', 'options' );
 ?>
 <div class="mobile_menu_container desctop_hide cfx">
     <div class="row1670">
@@ -94,9 +95,11 @@ $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
                             <?php echo $text_after_the_picture; ?>
                         </span>
                     <?php } ?>
-                    <div class="form-subscribe">
-                        <?php echo do_shortcode('[mc4wp_form id=66]');?>
-                    </div>
+                    <?php if ($form_subscribe) { ?>
+                        <div class="form-subscribe">
+                            <?php echo do_shortcode($form_subscribe); ?>
+                        </div>
+                    <?php } ?>
                 </div>
             </div>
         </div>
