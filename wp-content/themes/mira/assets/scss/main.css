@@ -1476,6 +1476,10 @@ div.wpcf7 form.submitting .ajax-loader {
   min-width: max-content;
   padding-right: 25px;
 }
+.mobile_menu_container .level_a > li.current-menu-item > a {
+  color: #A4A82A;
+  pointer-events: none;
+}
 @media screen and (max-width: 768px) {
   .mobile_menu_container .level_a > li {
     padding-right: 0;

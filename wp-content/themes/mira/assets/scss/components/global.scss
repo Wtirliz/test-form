@@ -694,6 +694,12 @@ div.wpcf7 form.submitting .ajax-loader {
         column-count: 1;
       }
       > li {
+        &.current-menu-item {
+          > a {
+            color: $dark_gold;
+            pointer-events: none;
+          }
+        }
         width: 100%;
         min-width: max-content;
         padding-right: 25px;

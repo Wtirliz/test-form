@@ -4,10 +4,15 @@
 
         // scroll Body Menu
         function scrollBodyMenu() {
+            let windowHeight = $(window).height();
+            let documentHeight = $(document).height();
+            let isContentFit = documentHeight <= windowHeight;
             if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
                 $('body').removeClass('padding-scroll');
             } else {
-                $('body').addClass('padding-scroll');
+                if (!isContentFit) {
+                    $('body').addClass('padding-scroll');
+                }
             }
         }
         scrollBodyMenu();
