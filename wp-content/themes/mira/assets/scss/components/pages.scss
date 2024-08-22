@@ -141,8 +141,8 @@ footer {
   @include for-size($xs){
   padding: 20px 0;
   }
-  .row1664 {
-    width: 1664px;
+  .row1674 {
+    width: 1674px;
     max-width: 96%;
     margin: 0 auto;
     @include for-size($xs) {
@@ -887,6 +887,133 @@ footer {
         &:hover {
           border-radius: 3px;
           text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Faq section global
+   ========================================================================== */
+.small-faq-section {
+  background: #f1f1f1;
+  padding: 30px 0 127px;
+  @include for-size($md){
+  padding: 80px 0;
+    background: transparent;
+  }
+  .row1674 {
+    width: 1674px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+    .small-faq-wrapper {
+      h2 {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 100%;
+        text-align: center;
+        color: #171717;
+        padding-bottom: 60px;
+        @include for-size($md) {
+          padding-bottom: 40px;
+        }
+      }
+      .acc_faq {
+        .item {
+          margin-bottom: 20px;
+          @include for-size($md) {
+            margin-bottom: 10px;
+            padding: 28px 20px;
+            border-radius: 0 30px 0 0;
+            background: #f1f1f1;
+            transition: 0.3s all ease;
+          }
+          &:last-child {
+            margin-bottom: 0;
+          }
+          &.act {
+            @include for-size($md){
+              box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
+              background: #02ca82;
+            }
+          }
+          h3 {
+            font-weight: 400;
+            font-size: 40px;
+            line-height: 99%;
+            letter-spacing: -0.01em;
+            color: #171717;
+            position: relative;
+            cursor: pointer;
+            padding-right: 40px;
+            @include for-size($row){
+              font-size: 30px;
+            }
+            @include for-size($sm){
+              font-size: 20px;
+              padding-right: 36px;
+            }
+            @include for-size($xs){
+              font-size: 16px;
+              line-height: 120%;
+            }
+            &:before, &:after {
+              position: absolute;
+              content: '';
+              right: 0;
+              top: 50%;
+              transform: translate(0, -50%);
+              width: 28px;
+              height: 3px;
+              background: #171717;
+              transition: 0.3s all ease;
+              @include for-size($md){
+                width: 20px;
+                height: 2px;
+                background: #008c5a;
+              }
+              @include for-size($xs){
+                width: 14px;
+              }
+            }
+            &:before{
+              transform: translate(0, -50%) rotate(90deg);
+            }
+            &.active {
+              color: #008c5a;
+              @include for-size($md){
+                color: #171717;
+              }
+
+              &:before, &:after {
+                background: #008c5a;
+                transform: translate(0, -50%) rotate(0);
+                @include for-size($md){
+                  background: #171717;
+                }
+              }
+            }
+          }
+          .info {
+            display: none;
+            max-width: 752px;
+            width: 80.4%;
+            padding: 40px 0;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 140%;
+            color: #171717;
+            @include for-size($md){
+              padding: 20px 0 0;
+            }
+            @include for-size($xs){
+              font-size: 13px;
+            }
+          }
         }
       }
     }

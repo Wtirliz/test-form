@@ -1304,21 +1304,21 @@ footer {
   @media (max-width: 576px) {
     footer {
       padding: 20px 0; } }
-  footer .row1664 {
-    width: 1664px;
+  footer .row1674 {
+    width: 1674px;
     max-width: 96%;
     margin: 0 auto; }
     @media (max-width: 576px) {
-      footer .row1664 {
+      footer .row1674 {
         max-width: 90%; } }
-    footer .row1664 .footer-wrapper {
+    footer .row1674 .footer-wrapper {
       display: flex;
       align-items: flex-start;
       justify-content: space-between; }
       @media (max-width: 960px) {
-        footer .row1664 .footer-wrapper {
+        footer .row1674 .footer-wrapper {
           flex-direction: column; } }
-      footer .row1664 .footer-wrapper .left-content {
+      footer .row1674 .footer-wrapper .left-content {
         max-width: 502px;
         width: 45%;
         display: flex;
@@ -1326,89 +1326,89 @@ footer {
         justify-content: flex-start;
         margin-right: 40px; }
         @media (max-width: 960px) {
-          footer .row1664 .footer-wrapper .left-content {
+          footer .row1674 .footer-wrapper .left-content {
             max-width: 100%;
             width: 100%;
             margin-right: 0;
             margin-bottom: 40px;
             flex-wrap: wrap;
             justify-content: space-between; } }
-        footer .row1664 .footer-wrapper .left-content .column {
+        footer .row1674 .footer-wrapper .left-content .column {
           margin-right: 60px;
           max-width: 100px;
           width: 100%; }
           @media (max-width: 1920px) {
-            footer .row1664 .footer-wrapper .left-content .column {
+            footer .row1674 .footer-wrapper .left-content .column {
               margin-right: 12%; } }
           @media (max-width: 1140px) {
-            footer .row1664 .footer-wrapper .left-content .column {
+            footer .row1674 .footer-wrapper .left-content .column {
               margin-right: 7%; } }
           @media (max-width: 960px) {
-            footer .row1664 .footer-wrapper .left-content .column {
+            footer .row1674 .footer-wrapper .left-content .column {
               margin-bottom: 50px; } }
-          footer .row1664 .footer-wrapper .left-content .column:last-child {
+          footer .row1674 .footer-wrapper .left-content .column:last-child {
             max-width: 117px;
             margin-bottom: 0; }
-            footer .row1664 .footer-wrapper .left-content .column:last-child h3 {
+            footer .row1674 .footer-wrapper .left-content .column:last-child h3 {
               padding-bottom: 17px; }
-          footer .row1664 .footer-wrapper .left-content .column h3 {
+          footer .row1674 .footer-wrapper .left-content .column h3 {
             font-weight: 700;
             font-size: 16px;
             line-height: 100%;
             padding-bottom: 10px; }
             @media (max-width: 576px) {
-              footer .row1664 .footer-wrapper .left-content .column h3 {
+              footer .row1674 .footer-wrapper .left-content .column h3 {
                 font-size: 14px;
                 padding-bottom: 12px; } }
-          footer .row1664 .footer-wrapper .left-content .column .nav-footer {
+          footer .row1674 .footer-wrapper .left-content .column .nav-footer {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             justify-content: flex-start; }
-            footer .row1664 .footer-wrapper .left-content .column .nav-footer a {
+            footer .row1674 .footer-wrapper .left-content .column .nav-footer a {
               font-weight: 400;
               font-size: 16px;
               line-height: 100%;
               margin-bottom: 10px;
               color: #171717; }
               @media (max-width: 576px) {
-                footer .row1664 .footer-wrapper .left-content .column .nav-footer a {
+                footer .row1674 .footer-wrapper .left-content .column .nav-footer a {
                   font-size: 14px;
                   margin-bottom: 12px; } }
-              footer .row1664 .footer-wrapper .left-content .column .nav-footer a:hover {
+              footer .row1674 .footer-wrapper .left-content .column .nav-footer a:hover {
                 opacity: 0.8; }
-              footer .row1664 .footer-wrapper .left-content .column .nav-footer a:last-child {
+              footer .row1674 .footer-wrapper .left-content .column .nav-footer a:last-child {
                 margin-bottom: 0 !important; }
-          footer .row1664 .footer-wrapper .left-content .column .hours-work li {
+          footer .row1674 .footer-wrapper .left-content .column .hours-work li {
             margin-bottom: 17px; }
-            footer .row1664 .footer-wrapper .left-content .column .hours-work li span {
+            footer .row1674 .footer-wrapper .left-content .column .hours-work li span {
               display: block;
               font-weight: 400;
               font-size: 16px;
               line-height: 100%; }
-      footer .row1664 .footer-wrapper .right-content {
+      footer .row1674 .footer-wrapper .right-content {
         max-width: 502px;
         width: 45%; }
         @media (max-width: 960px) {
-          footer .row1664 .footer-wrapper .right-content {
+          footer .row1674 .footer-wrapper .right-content {
             max-width: 100%;
             width: 100%; } }
-        footer .row1664 .footer-wrapper .right-content .form-block {
+        footer .row1674 .footer-wrapper .right-content .form-block {
           margin-bottom: 40px; }
-          footer .row1664 .footer-wrapper .right-content .form-block h3 {
+          footer .row1674 .footer-wrapper .right-content .form-block h3 {
             font-weight: 700;
             font-size: 16px;
             line-height: 100%;
             padding-bottom: 10px; }
-          footer .row1664 .footer-wrapper .right-content .form-block .sub-title {
+          footer .row1674 .footer-wrapper .right-content .form-block .sub-title {
             font-weight: 400;
             font-size: 14px;
             line-height: 100%;
             letter-spacing: -0.01em;
             margin-bottom: 20px; }
-          footer .row1664 .footer-wrapper .right-content .form-block form {
+          footer .row1674 .footer-wrapper .right-content .form-block form {
             position: relative; }
-            footer .row1664 .footer-wrapper .right-content .form-block form label .wpcf7-email {
+            footer .row1674 .footer-wrapper .right-content .form-block form label .wpcf7-email {
               height: 31px;
               border: none;
               outline: none;
@@ -1419,11 +1419,11 @@ footer {
               border-radius: 0 10px 0 0;
               padding: 10px;
               background: #fff; }
-              footer .row1664 .footer-wrapper .right-content .form-block form label .wpcf7-email::placeholder {
+              footer .row1674 .footer-wrapper .right-content .form-block form label .wpcf7-email::placeholder {
                 color: #b5b5b5; }
-              footer .row1664 .footer-wrapper .right-content .form-block form label .wpcf7-email.wpcf7-not-valid {
+              footer .row1674 .footer-wrapper .right-content .form-block form label .wpcf7-email.wpcf7-not-valid {
                 outline: 1px solid #f33535; }
-            footer .row1664 .footer-wrapper .right-content .form-block form label .wpcf7-not-valid-tip {
+            footer .row1674 .footer-wrapper .right-content .form-block form label .wpcf7-not-valid-tip {
               position: absolute;
               top: calc(100% + 10px);
               left: 0;
@@ -1434,12 +1434,12 @@ footer {
               background: transparent;
               height: auto;
               right: unset; }
-            footer .row1664 .footer-wrapper .right-content .form-block form .submit-button {
+            footer .row1674 .footer-wrapper .right-content .form-block form .submit-button {
               position: absolute;
               right: 0;
               top: 5px;
               background: none; }
-              footer .row1664 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-submit {
+              footer .row1674 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-submit {
                 background: none;
                 border: none;
                 outline: none;
@@ -1447,11 +1447,11 @@ footer {
                 font-size: 14px;
                 line-height: 93%;
                 color: #02ca82; }
-              footer .row1664 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-spinner {
+              footer .row1674 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-spinner {
                 display: none; }
-            footer .row1664 .footer-wrapper .right-content .form-block form .wpcf7-response-output {
+            footer .row1674 .footer-wrapper .right-content .form-block form .wpcf7-response-output {
               display: none; }
-            footer .row1664 .footer-wrapper .right-content .form-block form.sent .wpcf7-response-output {
+            footer .row1674 .footer-wrapper .right-content .form-block form.sent .wpcf7-response-output {
               background: #02ca82;
               position: absolute;
               margin: 0;
@@ -1464,16 +1464,16 @@ footer {
               border-radius: 0 10px 0 0;
               max-width: 100%;
               font-size: 16px; }
-        footer .row1664 .footer-wrapper .right-content .logo-block {
+        footer .row1674 .footer-wrapper .right-content .logo-block {
           display: flex;
           align-items: flex-end;
           justify-content: space-between; }
-          footer .row1664 .footer-wrapper .right-content .logo-block .copyright {
+          footer .row1674 .footer-wrapper .right-content .logo-block .copyright {
             font-weight: 500;
             font-size: 12px;
             line-height: 100%;
             color: #c1c1c1; }
-          footer .row1664 .footer-wrapper .right-content .logo-block a:hover {
+          footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
             opacity: 0.8; }
 
 .home #logo-footer {
@@ -1934,6 +1934,115 @@ footer {
         .title-and-button-section .row1548 .title-and-button-wrapper .btn-pink:hover {
           border-radius: 3px;
           text-decoration: none; }
+
+/* ==========================================================================
+   Faq section global
+   ========================================================================== */
+.small-faq-section {
+  background: #f1f1f1;
+  padding: 30px 0 127px; }
+  @media (max-width: 960px) {
+    .small-faq-section {
+      padding: 80px 0;
+      background: transparent; } }
+  .small-faq-section .row1674 {
+    width: 1674px;
+    max-width: 96%;
+    margin: 0 auto; }
+    @media (max-width: 576px) {
+      .small-faq-section .row1674 {
+        max-width: 90%; } }
+    .small-faq-section .row1674 .small-faq-wrapper h2 {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 100%;
+      text-align: center;
+      color: #171717;
+      padding-bottom: 60px; }
+      @media (max-width: 960px) {
+        .small-faq-section .row1674 .small-faq-wrapper h2 {
+          padding-bottom: 40px; } }
+    .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item {
+      margin-bottom: 20px; }
+      @media (max-width: 960px) {
+        .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item {
+          margin-bottom: 10px;
+          padding: 28px 20px;
+          border-radius: 0 30px 0 0;
+          background: #f1f1f1;
+          transition: 0.3s all ease; } }
+      .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item:last-child {
+        margin-bottom: 0; }
+      @media (max-width: 960px) {
+        .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.act {
+          box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
+          background: #02ca82; } }
+      .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3 {
+        font-weight: 400;
+        font-size: 40px;
+        line-height: 99%;
+        letter-spacing: -0.01em;
+        color: #171717;
+        position: relative;
+        cursor: pointer;
+        padding-right: 40px; }
+        @media (max-width: 1140px) {
+          .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3 {
+            font-size: 30px; } }
+        @media (max-width: 768px) {
+          .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3 {
+            font-size: 20px;
+            padding-right: 36px; } }
+        @media (max-width: 576px) {
+          .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3 {
+            font-size: 16px;
+            line-height: 120%; } }
+        .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:after {
+          position: absolute;
+          content: '';
+          right: 0;
+          top: 50%;
+          transform: translate(0, -50%);
+          width: 28px;
+          height: 3px;
+          background: #171717;
+          transition: 0.3s all ease; }
+          @media (max-width: 960px) {
+            .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:after {
+              width: 20px;
+              height: 2px;
+              background: #008c5a; } }
+          @media (max-width: 576px) {
+            .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:after {
+              width: 14px; } }
+        .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before {
+          transform: translate(0, -50%) rotate(90deg); }
+        .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active {
+          color: #008c5a; }
+          @media (max-width: 960px) {
+            .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active {
+              color: #171717; } }
+          .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:after {
+            background: #008c5a;
+            transform: translate(0, -50%) rotate(0); }
+            @media (max-width: 960px) {
+              .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:after {
+                background: #171717; } }
+      .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item .info {
+        display: none;
+        max-width: 752px;
+        width: 80.4%;
+        padding: 40px 0;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 140%;
+        color: #171717; }
+        @media (max-width: 960px) {
+          .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item .info {
+            padding: 20px 0 0; } }
+        @media (max-width: 576px) {
+          .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item .info {
+            font-size: 13px; } }
 
 .error-page main {
   min-height: 100vh;

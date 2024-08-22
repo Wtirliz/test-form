@@ -13,7 +13,7 @@
     $formSubTitle = get_field('form_subtitle_footer', 'options');
     $formShort = get_field('form_short', 'options');
     ?>
-    <div class="row1664">
+    <div class="row1674">
         <div class="footer-wrapper">
             <?php if ($navSite || $customerLinks || $hoursWorks) { ?>
                 <div class="left-content">
