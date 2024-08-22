@@ -2758,18 +2758,40 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
     padding: 28px 20px;
     border-radius: 0 30px 0 0;
     background: #f1f1f1;
-    -webkit-transition: 0.3s all ease;
-    transition: 0.3s all ease;
+    -webkit-transition: 0.4s all ease;
+    transition: 0.4s all ease;
   }
 }
 .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item:last-child {
   margin-bottom: 0;
 }
+.small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3 {
+  color: #02CA82;
+}
 @media (max-width: 960px) {
-  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.act {
+  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3 {
+    color: #171717;
+  }
+}
+.small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3:after {
+  background: #02CA82;
+  -webkit-transform: translate(0, -50%) rotate(0);
+          transform: translate(0, -50%) rotate(0);
+}
+@media (max-width: 960px) {
+  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3:after {
+    background: #171717;
+  }
+}
+@media (max-width: 960px) {
+  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active {
     -webkit-box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
             box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
     background: #02ca82;
+    margin-top: -35px;
+  }
+  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active:first-child {
+    margin-top: 0;
   }
 }
 .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3 {
@@ -2827,24 +2849,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before {
   -webkit-transform: translate(0, -50%) rotate(90deg);
           transform: translate(0, -50%) rotate(90deg);
-}
-.small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active {
-  color: #02CA82;
-}
-@media (max-width: 960px) {
-  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active {
-    color: #171717;
-  }
-}
-.small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:after {
-  background: #02CA82;
-  -webkit-transform: translate(0, -50%) rotate(0);
-          transform: translate(0, -50%) rotate(0);
-}
-@media (max-width: 960px) {
-  .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:after {
-    background: #171717;
-  }
 }
 .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item .info {
   display: none;
