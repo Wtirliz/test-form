@@ -761,6 +761,22 @@ div.wpcf7 form.submitting .ajax-loader {
   header {
     padding-right: 13px;
   }
+  &.firefox {
+    .mobile_menu_container {
+      padding-right: 0px;
+    }
+    header {
+      padding-right: 0px;
+    }
+  }
+}
+
+.mobile.safari {
+  .mobile_menu_container {
+    .bottom-content {
+      padding-bottom: 80px;
+    }
+  }
 }
 
 

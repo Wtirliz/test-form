@@ -8,8 +8,10 @@
             let documentHeight = $(document).height();
             let isContentFit = documentHeight <= windowHeight;
             if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                $('body').addClass('mobile');
                 $('body').removeClass('padding-scroll');
             } else {
+                $('body').removeClass('mobile');
                 if (!isContentFit) {
                     $('body').addClass('padding-scroll');
                 }
@@ -18,7 +20,7 @@
         scrollBodyMenu();
         // End scroll Body Menu
 
-        //show hidden contact information single pet
+        //show hidden contact information
         $('.show-number').on('click', function() {
             $(this).find('.text').hide();
             $(this).find('.num').show();
@@ -46,30 +48,6 @@
         //end form
 
         // Accordion - F.A.Q
-        // function accordionFaq() {
-        //     let $BODY = $('body');
-        //     let event = $('.acc_faq .item:first');
-        //
-        //     $BODY.on('click', '.acc_faq .item', function () {
-        //         let item = $(this),
-        //             info = item.next(),
-        //             groupTitle = $('.acc_faq .title'),
-        //             groupText = $('.acc_faq .info');
-        //
-        //         if (!item.hasClass('active')) {
-        //             groupTitle.removeClass('active');
-        //             item.addClass('active');
-        //             groupText.slideUp(400);
-        //             info.slideDown(400);
-        //         } else {
-        //             groupTitle.removeClass('active').next().slideUp(400);
-        //         }
-        //         return false;
-        //     });
-        //     event.click();
-        // }
-        //
-        // accordionFaq();
         function accordionFaq() {
             let $BODY = $('body');
 
@@ -90,15 +68,11 @@
                 }
             });
 
-            // Оставляем начальную активацию первого элемента
             $('.acc_faq').each(function () {
                 $(this).find('.item:first').click();
             });
         }
-
         accordionFaq();
-
-
         // End Accordion - F.A.Q
     });
 }(jQuery));

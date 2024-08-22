@@ -1558,6 +1558,16 @@ div.wpcf7 form.submitting .ajax-loader {
 .mobile_menu_active.padding-scroll header {
   padding-right: 13px;
 }
+.mobile_menu_active.padding-scroll.firefox .mobile_menu_container {
+  padding-right: 0px;
+}
+.mobile_menu_active.padding-scroll.firefox header {
+  padding-right: 0px;
+}
+
+.mobile.safari .mobile_menu_container .bottom-content {
+  padding-bottom: 80px;
+}
 
 .alignleft {
   float: left;
@@ -2565,13 +2575,13 @@ footer {
   display: block;
   position: absolute;
   font-size: 14px;
-  color: #02CA82;
+  color: #ffffff;
+  background-color: #02CA82;
   left: 0;
   border-radius: 0 10px 0 0;
   height: 41px;
   line-height: 41px;
   text-align: start;
-  background: #F1F1F1;
   top: 0;
   padding: 0 0 0 17px;
   margin: 0;
@@ -2601,6 +2611,24 @@ footer {
   background-color: #F1F1F1;
   border: none;
   border-radius: 0 10px 0 0;
+}
+.form-subscribe input[type=email]::-webkit-input-placeholder {
+  color: #B5B5B5;
+}
+.form-subscribe input[type=email]::-moz-placeholder {
+  color: #B5B5B5;
+}
+.form-subscribe input[type=email]:-ms-input-placeholder {
+  color: #B5B5B5;
+}
+.form-subscribe input[type=email]::-ms-input-placeholder {
+  color: #B5B5B5;
+}
+.form-subscribe input[type=email]::placeholder {
+  color: #B5B5B5;
+}
+.form-subscribe input[type=email].wpcf7-not-valid {
+  outline: 1px solid #f33535;
 }
 .form-subscribe .wrap-btn {
   position: absolute;
