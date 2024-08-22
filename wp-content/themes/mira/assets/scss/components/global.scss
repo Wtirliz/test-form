@@ -623,7 +623,7 @@ div.wpcf7 form.submitting .ajax-loader {
           max-height: 159px;
           object-fit: cover;
         }
-        span {
+        span.text {
           font-style: normal;
           font-size: 14px;
           line-height: 93%;
@@ -760,6 +760,22 @@ div.wpcf7 form.submitting .ajax-loader {
   }
   header {
     padding-right: 13px;
+  }
+  &.firefox {
+    .mobile_menu_container {
+      padding-right: 0px;
+    }
+    header {
+      padding-right: 0px;
+    }
+  }
+}
+
+.mobile.safari {
+  .mobile_menu_container {
+    .bottom-content {
+      padding-bottom: 80px;
+    }
   }
 }
 

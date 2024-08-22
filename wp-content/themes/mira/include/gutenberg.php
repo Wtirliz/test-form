@@ -16,6 +16,9 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/fullscreen-image-transparent-text-block',
         'acf/title-and-button-section',
         'acf/text-block',
+        'acf/faq-section',
+        'acf/contact-form-page',
+        'acf/text-block',
         'acf/faq-section-global',
     );
 
@@ -133,6 +136,32 @@ if( function_exists('acf_register_block') ) {
         'category' => 'custom-blocks',
         'icon' => 'superhero-alt',
         'keywords' => array('text', 'block'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'faq-section',
+        'title' => __('FAQ section'),
+        'mode' => 'edit',
+        'description' => __('FAQ section'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'custom-blocks',
+        'icon' => 'menu',
+        'keywords' => array('faq', 'section'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'contact-form-page',
+        'title' => __('Contact form page'),
+        'mode' => 'edit',
+        'description' => __('Contact form page'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'custom-blocks',
+        'icon' => 'feedback',
+        'keywords' => array('contact', 'form', 'page'),
     ));
 
     acf_register_block(array(

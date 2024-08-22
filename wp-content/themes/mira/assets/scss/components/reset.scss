@@ -274,3 +274,12 @@ i {
     max-width: 89.84%;
   }
 }
+
+.row1548 {
+  width: 1548px;
+  max-width: 96%;
+  margin: 0 auto;
+  @include for-size($xs) {
+    max-width: 89.84%;
+  }
+}
