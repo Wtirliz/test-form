@@ -1536,7 +1536,7 @@ footer {
               font-size: 16px;
               line-height: 100%; }
       footer .row1674 .footer-wrapper .right-content {
-        max-width: 502px;
+        max-width: 404px;
         width: 45%; }
         @media (max-width: 960px) {
           footer .row1674 .footer-wrapper .right-content {
@@ -1554,7 +1554,8 @@ footer {
             font-size: 14px;
             line-height: 100%;
             letter-spacing: -0.01em;
-            margin-bottom: 20px; }
+            margin-bottom: 20px;
+            max-width: 231px; }
           footer .row1674 .footer-wrapper .right-content .form-block form {
             position: relative; }
             footer .row1674 .footer-wrapper .right-content .form-block form label .wpcf7-email {
@@ -1587,7 +1588,8 @@ footer {
               position: absolute;
               right: 0;
               top: 5px;
-              background: none; }
+              background: none;
+              cursor: pointer; }
               footer .row1674 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-submit {
                 background: none;
                 border: none;
@@ -1595,7 +1597,8 @@ footer {
                 font-weight: 700;
                 font-size: 14px;
                 line-height: 93%;
-                color: #02ca82; }
+                color: #02ca82;
+                cursor: pointer; }
               footer .row1674 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-spinner {
                 display: none; }
             footer .row1674 .footer-wrapper .right-content .form-block form .wpcf7-response-output {
@@ -2007,6 +2010,7 @@ footer {
         .big-image-section .row-full .big-image-wrapper .info-block .btn-arrow:before {
           position: absolute;
           top: 50%;
+          transition: 0.3s all ease;
           transform: translate(0, -50%);
           right: 0;
           content: '';
@@ -2017,8 +2021,9 @@ footer {
           height: 12px;
           background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%2335A8F3' /%3E%3C/svg%3E"); }
         .big-image-section .row-full .big-image-wrapper .info-block .btn-arrow:hover {
-          padding-right: 26px;
           text-decoration: none; }
+          .big-image-section .row-full .big-image-wrapper .info-block .btn-arrow:hover:before {
+            right: -10px; }
 
 /* ==========================================================================
    Title and button section
@@ -2160,19 +2165,19 @@ footer {
             .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:after {
               width: 20px;
               height: 2px;
-              background: #008c5a; } }
+              background: #02CA82; } }
           @media (max-width: 576px) {
             .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:after {
               width: 14px; } }
         .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before {
           transform: translate(0, -50%) rotate(90deg); }
         .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active {
-          color: #008c5a; }
+          color: #02CA82; }
           @media (max-width: 960px) {
             .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active {
               color: #171717; } }
           .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:after {
-            background: #008c5a;
+            background: #02CA82;
             transform: translate(0, -50%) rotate(0); }
             @media (max-width: 960px) {
               .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3.active:after {
