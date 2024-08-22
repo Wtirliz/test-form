@@ -18,6 +18,8 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/text-block',
         'acf/faq-section',
         'acf/contact-form-page',
+        'acf/text-block',
+        'acf/faq-section-global',
     );
 
         return $default_allowed_blocks;
@@ -160,5 +162,21 @@ if( function_exists('acf_register_block') ) {
         'category' => 'custom-blocks',
         'icon' => 'feedback',
         'keywords' => array('contact', 'form', 'page'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'faq-section-global',
+        'title' => __('Faq section global'),
+        'mode' => 'edit',
+        'description' => __('Small faq section'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'welcome-learn-more',
+        'keywords' => array('Block', 'section', 'block', 'faq', 'question', 'answer', 'text', 'info'),
     ));
 }

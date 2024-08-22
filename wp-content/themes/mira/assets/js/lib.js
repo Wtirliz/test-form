@@ -110,7 +110,7 @@ $(document).ready(function () {
     });
     /*Contact form7 - close validation error on click*/
     $(this).on('mouseenter', '.wpcf7-not-valid-tip', function () {
-       // $(this).prev().trigger('focus');
+        // $(this).prev().trigger('focus');
         $(this).fadeOut(500, function () {
             $(this).remove();
         });
@@ -118,4 +118,9 @@ $(document).ready(function () {
     $(".wpcf7-response-output").click(function (event) {
         $(this).slideUp(400);
     });
+
+
+    document.addEventListener( 'wpcf7submit', function( event ) {
+        $(".wpcf7-not-valid-tip").remove();
+    }, false );
 });

@@ -160,11 +160,233 @@ header {
    FOOTER
    ========================================================================== */
 footer {
+  padding: 30px 0;
+  background: #f1f1f1;
+  color: #171717;
+  @include for-size($xs){
   padding: 20px 0;
-  background: #212122;
-  color: #ffffff;
+  }
+  .row1674 {
+    width: 1674px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+    .footer-wrapper {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      @include for-size($md){
+      flex-direction: column;
+      }
+      .left-content {
+        max-width: 502px;
+        width: 45%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        margin-right: 40px;
+        @include for-size($md){
+          max-width: 100%;
+          width: 100%;
+          margin-right: 0;
+          margin-bottom: 40px;
+          flex-wrap: wrap;
+          justify-content: space-between;
+        }
+        .column {
+          margin-right: 60px;
+          max-width: 100px;
+          width: 100%;
+          @include for-size(1920px){
+            margin-right: 12%;
+          }
+          @include for-size($row){
+            margin-right: 7%;
+          }
+          @include for-size($md){
+            margin-bottom: 50px;
+          }
+          &:last-child {
+            max-width: 117px;
+            margin-bottom: 0;
+            h3 {
+              padding-bottom: 17px;
+            }
+          }
+          h3 {
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 100%;
+            padding-bottom: 10px;
+            @include for-size($xs){
+              font-size: 14px;
+              padding-bottom: 12px;
+            }
+          }
+          .nav-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            a {
+              font-weight: 400;
+              font-size: 16px;
+              line-height: 100%;
+              margin-bottom: 10px;
+              color: #171717;
+              @include for-size($xs){
+                font-size: 14px;
+                margin-bottom: 12px;
+              }
+              &:hover {
+                opacity: 0.8;
+              }
+              &:last-child {
+                margin-bottom: 0!important;
+              }
+            }
+
+          }
+          .hours-work {
+            li {
+              margin-bottom: 17px;
+              span {
+                display: block;
+                font-weight: 400;
+                font-size: 16px;
+                line-height: 100%;
+              }
+            }
+          }
+        }
+      }
+      .right-content {
+        max-width: 404px;
+        width: 45%;
+        @include for-size($md){
+          max-width: 100%;
+          width: 100%;
+        }
+        .form-block {
+          margin-bottom: 40px;
+          h3 {
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 100%;
+            padding-bottom: 10px;
+          }
+          .sub-title {
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 100%;
+            letter-spacing: -0.01em;
+            margin-bottom: 20px;
+            max-width: 231px;
+          }
+          form {
+            position: relative;
+            label {
+              .wpcf7-email {
+                height: 31px;
+                border: none;
+                outline: none;
+                font-weight: 400;
+                font-size: 14px;
+                line-height: 93%;
+                letter-spacing: -0.01em;
+                border-radius: 0 10px 0 0;
+                padding: 10px;
+                background: #fff;
+                &::placeholder {
+                  color: #b5b5b5;
+                }
+                &.wpcf7-not-valid {
+                  outline: 1px solid #f33535;
+                }
+              }
+              .wpcf7-not-valid-tip {
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                font-weight: 400;
+                font-size: 12px;
+                line-height: 93%;
+                color: #f33535;
+                background: transparent;
+                height: auto;
+                right: unset;
+              }
+            }
+
+            .submit-button {
+              position: absolute;
+              right: 0;
+              top: 5px;
+              background: none;
+              cursor: pointer;
+              .wpcf7-submit {
+                background: none;
+                border: none;
+                outline: none;
+                font-weight: 700;
+                font-size: 14px;
+                line-height: 93%;
+                color: #02ca82;
+                cursor: pointer;
+              }
+              .wpcf7-spinner {
+                display: none;
+              }
+            }
+            .wpcf7-response-output {
+              display: none;
+            }
+            &.sent {
+              .wpcf7-response-output {
+                background: #02ca82;
+                position: absolute;
+                margin: 0;
+                top: 0;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1;
+                border-radius: 0 10px 0 0;
+                max-width: 100%;
+                font-size: 16px;
+              }
+            }
+          }
+        }
+        .logo-block {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          .copyright {
+            font-weight: 500;
+            font-size: 12px;
+            line-height: 100%;
+            color: #c1c1c1;
+          }
+          a {
+            &:hover {
+              opacity: 0.8;
+            }
+          }
+        }
+      }
+    }
+  }
 }
 
+.home {
+  #logo-footer {
+    pointer-events: none;
+  }
+}
 /* ==========================================================================
    Title-page section
    ========================================================================== */
@@ -256,15 +478,16 @@ footer {
     .banner-full-wrapper {
       .image-bg {
         width: 100vw;
-        height: 46.4vw;
+        height: 51.3vw;
         object-fit: cover;
         @include for-size($row) {
           height: 55.6vh;
         }
       }
       .video-bg {
+        display: block;
         width: 100vw;
-        height: 46.4vw;
+        height: 51.3vw;
         object-fit: cover;
         @include for-size($row) {
           height: 55.6vh;
@@ -283,11 +506,14 @@ footer {
         text-shadow: 0 0 9px 0 rgba(0, 0, 0, 0.19);
         transform: translate(-50%, 0);
         font-family: $font;
+        width: 100%;
+        text-align: center;
+        max-width: 320px;
         @include for-size($row) {
           font-size: 18px;
           bottom: 50px;
         }
-        @include for-size($xs) {
+        @include for-size($sm) {
           font-size: 16px;
           bottom: 40px;
         }
@@ -409,6 +635,7 @@ footer {
           max-height: 714px;
           height: 42vw;
           object-fit: cover;
+          display: block;
           @include for-size($sm) {
             height: 55.6vh;
           }
@@ -472,6 +699,7 @@ footer {
           position: relative;
           padding-right: 16px;
           &:before {
+            transition: 0.3s all ease;
             position: absolute;
             top: 50%;
             transform: translate(0, -50%);
@@ -485,8 +713,10 @@ footer {
             background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%23A9A9A9'/%3E%3C/svg%3E%0A");
           }
           &:hover {
-            padding-right: 26px;
             text-decoration: none;
+            &:before {
+              right: -10px;
+            }
           }
         }
         &.small-title {
@@ -542,6 +772,7 @@ footer {
         }
       }
       .video-bg {
+        display: block;
         width: 100vw;
         height: 52.8vw;
         object-fit: cover;
@@ -601,6 +832,7 @@ footer {
           &:before {
             position: absolute;
             top: 50%;
+            transition: 0.3s all ease;
             transform: translate(0, -50%);
             right: 0;
             content: '';
@@ -611,8 +843,10 @@ footer {
             height: 12px;
             background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%2335A8F3' /%3E%3C/svg%3E");          }
           &:hover {
-            padding-right: 26px;
             text-decoration: none;
+            &:before {
+              right: -10px;
+            }
           }
         }
       }
@@ -658,13 +892,14 @@ footer {
           font-size: 50px;
         }
         @include for-size($xs) {
+          max-width: 92%;
           padding-bottom: 20px;
           font-size: 30px;
         }
       }
       .btn-pink {
         border-radius: 40px;
-        padding: 16px 33px;
+        padding: 16px 40.5px;
         display: inline-flex;
         justify-content: center;
         align-items: center;
@@ -674,16 +909,142 @@ footer {
         line-height: 100%;
         color: #171717;
         @include for-size($sm){
-          padding: 22px 35px;
+          padding: 22px 40.5px;
           font-size: 14px;
         }
         @include for-size($xs){
-          padding: 22px 35px;
           font-size: 12px;
         }
         &:hover {
-          border-radius: 0;
+          border-radius: 3px;
           text-decoration: none;
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+   Faq section global
+   ========================================================================== */
+.small-faq-section {
+  background: #f1f1f1;
+  padding: 30px 0 127px;
+  @include for-size($md){
+  padding: 80px 0;
+    background: transparent;
+  }
+  .row1674 {
+    width: 1674px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 90%;
+    }
+    .small-faq-wrapper {
+      h2 {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 100%;
+        text-align: center;
+        color: #171717;
+        padding-bottom: 60px;
+        @include for-size($md) {
+          padding-bottom: 40px;
+        }
+      }
+      .acc_faq {
+        .item {
+          margin-bottom: 20px;
+          @include for-size($md) {
+            margin-bottom: 10px;
+            padding: 28px 20px;
+            border-radius: 0 30px 0 0;
+            background: #f1f1f1;
+            transition: 0.3s all ease;
+          }
+          &:last-child {
+            margin-bottom: 0;
+          }
+          &.act {
+            @include for-size($md){
+              box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
+              background: #02ca82;
+            }
+          }
+          h3 {
+            font-weight: 400;
+            font-size: 40px;
+            line-height: 99%;
+            letter-spacing: -0.01em;
+            color: #171717;
+            position: relative;
+            cursor: pointer;
+            padding-right: 40px;
+            @include for-size($row){
+              font-size: 30px;
+            }
+            @include for-size($sm){
+              font-size: 20px;
+              padding-right: 36px;
+            }
+            @include for-size($xs){
+              font-size: 16px;
+              line-height: 120%;
+            }
+            &:before, &:after {
+              position: absolute;
+              content: '';
+              right: 0;
+              top: 50%;
+              transform: translate(0, -50%);
+              width: 28px;
+              height: 3px;
+              background: #171717;
+              transition: 0.3s all ease;
+              @include for-size($md){
+                width: 20px;
+                height: 2px;
+                background: #02CA82;
+              }
+              @include for-size($xs){
+                width: 14px;
+              }
+            }
+            &:before{
+              transform: translate(0, -50%) rotate(90deg);
+            }
+            &.active {
+              color: #02CA82;
+              @include for-size($md){
+                color: #171717;
+              }
+
+              &:before, &:after {
+                background: #02CA82;
+                transform: translate(0, -50%) rotate(0);
+                @include for-size($md){
+                  background: #171717;
+                }
+              }
+            }
+          }
+          .info {
+            display: none;
+            max-width: 752px;
+            width: 80.4%;
+            padding: 40px 0;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 140%;
+            color: #171717;
+            @include for-size($md){
+              padding: 20px 0 0;
+            }
+            @include for-size($xs){
+              font-size: 13px;
+            }
+          }
         }
       }
     }
