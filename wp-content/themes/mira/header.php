@@ -14,25 +14,45 @@
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?> >
-<?php wp_body_open(); ?>
+<?php wp_body_open();
+$logo_image = get_field( 'logo_image', 'options' );
+$logo_text = get_field( 'logo_text', 'options' );
+$text_number_phone = get_field( 'text_number_phone', 'options' );
+$number_phone = get_field( 'number_phone', 'options' );
+?>
 <div id="wrap">
     <header class="header">
-        <div class="wrap flex v-center">
-            <a href="<?php echo site_url(); ?>/" id="logo">
-				<?php if ( get_field( 'logo', 'options' ) ): ?>
-                    <img src="<?php the_field( 'logo', 'options' ); ?>" alt="logo">
-				<?php endif; ?>
+        <div class="row1670 flex v-center">
+            <a href="<?php echo site_url(); ?>/" class="logo_image">
+                <?php if  ($logo_image) { ?>
+                    <img src="<?php echo $logo_image?>" alt="logo">
+                <?php }?>
             </a>
-            <nav class="main_nav  mobile_hide">
-				<?php
-				$main_nav = array(
-					'theme_location' => 'main_menu',
-					'menu'           => '',
-					'container'      => false,
-					'menu_class'     => 'level_a'
-				);
-				wp_nav_menu( $main_nav );
-				?>
-            </nav>
+            <a href="<?php echo site_url(); ?>/" class="logo_text">
+                <?php if  ($logo_text) { ?>
+                    <img src="<?php echo $logo_text?>" alt="logo">
+                <?php }?>
+            </a>
+            <div class="wrapper">
+                <?php if ($text_number_phone || $number_phone) { ?>
+                    <div class="show-number">
+                        <span class="text"><?php echo $text_number_phone; ?></span>
+                        <?php if( $number_phone ) {
+                            $link_url = $number_phone['url'];
+                            $link_title = $number_phone['title'];
+                            $link_target = $number_phone['target'] ? $number_phone['target'] : '_self';
+                            ?>
+                            <a class="num" href="<?php echo esc_url( $link_url ); ?>"
+                               target="<?php echo esc_attr( $link_target ); ?>">
+                                <?php echo esc_html( $link_title ); ?>
+                            </a>
+                        <?php } ?>
+                    </div>
+                <?php }?>
+                <a href="#" class="burger desctop_hide">
+                    <span class="burger-icon "></span>
+                    <span class="burger-icon "></span>
+                </a>
+            </div>
         </div>
     </header>
