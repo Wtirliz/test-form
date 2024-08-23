@@ -58,8 +58,18 @@
         }, false );
 
         document.addEventListener( 'wpcf7mailsent', function( event ) {
-            $('.wpcf7-response-output').show();
+            let form = event.target;
+            if ($(form).find('.wrap-btn').length > 0) {
+                $('.wpcf7-response-output').show();
+            }
+            if ($(form).find('.btn-group').length > 0) {
+                $('#m-thanks').show();
+            }
         }, false );
+
+        $('#close').on('click', function() {
+            $('#m-thanks').hide();
+        });
         //end form
 
         // Accordion - F.A.Q

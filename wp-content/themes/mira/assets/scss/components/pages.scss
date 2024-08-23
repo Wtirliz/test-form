@@ -375,6 +375,18 @@ footer {
             &:hover {
               opacity: 0.8;
             }
+            animation: flap 2s infinite;
+            @keyframes flap {
+              0% {
+                transform: scaleX(1);
+              }
+              50% {
+                transform: scaleX(0.85);
+              }
+              100% {
+                transform: scaleX(1);
+              }
+            }
           }
         }
       }

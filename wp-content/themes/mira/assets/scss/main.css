@@ -1566,7 +1566,7 @@ div.wpcf7 form.submitting .ajax-loader {
 }
 
 .mobile.safari .mobile_menu_container .bottom-content {
-  padding-bottom: 80px;
+  padding-bottom: 100px;
 }
 
 .alignleft {
@@ -2040,8 +2040,40 @@ footer .row1674 .footer-wrapper .right-content .logo-block .copyright {
   line-height: 100%;
   color: #c1c1c1;
 }
+footer .row1674 .footer-wrapper .right-content .logo-block a {
+  -webkit-animation: flap 2s infinite;
+          animation: flap 2s infinite;
+}
 footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   opacity: 0.8;
+}
+@-webkit-keyframes flap {
+  0% {
+    -webkit-transform: scaleX(1);
+            transform: scaleX(1);
+  }
+  50% {
+    -webkit-transform: scaleX(0.85);
+            transform: scaleX(0.85);
+  }
+  100% {
+    -webkit-transform: scaleX(1);
+            transform: scaleX(1);
+  }
+}
+@keyframes flap {
+  0% {
+    -webkit-transform: scaleX(1);
+            transform: scaleX(1);
+  }
+  50% {
+    -webkit-transform: scaleX(0.85);
+            transform: scaleX(0.85);
+  }
+  100% {
+    -webkit-transform: scaleX(1);
+            transform: scaleX(1);
+  }
 }
 
 .home #logo-footer {
@@ -3019,9 +3051,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .form-subscribe .mc4wp-form-fields {
   position: relative;
 }
-.form-subscribe .invalid .wpcf7-response-output {
-  display: none !important;
-}
 .form-subscribe .wpcf7 {
   position: relative;
 }
@@ -3040,6 +3069,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   padding: 0 0 0 17px;
   margin: 0;
   max-width: 100%;
+}
+.form-subscribe .wpcf7 .wpcf7-form.invalid .wpcf7-response-output {
+  display: none !important;
 }
 .form-subscribe .wpcf7 .wpcf7-not-valid-tip {
   font: 500 14px/1 "Store Norske Skandia", sans-serif;
@@ -3293,5 +3325,211 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   background: #171717;
   -webkit-transform: translate(0, -50%) rotate(0);
           transform: translate(0, -50%) rotate(0);
+}
+
+.contact-form-container {
+  margin-top: 45px;
+  min-height: calc(100vh - 40px);
+  position: relative;
+  padding: 100px 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.contact-form-container .image-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.contact-form-container .form-content {
+  padding: 20px;
+  max-width: 478px;
+  width: 90%;
+  margin: 0 auto;
+  background: rgba(241, 241, 241, 0.2);
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+  border-radius: 0px 35px 0px 0px;
+  position: relative;
+}
+.contact-form-container .form-content h1 {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 100%;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+@media (max-width: 576px) {
+  .contact-form-container .form-content h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+}
+.contact-form-container .form-content p {
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 100%;
+  padding-bottom: 40px;
+  max-width: 295px;
+}
+.contact-form-container .form-content .wpcf7 .wpcf7-response-output {
+  display: none !important;
+}
+.contact-form-container .form-content .wpcf7 .wpcf7-not-valid-tip {
+  font: 500 14px/1 "Store Norske Skandia", sans-serif;
+  left: 10px !important;
+  border-radius: 0 10px 0 0;
+  height: 33px !important;
+  line-height: 33px !important;
+  text-align: start;
+  background: #F1F1F1;
+}
+.contact-form-container .form-content .wpcf7 p {
+  margin-top: 40px;
+  font-size: 10px;
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 110%;
+  color: #ffffff;
+  max-width: 100%;
+  padding-bottom: 20px;
+  width: 95%;
+}
+.contact-form-container .form-content .wpcf7 p a {
+  color: inherit;
+  text-decoration: underline;
+}
+.contact-form-container .form-content .wpcf7 label {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  display: block;
+}
+.contact-form-container .form-content .wpcf7 label .wpcf7-form-control-wrap {
+  margin-top: 5px;
+}
+.contact-form-container .form-content .wpcf7 label input {
+  height: 33px;
+  padding: 10px;
+  font-size: 14px;
+  background-color: #F1F1F1;
+  border: none;
+  border-radius: 0 10px 0 0;
+}
+.contact-form-container .form-content .wpcf7 label input::-webkit-input-placeholder {
+  color: #B5B5B5;
+  font-size: 14px;
+}
+.contact-form-container .form-content .wpcf7 label input::-moz-placeholder {
+  color: #B5B5B5;
+  font-size: 14px;
+}
+.contact-form-container .form-content .wpcf7 label input:-ms-input-placeholder {
+  color: #B5B5B5;
+  font-size: 14px;
+}
+.contact-form-container .form-content .wpcf7 label input::-ms-input-placeholder {
+  color: #B5B5B5;
+  font-size: 14px;
+}
+.contact-form-container .form-content .wpcf7 label input::placeholder {
+  color: #B5B5B5;
+  font-size: 14px;
+}
+.contact-form-container .form-content .wpcf7 label input.wpcf7-not-valid {
+  outline: 1px solid #f33535;
+}
+.contact-form-container .form-content .wpcf7 .btn-group {
+  margin-top: 126px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+@media (max-width: 1140px) {
+  .contact-form-container .form-content .wpcf7 .btn-group {
+    margin-top: 50px;
+  }
+}
+@media (max-width: 576px) {
+  .contact-form-container .form-content .wpcf7 .btn-group {
+    margin-top: 0;
+  }
+}
+.contact-form-container .form-content .wpcf7 .btn-group input[type=submit] {
+  background-color: #ffffff;
+  border: none;
+  padding: 9px 33px;
+  line-height: 1;
+  font-family: "Store Norske Skandia", sans-serif;
+}
+.contact-form-container .form-content .wpcf7 .btn-group a.small {
+  background-color: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  padding: 7.2px 29px;
+  margin-left: 10px;
+}
+.contact-form-container .form-content .modal-thanks {
+  width: 100%;
+  height: 100%;
+  border-radius: 0px 35px 0px 0px;
+  background-color: #F1F1F1;
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: none;
+}
+.contact-form-container .form-content .modal-thanks .modal-thanks_wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.contact-form-container .form-content .modal-thanks .container {
+  max-width: 186px;
+  width: 100%;
+  text-align: center;
+}
+.contact-form-container .form-content .modal-thanks .container .logo {
+  width: 103px;
+  height: 103px;
+  margin: 0 auto 10px auto;
+}
+.contact-form-container .form-content .modal-thanks .container .logo img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.contact-form-container .form-content .modal-thanks .container p {
+  padding-bottom: 50px;
+  color: #02CA82;
+  font-size: 16px;
+}
+.contact-form-container .form-content .modal-thanks .container .small {
+  background-color: transparent;
+  border: 2px solid #02CA82;
+  color: #02CA82;
+  padding: 7.2px 29px;
 }
 /*# sourceMappingURL=main.css.map */
