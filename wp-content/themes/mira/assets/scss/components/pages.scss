@@ -343,9 +343,15 @@ footer {
             .wpcf7-response-output {
               display: none;
             }
+            &.invalid {
+              .wpcf7-response-output {
+                display: none !important;
+                opacity: 0;
+              }
+            }
             &.sent {
               .wpcf7-response-output {
-                background: #02ca82;
+                background-color: $green;
                 position: absolute;
                 margin: 0;
                 top: 0;
@@ -357,6 +363,7 @@ footer {
                 border-radius: 0 10px 0 0;
                 max-width: 100%;
                 font-size: 16px;
+                line-height: 31px;
               }
             }
           }
