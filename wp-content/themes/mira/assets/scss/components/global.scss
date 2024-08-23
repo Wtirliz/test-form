@@ -226,13 +226,10 @@
   .wpcf7-response-output {
     display: none;
     width: 100%;
-    max-width: 300px;
-    margin: 20px auto;
-    padding: 15px 20px;
     cursor: pointer;
     text-align: center;
     color: white;
-    background: #ff5f5f;
+    background: transparent;
     &.wpcf7-mail-sent-ng {
       background: #1091ae;
     }
@@ -774,11 +771,10 @@ div.wpcf7 form.submitting .ajax-loader {
 .mobile.safari {
   .mobile_menu_container {
     .bottom-content {
-      padding-bottom: 80px;
+      padding-bottom: 100px;
     }
   }
 }
-
 
 .alignleft {
   float: left;

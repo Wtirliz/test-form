@@ -108,3 +108,18 @@ function my_acf_admin_head() {
 }
 add_action('acf/input/admin_head', 'my_acf_admin_head');
 
+function custom_validate_zipcode($result, $tag) {
+    $tag = new WPCF7_FormTag($tag);
+
+    if ($tag->name == 'your-zipcode') {
+        $zipcode = $_POST[$tag->name];
+
+        if (!preg_match('/^\d{5}(-\d{4})?$/', $zipcode)) {
+            $result->invalidate($tag, "The zip code you entered was not recognized.");
+        }
+    }
+
+    return $result;
+}
+add_filter('wpcf7_validate_text', 'custom_validate_zipcode', 10, 2);
+add_filter('wpcf7_validate_text*', 'custom_validate_zipcode', 10, 2);

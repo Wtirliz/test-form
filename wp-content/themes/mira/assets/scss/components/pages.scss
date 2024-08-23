@@ -343,9 +343,15 @@ footer {
             .wpcf7-response-output {
               display: none;
             }
+            &.invalid {
+              .wpcf7-response-output {
+                display: none !important;
+                opacity: 0;
+              }
+            }
             &.sent {
               .wpcf7-response-output {
-                background: #02ca82;
+                background-color: $green;
                 position: absolute;
                 margin: 0;
                 top: 0;
@@ -357,6 +363,7 @@ footer {
                 border-radius: 0 10px 0 0;
                 max-width: 100%;
                 font-size: 16px;
+                line-height: 31px;
               }
             }
           }
@@ -374,6 +381,18 @@ footer {
           a {
             &:hover {
               opacity: 0.8;
+            }
+            animation: flap 2s infinite;
+            @keyframes flap {
+              0% {
+                transform: scaleX(1);
+              }
+              50% {
+                transform: scaleX(0.85);
+              }
+              100% {
+                transform: scaleX(1);
+              }
             }
           }
         }
@@ -961,15 +980,33 @@ footer {
             padding: 28px 20px;
             border-radius: 0 30px 0 0;
             background: #f1f1f1;
-            transition: 0.3s all ease;
+            transition: 0.4s all ease;
           }
           &:last-child {
             margin-bottom: 0;
           }
-          &.act {
+          &.active {
+            h3 {
+              color: #02CA82;
+              @include for-size($md){
+                color: #171717;
+              }
+
+              &:before, &:after {
+                background: #02CA82;
+                transform: translate(0, -50%) rotate(0);
+                @include for-size($md){
+                  background: #171717;
+                }
+              }
+            }
             @include for-size($md){
               box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
               background: #02ca82;
+              margin-top: -35px;
+              &:first-child {
+                margin-top: 0;
+              }
             }
           }
           h3 {
@@ -1013,20 +1050,6 @@ footer {
             }
             &:before{
               transform: translate(0, -50%) rotate(90deg);
-            }
-            &.active {
-              color: #02CA82;
-              @include for-size($md){
-                color: #171717;
-              }
-
-              &:before, &:after {
-                background: #02CA82;
-                transform: translate(0, -50%) rotate(0);
-                @include for-size($md){
-                  background: #171717;
-                }
-              }
             }
           }
           .info {

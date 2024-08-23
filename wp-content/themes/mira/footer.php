@@ -102,9 +102,11 @@
                                     <?php echo $formSubTitle; ?>
                                 </div>
                             <?php } ?>
-                            <div class="form-short">
-                                <?php echo $formShort; ?>
-                            </div>
+                            <?php if ($formShort) { ?>
+                                <div class="form-short">
+                                    <?php echo do_shortcode($formShort); ?>
+                                </div>
+                            <?php } ?>
                         </div>
                     <?php } ?>
                     <?php if ($logoFooter || $siteName) { ?>
@@ -130,7 +132,6 @@ $image_menu = get_field( 'image_menu', 'options' );
 $additional_links = get_field( 'additional_links', 'options' );
 $privacy_links = get_field( 'privacy_links', 'options' );
 $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
-$form_subscribe = get_field( 'form_subscribe', 'options' );
 ?>
 <div class="mobile_menu_container desctop_hide cfx">
     <div class="row1670">
@@ -209,9 +210,9 @@ $form_subscribe = get_field( 'form_subscribe', 'options' );
                             <?php echo $text_after_the_picture; ?>
                         </span>
                     <?php } ?>
-                    <?php if ($form_subscribe) { ?>
+                    <?php if ($formShort) { ?>
                         <div class="form-subscribe">
-                            <?php echo do_shortcode($form_subscribe); ?>
+                            <?php echo do_shortcode($formShort); ?>
                         </div>
                     <?php } ?>
                 </div>

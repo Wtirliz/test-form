@@ -122,11 +122,7 @@
   .mc4wp-form-fields {
     position: relative;
   }
-  .invalid{
-    .wpcf7-response-output {
-      display: none !important;
-    }
-  }
+
   .wpcf7 {
     position: relative;
     .wpcf7-form.sent .wpcf7-response-output {
@@ -144,6 +140,11 @@
       padding: 0 0 0 17px;
       margin: 0;
       max-width: 100%;
+    }
+    .wpcf7-form.invalid{
+      .wpcf7-response-output {
+        display: none !important;
+      }
     }
     .wpcf7-not-valid-tip {
       font: 500 14px / 1 "Store Norske Skandia", sans-serif;

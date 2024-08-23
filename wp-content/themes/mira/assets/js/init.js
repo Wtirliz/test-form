@@ -19,35 +19,7 @@
         }
         scrollBodyMenu();
         // End scroll Body Menu
-    /* Accordion - F.A.Q ------------------------------------------------------------*/
-    function accordionFaq() {
-        let $BODY = $('body .small-faq-section');
-        let event = $('.acc_faq .item:first h3');
 
-        $BODY.on('click', '.acc_faq h3', function () {
-            let title = $(this),
-                info = title.next(),
-                groupTitle = $('.acc_faq h3'),
-                group = $('.acc_faq .item'),
-                groupThis = title.parent('.item'),
-                groupText = $('.acc_faq .info');
-
-            if (!title.hasClass('active')) {
-                groupTitle.removeClass('active');
-                group.removeClass('act');
-                title.addClass('active');
-                groupThis.addClass('act');
-                groupText.slideUp(400);
-                info.slideDown(400);
-            } else {
-                groupTitle.removeClass('active').next().slideUp(400);
-                group.removeClass('act');
-            }
-            return false;
-        });
-    }
-
-    accordionFaq();
 
     // $('body:not( .woocommerce )select').selectric({
     //     disableOnMobile: false
@@ -86,8 +58,18 @@
         }, false );
 
         document.addEventListener( 'wpcf7mailsent', function( event ) {
-            $('.wpcf7-response-output').show();
+            let form = event.target;
+            if ($(form).find('.wrap-btn').length > 0) {
+                $('.wpcf7-response-output').show();
+            }
+            if ($(form).find('.btn-group').length > 0) {
+                $('#m-thanks').show();
+            }
         }, false );
+
+        $('#close').on('click', function() {
+            $('#m-thanks').hide();
+        });
         //end form
 
         // Accordion - F.A.Q
@@ -109,10 +91,6 @@
                     item.removeClass('active');
                     info.slideUp(400);
                 }
-            });
-
-            $('.acc_faq').each(function () {
-                $(this).find('.item:first').click();
             });
         }
         accordionFaq();
