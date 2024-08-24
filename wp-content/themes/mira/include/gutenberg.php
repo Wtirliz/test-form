@@ -20,6 +20,7 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/contact-form-page',
         'acf/text-block',
         'acf/faq-section-global',
+        'acf/steps-section'
     );
 
         return $default_allowed_blocks;
@@ -178,5 +179,21 @@ if( function_exists('acf_register_block') ) {
         ),
         'icon' => 'welcome-learn-more',
         'keywords' => array('Block', 'section', 'block', 'faq', 'question', 'answer', 'text', 'info'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'steps-section',
+        'title' => __('Steps section'),
+        'mode' => 'edit',
+        'description' => __('Steps section'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'index-card',
+        'keywords' => array('Block', 'section', 'block', 'steps'),
     ));
 }

@@ -1774,7 +1774,7 @@ footer .row1674 {
 }
 @media (max-width: 576px) {
   footer .row1674 {
-    max-width: 90%;
+    max-width: 89.84%;
   }
 }
 footer .row1674 .footer-wrapper {
@@ -2110,7 +2110,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 576px) {
   .title-page-section .row1286 {
-    max-width: 90%;
+    max-width: 89.84%;
   }
 }
 .title-page-section .row1286 .title-page-wrapper h1 {
@@ -2268,7 +2268,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 576px) {
   .title-two-color-section .row1156 {
-    max-width: 90%;
+    max-width: 89.84%;
   }
 }
 .title-two-color-section .title-two-color-wrapper {
@@ -2321,7 +2321,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 576px) {
   .image-and-info-section .row1548 {
-    max-width: 90%;
+    max-width: 89.84%;
   }
 }
 .image-and-info-section .row1548 .image-and-info-wrapper {
@@ -2519,6 +2519,50 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .image-and-info-section .row1548 .image-and-info-wrapper.right .media-block {
   margin-right: 0 !important;
 }
+.image-and-info-section.steps-section .row1548 {
+  width: 1286px;
+}
+.image-and-info-section.steps-section .row1548 .image-and-info-wrapper .media-block {
+  max-width: 699px;
+  width: 55%;
+  margin-right: 0;
+  border-radius: 0 117px 0 0;
+  overflow: hidden;
+  -webkit-transition: 0.3s all ease;
+  transition: 0.3s all ease;
+}
+@media (max-width: 1728px) {
+  .image-and-info-section.steps-section .row1548 .image-and-info-wrapper .media-block {
+    margin-right: 0;
+  }
+}
+@media (max-width: 768px) {
+  .image-and-info-section.steps-section .row1548 .image-and-info-wrapper .media-block {
+    border-radius: 0 60px 0 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+.image-and-info-section.steps-section .row1548 .image-and-info-wrapper .media-block .image-bg {
+  width: 100%;
+  max-height: 602px;
+  height: 42vw;
+  min-height: 369px;
+}
+.image-and-info-section.steps-section .row1548 .image-and-info-wrapper .media-block .video-bg {
+  width: 100%;
+  max-height: 602px;
+  height: 42vw;
+  min-height: 369px;
+}
+.image-and-info-section.steps-section .row1548 .image-and-info-wrapper .media-block:hover {
+  border-radius: 0;
+}
+@media (max-width: 576px) {
+  .image-and-info-section.steps-section .row1548 .image-and-info-wrapper .info-block .btn-arrow {
+    font-size: 13px;
+  }
+}
 
 /* ==========================================================================
    Big image section
@@ -2669,7 +2713,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 576px) {
   .title-and-button-section .row1548 {
-    max-width: 90%;
+    max-width: 89.84%;
   }
 }
 .title-and-button-section .row1548 .title-and-button-wrapper {
@@ -2767,7 +2811,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 576px) {
   .small-faq-section .row1674 {
-    max-width: 90%;
+    max-width: 89.84%;
   }
 }
 .small-faq-section .row1674 .small-faq-wrapper h2 {
