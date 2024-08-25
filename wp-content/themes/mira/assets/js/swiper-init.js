@@ -2,7 +2,7 @@
     $(document).ready(function () {
         "use strict";
 
-        //swiper more cases
+        //swiper cards-plan
         if ($(window).width() <= 992) {
             const swiperCardsPlan = new Swiper('.swiper-cards-plan', {
                 spaceBetween: 20,
@@ -11,7 +11,7 @@
                 centeredSlides: true,
                 initialSlide: 1,
                 pagination: {
-                    el: ".swiper-cards-plan .swiper-pagination",
+                    el: ".cards-plan-block .swiper-pagination",
                     clickable: true
                 },
                 breakpoints: {
@@ -24,9 +24,41 @@
                 },
             });
         }
-        //end swiper more cases
+        //end swiper cards-plan
 
+        //swiper reviews
+        const swiperContainers = document.querySelectorAll('.swiper-reviews');
 
+        swiperContainers.forEach(container => {
+            const swiperWrapper = container.querySelector('.swiper-wrapper');
+            let slides = swiperWrapper.querySelectorAll('.swiper-slide');
+            let slideCount = slides.length;
+
+            if (slideCount < 4) {
+                while (swiperWrapper.querySelectorAll('.swiper-slide').length < 4) {
+                    slides.forEach(slide => {
+                        const clone = slide.cloneNode(true);
+                        swiperWrapper.appendChild(clone);
+                    });
+                }
+            }
+
+            new Swiper(container, {
+                speed: 800,
+                slidesPerView: 3,
+                centeredSlides: true,
+                loop: true,
+                // autoplay: {
+                //     delay: 1500,
+                //     disableOnInteraction: false,
+                // },
+                pagination: {
+                    el: ".swiper-reviews .swiper-pagination",
+                    clickable: true
+                },
+            });
+        });
+        //end swiper reviews
 
 
 
@@ -63,19 +95,7 @@
         });
         //end swiper testimonials
 
-        //swiper cases
-        const swiperCases = new Swiper('.swiper-cases', {
-            spaceBetween: 6,
-            speed: 1000,
-            slidesPerView: 1,
-            initialSlide: 1,
-            centeredSlides: true,
-            navigation: {
-                nextEl: '.swiper-cases .swiper-btn-next',
-                prevEl: '.swiper-cases .swiper-btn-prev',
-            },
-        });
-        //end swiper cases
+
 
         const swiperMaterials = new Swiper('.swiperMaterials', {
             spaceBetween: 30,

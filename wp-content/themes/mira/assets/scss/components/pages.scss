@@ -1126,10 +1126,10 @@ footer {
   margin: 200px 0 250px;
   overflow: hidden;
   @include for-size(1140px){
-    margin: 120px 0 180px;
+    margin: 120px 0 140px;
   }
   @include for-size(576px){
-    margin: 80px 0 120px;
+    margin: 80px 0;
   }
   h2 {
     text-align: center;
@@ -1144,6 +1144,9 @@ footer {
   }
   .swiper-cards-plan {
     overflow: visible;
+    @include for-size(1140px){
+      padding-bottom: 40px;
+    }
     .swiper-wrapper {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -1229,6 +1232,166 @@ footer {
           }
         }
       }
+    }
+  }
+}
+
+/* ==========================================================================
+   Reviews section
+   ========================================================================== */
+.slider-reviews {
+  margin: 250px 0 300px;
+  h2 {
+    margin-bottom: 60px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 99%;
+    text-align: center;
+    letter-spacing: -0.02em;
+    @media screen and (max-width: 576px) {
+      margin-bottom: 40px;
+    }
+  }
+  .row1300 {
+    width: 1450px;
+    max-width: 96%;
+    @media screen and (max-width: 576px) {
+      max-width: 89.84%;
+    }
+  }
+  .swiper-reviews {
+    position: relative;
+    .slide-reviews {
+      height: 100%;
+      transform: scale(0.68);
+      transition: all 0.8s ease;
+      opacity: 0.5;
+      will-change: transform;
+      position: static !important;
+      @media screen and (max-width: 576px) {
+        transform: scale(1);
+        min-height: 386px;
+        padding-top: 96px;
+      }
+      .rating, .text-content {
+        @media screen and (max-width: 576px) {
+          opacity: 0;
+          position: absolute;
+          top: 0px;
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          width: max-content;
+        }
+      }
+      .text-content {
+        @media screen and (max-width: 576px) {
+          bottom: 0;
+          top: unset;
+          max-width: 353px;
+          left: -100%;
+        }
+      }
+      svg {
+        path {
+          transition: all 0.8s ease;
+          fill: #A9A9A9;
+          @media screen and (max-width: 576px) {
+            transition: all 0.3s ease;
+          }
+
+        }
+      }
+    }
+    .swiper-slide-active {
+      transform: scale(1);
+      opacity: 1;
+      @media screen and (max-width: 576px) {
+        z-index: 100;
+        .image {
+          transform: scale(2);
+        }
+      }
+      .rating, .text-content {
+        @media screen and (max-width: 576px) {
+          opacity: 1;
+        }
+      }
+      svg {
+        path {
+          fill: #EFE464;
+        }
+      }
+    }
+    .rating {
+      text-align: center;
+      margin: 0 auto 20px auto;
+      &.star1 {
+        svg {
+          display: none;
+          &:first-child {
+            display: inline;
+          }
+        }
+      }
+      &.star2 {
+        svg {
+          display: none;
+          &:first-child, &:last-child {
+            display: inline;
+          }
+        }
+
+      }
+      &.star3 {
+        svg {
+          &:first-child, &:nth-child(4) {
+            display: none;
+          }
+        }
+
+      }
+      &.star4 {
+        svg {
+          &:first-child {
+            display: none;
+          }
+        }
+      }
+    }
+    .image {
+      width: 336px;
+      height: 327px;
+      margin: 0 auto 30px auto;
+      transition: all 0.8s ease;
+      @media screen and (max-width: 576px) {
+        width: 116px;
+        height: 113px;
+        margin-bottom: 0;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+    }
+    .text-content {
+      transition: all 0.3s ease;
+    }
+    h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      @media screen and (max-width: 1140px) {
+        font-size: 20px;
+      }
+      span {
+        font-weight: bold;
+      }
+    }
+    p {
+      text-align: center;
     }
   }
 }

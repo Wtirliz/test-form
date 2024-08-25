@@ -124,3 +124,30 @@ $(document).ready(function () {
         $(".wpcf7-not-valid-tip").remove();
     }, false );
 });
+
+
+
+
+var splide = new Splide('.splide', {
+    type   : 'loop',
+    perPage: 1,
+    // focus  : 'center',
+    cloneStatus : true,
+    autoplay: true,
+    autoScroll: {
+        speed: 1,
+    },
+});
+
+splide.on('move', function (newIndex) {
+    splide.Components.Elements.slides.forEach(function (slide, index) {
+        if (index === newIndex) {
+            slide.style.transform = 'scale(1)';
+            slide.classList.add('is-active');
+        } else {
+            slide.style.transform = 'scale(0.68)';
+            slide.classList.remove('is-active');
+        }
+    });
+});
+splide.mount();
