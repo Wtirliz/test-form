@@ -9,6 +9,7 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'core/heading',
         'core/list',
         'core/list-item',
+        'core/quote',
         'acf/title-page-section',
         'acf/banner-section-about-us',
         'acf/title-two-color-section',
@@ -18,11 +19,14 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/text-block',
         'acf/faq-section',
         'acf/contact-form-page',
-        'acf/text-block',
         'acf/faq-section-global',
         'acf/steps-section',
         'acf/reviews-section',
         'acf/cards-plan-section',
+        'acf/left-text',
+        'acf/two-images-section',
+        'acf/full-screen-media',
+        'acf/text-image-block',
     );
 
         return $default_allowed_blocks;
@@ -229,5 +233,63 @@ if( function_exists('acf_register_block') ) {
         ),
         'icon' => 'testimonial',
         'keywords' => array('Block', 'section', 'block', 'reviews'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'left-text',
+        'title' => __('Left text'),
+        'mode' => 'edit',
+        'description' => __('Left text'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'custom-blocks',
+        'icon' => 'align-pull-right',
+        'keywords' => array('text', 'block', 'left'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'two-images-section',
+        'title' => __('Two images section'),
+        'mode' => 'edit',
+        'description' => __('Two images section'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'custom-blocks',
+        'icon' => 'format-gallery',
+        'keywords' => array('block', 'images'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'full-screen-media',
+        'title' => __('Big image'),
+        'mode' => 'edit',
+        'description' => __('Full width image'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'cover-image',
+        'keywords' => array('Block', 'section', 'block', 'media', 'image', 'video', 'text'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'text-image-block',
+        'title' => __('Image text block'),
+        'mode' => 'edit',
+        'description' => __('Image text block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'embed-photo',
+        'keywords' => array('Block', 'section', 'block', 'image', 'text'),
     ));
 }

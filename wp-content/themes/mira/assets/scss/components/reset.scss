@@ -292,6 +292,15 @@ i {
   }
 }
 
+.row1286 {
+  width: 1286px;
+  max-width: 96%;
+  margin: 0 auto;
+  @include for-size($xs) {
+    max-width: 89.84%;
+  }
+}
+
 .swiper-pagination{
   bottom: 0px!important;
   .swiper-pagination-bullet{
