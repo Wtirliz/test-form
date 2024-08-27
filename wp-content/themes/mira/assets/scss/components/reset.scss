@@ -220,6 +220,54 @@ i {
     font-size: 14px;
   }
 }
+
+.btn-num {
+  height: 36px;
+  padding: 12.56px 15px 7.5px 15px!important;
+  min-width: 116px;
+  transition: max-width 0.5s ease, min-width 0.5s ease;
+  overflow: hidden;
+  position: relative;
+  @include for-size(576px) {
+    height: 32px;
+    min-width: 112px;
+    padding: 8.56px 15px 7.5px 15px!important;
+  }
+  @media (any-hover: hover) {
+    &:hover{
+      text-decoration: none;
+      min-width: 188px;
+      border-radius: 40px;
+      &:after {
+        opacity: 0;
+        z-index: -1;
+        color: transparent;
+      }
+      &:before {
+        z-index: 1;
+        opacity: 1;
+        color: inherit;
+      }
+    }
+  }
+  &:before {
+    content: attr(data-hover);
+    opacity: 0;
+    transition: all 0.5s ease;
+    position: absolute;
+    z-index: -1;
+    color: transparent;
+    width: max-content;
+  }
+  &:after {
+    content: attr(data-text);
+    z-index: 1;
+    transition: all 0.3s ease;
+    position: absolute;
+    opacity: 1;
+    width: max-content;
+  }
+}
 .link {
   color: $blue;
   position: relative;
