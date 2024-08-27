@@ -4027,7 +4027,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
     border-radius: 0px 38.8115px 0px 0px;
   }
 }
-.single-blog .image img {
+.single-blog .image img, .single-blog .image .video-bg {
   width: 100%;
   max-height: 510px;
   height: 33vw;
@@ -4038,12 +4038,12 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   transition: all 0.3s ease;
 }
 @media (max-width: 768px) {
-  .single-blog .image img {
+  .single-blog .image img, .single-blog .image .video-bg {
     height: 59vw;
   }
 }
 @media (max-width: 576px) {
-  .single-blog .image img {
+  .single-blog .image img, .single-blog .image .video-bg {
     border-radius: 0px 38.8115px 0px 0px;
     min-height: 235px;
   }

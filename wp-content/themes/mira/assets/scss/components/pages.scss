@@ -1943,7 +1943,7 @@ footer {
     @include for-size(576px) {
       border-radius: 0px 38.8115px 0px 0px;
     }
-    img {
+    img, .video-bg {
       width: 100%;
       max-height: 510px;
       height: 33vw;
