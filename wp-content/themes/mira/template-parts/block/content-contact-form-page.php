@@ -8,21 +8,29 @@
 $title_for_contact_form = get_field('title_for_contact_form');
 $subtitle_for_contact_form = get_field('subtitle_for_contact_form');
 $select_form = get_field('select_form');
-$background = get_field('background');
+$background_image = get_field('background_image');
 $text_modal = get_field( 'text_modal', 'options' );
 $logo_modal = get_field( 'logo_modal', 'options' );
+$background_video = get_field('background_video');
+$select = get_field('select_video_or_image');
 ?>
 <?php if ($select_form) { ?>
         <div class="contact-form-container">
-            <picture>
-                <?php if (!empty($background)) { ?>
-                    <img class="image-bg"
-                         srcset="<?php echo esc_url($background['url']); ?> 2x"
-                         src="<?php echo esc_url($background['url']); ?>"
-                         alt="<?php echo esc_attr($background['alt']); ?>"
-                         title="<?php echo esc_attr($background['title']); ?>">
+            <?php if ($select === 'video') { ?>
+                <?php if (!empty($background_video)) { ?>
+                    <video class="video-bg" autoplay muted playsinline loop>
+                        <source type="video/mp4" src="<?php echo esc_url($background_video['url']); ?>">
+                    </video>
                 <?php } ?>
-            </picture>
+            <?php } elseif ($select === 'image') { ?>
+                <?php if (!empty($background_image)) { ?>
+                    <img class="image-bg"
+                         srcset="<?php echo esc_url($background_image['url']); ?> 2x"
+                         src="<?php echo esc_url($background_image['url']); ?>"
+                         alt="<?php echo esc_attr($background_image['alt']); ?>"
+                         title="<?php echo esc_attr($background_image['title']); ?>">
+                <?php } ?>
+            <?php } ?>
             <div class="form-content">
                 <?php if ($title_for_contact_form) { ?>
                     <h1>

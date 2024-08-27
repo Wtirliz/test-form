@@ -23,13 +23,15 @@
     echo '<div class="scroll-container">';
     echo '<ul class="style-list blog-category filter-wrapper-category tabs">';
 
-//    $all_link = get_post_type_archive_link('post');
-//    if ($current_term == '') {
-//        echo '<li class="btn-filter tab"><a href="' . $all_link . '">' . __('Filter', 'garvis') . '</a></li>';
-//    } else {
-//        echo '<li class="btn-filter tab"><a href="' . $all_link . '">' . __('Filter', 'garvis') . '</a></li>';
-//    }
     echo '<li class="btn-filter">' . __('Filter', 'mira') . '</li>';
+
+    $all_link = get_post_type_archive_link('post');
+    if ($current_term == '') {
+        echo '<li class="category-item active tab"><a  class="category-post" href="' . $all_link . '">' . __('All', 'garvis') . '</a></li>';
+    } else {
+        echo '<li class="category-item tab"><a class="category-post" href="' . $all_link . '">' . __('All', 'garvis') . '</a></li>';
+    }
+
     if ($terms && !is_wp_error($terms)) {
         foreach ($terms as $term) {
             $color = get_term_meta($term->term_id, 'category_color', true);
@@ -92,7 +94,7 @@
     echo '<div class="wrapper-child-list-category">';
     if ($child_terms && !is_wp_error($child_terms) && !empty($thisChildParent)) {
         echo '<div class="group-tabs-child">';
-        echo '<div class="row1286">';
+        echo '<div class="row1548">';
         echo '<div class="scroll-container">';
         echo '<ul class="child-list-category tabs">';
         foreach ($child_terms as $child) {
@@ -111,7 +113,7 @@
     }
     echo '</div>';
 
-    echo '<div class="row1286">';
+    echo '<div class="row1548">';
 
     $args = array(
         'post_type' => 'post',
