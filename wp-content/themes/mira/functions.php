@@ -157,3 +157,51 @@ function save_category_color($term_id) {
     }
 }
 add_action('edited_category', 'save_category_color');
+
+
+function custom_rewrite_rules()
+{
+    add_rewrite_rule(
+        '^blog/category-([^/]+)/?$',
+        'index.php?category_name=$matches[1]',
+        'top'
+    );
+    add_rewrite_rule(
+        '^blog/category-([^/]+)/page/([0-9]{1,})/?$',
+        'index.php?category_name=$matches[1]&paged=$matches[2]',
+        'top'
+    );
+    add_rewrite_rule(
+        '^blog/category-([^/]+)/category-([^/]+)/?$',
+        'index.php?category_name=$matches[2]',
+        'top'
+    );
+
+}
+add_action('init', 'custom_rewrite_rules', 10, 0);
+
+function add_query_vars_filter($vars)
+{
+    $vars[] = "category";
+    $vars[] = 'author_name';
+    $vars[] = 'category_name';
+
+    return $vars;
+}
+
+function custom_taxonomy_link($url, $term, $taxonomy)
+{
+    if ('category' === $taxonomy) {
+        if ($term->parent) {
+            $parent = get_term($term->parent, 'category');
+            $url = str_replace('/category/' . $parent->slug . '/', '/blog/category-' . $parent->slug . '/category-', $url);
+        } else {
+            $url = str_replace('/category/', '/blog/category-', $url);
+        }
+    }
+    return $url;
+}
+
+add_filter('term_link', 'custom_taxonomy_link', 10, 3);
+
+
