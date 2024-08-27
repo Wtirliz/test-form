@@ -70,6 +70,33 @@ $reviews = get_field('reviews');
                 </div>
                 <div class="swiper-pagination"></div>
             </div>
+            <div class="swiper swiper-reviews-bottom">
+                <div class="swiper-wrapper">
+                    <?php foreach ($reviews as $item) {
+                        $text_reviews = $item['text_reviews'];
+                        $author_reviews = $item['author_reviews'];
+                        $company_name = $item['company_name'];?>
+                        <div class="swiper-slide slide-reviews">
+                            <?php if ($text_reviews || $author_reviews || $company_name) { ?>
+                                <div class="text-content">
+                                    <?php if ($text_reviews || $author_reviews) { ?>
+                                        <h3 class="title-h3">
+                                            <?php echo $text_reviews; ?>
+                                            <span>—<?php echo $author_reviews; ?></span>
+                                        </h3>
+                                    <?php } ?>
+                                    <?php if ($company_name) { ?>
+                                        <p>
+                                            <?php echo $company_name; ?>
+                                        </p>
+                                    <?php } ?>
+                                </div>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
         <?php } ?>
     </div>
 </div>
