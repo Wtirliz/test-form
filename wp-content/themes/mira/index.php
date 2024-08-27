@@ -1,41 +1,58 @@
-<?php get_header();
-if ( is_home() ) {
-	$queryname = get_the_title( BLOG_ID );
-} else {
-	$queryname = 'Archive of ' . get_the_archive_title();
-} ?>
-<div id="content" class="wrap index-style flex">
-	<main class="index-main col-9 sm-12 sm-bottom">
-		<?php if ( is_search() ) { ?>
-		<h1 class="page-title"><?php printf( esc_html__( 'Search Results for: %s' ), '<span>' . get_search_query() . '</span>' ); ?></h1>
-		<?php } else {
-			echo '<h1 class="page-title">' . $queryname . '</h1>';
-		} ?>
-		<?php if ( have_posts() ) : while ( have_posts() ) :
-		the_post(); ?>
-		<div class="post-item flex">
-			<a class="post-thumbnail bg-center col-3 sm-12 sm-bottom" href="<?php the_permalink(); ?>"
-				style="background-image:url(
-				<?php echo post_img( 'thumbnail' ); ?>); ">
-			</a>
-			<div class="post-content col-9 sm-12">
-				<a title="Read more" class="post-title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-				<div class="author">
-					<?php the_author() ?>
-				</div>
-				<div class="ccount">
-					<?php comments_number( 'No comments', 'One comment', '% comments' ); ?>
-				</div>
-				<time><?php echo get_the_date( 'j F, Y' ); ?></time>
-				<?php echo wp_trim_words( strip_shortcodes( get_the_content() ), 20, "..." ); ?>
-			</div>
-		</div>
-		<?php endwhile;
-		endif; ?>
-		<?php if ( function_exists( 'wp_pagenavi' ) ) {
-			wp_pagenavi();
-		} ?>
-	</main>
-	<?php get_sidebar(); ?>
-</div>
+<?php
+/**
+ *   Archive blog
+ **/
+get_header();
+$title_blog = get_post_meta(get_option('page_for_posts'), 'title_blog', true);
+$descriptionBlack_blog = get_post_meta(get_option('page_for_posts'), 'description_black_blog', true);
+$descriptionGray_blog = get_post_meta(get_option('page_for_posts'), 'description_gray_blog', true);
+$current_post_id = get_the_ID();
+
+$title_bottom_section = get_post_meta(get_option('page_for_posts'), 'title_bottom_section', true);
+$button_bottom_section = get_post_meta(get_option('page_for_posts'), 'button_bottom_section', true);
+?>
+    <div class="title-page-section">
+        <div class="row1286">
+            <?php if ($title_blog || $descriptionBlack_blog || $descriptionGray_blog) { ?>
+                <div class="title-page-wrapper">
+                    <?php if ($title_blog) { ?>
+                        <h1>
+                            <?php echo $title_blog; ?>
+                        </h1>
+                    <?php } ?>
+                    <?php if ($descriptionBlack_blog) { ?>
+                        <div class="description black">
+                            <?php echo $descriptionBlack_blog; ?>
+                        </div>
+                    <?php } ?>
+                    <?php if ($descriptionGray_blog) { ?>
+                        <div class="description gray">
+                            <?php echo $descriptionGray_blog; ?>
+                        </div>
+                    <?php } ?>
+                </div>
+            <?php } ?>
+        </div>
+    </div>
+<?php get_template_part('/template-parts/filter-blog'); ?>
+<?php if ($title_bottom_section || $button_bottom_section) { ?>
+    <div class="title-and-button-section">
+        <div class="row1548">
+            <div class="title-and-button-wrapper">
+                <?php if ($title_bottom_section) { ?>
+                    <h2 class="title-big">
+                        <?php echo $title_bottom_section; ?>
+                    </h2>
+                <?php } ?>
+                <?php if( $button_bottom_section ) {
+                    $link_url = $button_bottom_section['url'];
+                    $link_title = $button_bottom_section['title'];
+                    $link_target = $button_bottom_section['target'] ? $button_bottom_section['target'] : '_self';
+                    ?>
+                    <a class="btn-pink" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>"><?php echo esc_html( $link_title ); ?></a>
+                <?php } ?>
+            </div>
+        </div>
+    </div>
+<?php } ?>
 <?php get_footer(); ?>

@@ -95,6 +95,23 @@
         }
         accordionFaq();
         // End Accordion - F.A.Q
+
+        //Archive cases category
+        $(document).on('click', '.btn-filter', function() {
+            $(this).toggleClass('active');
+            if ($(this).hasClass('active')) {
+                $('.category-item').each(function(index) {
+                    $(this).stop().css('opacity', '0').show().animate({ opacity: 1 }, 100);
+                });
+            } else {
+                $('.category-item').each(function(index) {
+                    $(this).stop().animate({ opacity: 0 }, 100, function() {
+                        $(this).hide();
+                    });
+                });
+            }
+        });
+
     });
 }(jQuery));
 

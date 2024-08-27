@@ -108,6 +108,7 @@ function my_acf_admin_head() {
 }
 add_action('acf/input/admin_head', 'my_acf_admin_head');
 
+//validate input zip-code
 function custom_validate_zipcode($result, $tag) {
     $tag = new WPCF7_FormTag($tag);
 
@@ -123,3 +124,84 @@ function custom_validate_zipcode($result, $tag) {
 }
 add_filter('wpcf7_validate_text', 'custom_validate_zipcode', 10, 2);
 add_filter('wpcf7_validate_text*', 'custom_validate_zipcode', 10, 2);
+
+//reading_time
+function reading_time() {
+    global $post;
+    $content = apply_filters('the_content', get_the_content());
+    $content_clean = strip_tags($content);
+    $word_count = str_word_count($content_clean);
+    $readingtime = ceil($word_count / 180);
+    $timer = " min read";
+    $totalreadingtime = $readingtime . $timer;
+
+    return $totalreadingtime;
+}
+
+
+//color category
+function add_category_color_field($term) {
+    $color = get_term_meta($term->term_id, 'category_color', true); ?>
+    <tr class="form-field term-color-wrap">
+        <th scope="row"><label for="category-color"><?php _e('Category Color', 'textdomain'); ?></label></th>
+        <td>
+            <input type="color" name="category_color" id="category-color" value="<?php echo esc_attr($color) ? esc_attr($color) : '#ffffff'; ?>">
+        </td>
+    </tr>
+<?php }
+add_action('category_edit_form_fields', 'add_category_color_field');
+
+function save_category_color($term_id) {
+    if (isset($_POST['category_color']) && $_POST['category_color'] !== '') {
+        update_term_meta($term_id, 'category_color', sanitize_hex_color($_POST['category_color']));
+    }
+}
+add_action('edited_category', 'save_category_color');
+
+
+function custom_rewrite_rules()
+{
+    add_rewrite_rule(
+        '^blog/category-([^/]+)/?$',
+        'index.php?category_name=$matches[1]',
+        'top'
+    );
+    add_rewrite_rule(
+        '^blog/category-([^/]+)/page/([0-9]{1,})/?$',
+        'index.php?category_name=$matches[1]&paged=$matches[2]',
+        'top'
+    );
+    add_rewrite_rule(
+        '^blog/category-([^/]+)/category-([^/]+)/?$',
+        'index.php?category_name=$matches[2]',
+        'top'
+    );
+
+}
+add_action('init', 'custom_rewrite_rules', 10, 0);
+
+function add_query_vars_filter($vars)
+{
+    $vars[] = "category";
+    $vars[] = 'author_name';
+    $vars[] = 'category_name';
+
+    return $vars;
+}
+
+function custom_taxonomy_link($url, $term, $taxonomy)
+{
+    if ('category' === $taxonomy) {
+        if ($term->parent) {
+            $parent = get_term($term->parent, 'category');
+            $url = str_replace('/category/' . $parent->slug . '/', '/blog/category-' . $parent->slug . '/category-', $url);
+        } else {
+            $url = str_replace('/category/', '/blog/category-', $url);
+        }
+    }
+    return $url;
+}
+
+add_filter('term_link', 'custom_taxonomy_link', 10, 3);
+
+
