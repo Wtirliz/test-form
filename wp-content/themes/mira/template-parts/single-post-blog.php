@@ -9,11 +9,17 @@ if ( $categories ) {
     }
 }
 $current_post_id = get_the_ID();
+$preview_video_post = get_field('preview_video_post');
 ?>
 <article class="single-blog <?php echo $category_classes ?>">
     <a href="<?php the_permalink(); ?>">
         <div class="image">
-            <?php if (get_the_post_thumbnail()) {
+            <?php if (!empty($preview_video_post)) { ?>
+                <video id="videoPlayer" class="video-bg" playsinline autoplay muted loop>
+                    <source src="<?php echo esc_url($preview_video_post['url']); ?>" type="video/mp4">
+                    <source src="<?php echo esc_url($preview_video_post['url']); ?>" type="video/webm">
+                </video>
+            <?php } elseif (get_the_post_thumbnail()) {
                 the_post_thumbnail();
             } else { ?>
                 <img src="<?php echo theme(); ?>/assets/img/holder.png" alt="image">

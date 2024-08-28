@@ -78,10 +78,10 @@
                 slidesPerView: 3,
                 centeredSlides: true,
                 loop: true,
-                // autoplay: {
-                //     delay: 1500,
-                //     disableOnInteraction: false,
-                // },
+                autoplay: {
+                    delay: 1500,
+                    disableOnInteraction: false,
+                },
                 thumbs: {
                     swiper: swiperBottom,
                 },

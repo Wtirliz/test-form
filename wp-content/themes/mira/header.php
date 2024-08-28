@@ -45,7 +45,7 @@ $number_phone = get_field( 'number_phone', 'options' );
                             $link_title = $number_phone['title'];
                             $link_target = $number_phone['target'] ? $number_phone['target'] : '_self';
                             ?>
-                            <a class="num" href="<?php echo esc_url( $link_url ); ?>"
+                            <a class="num" href="<?php echo esc_url( $link_url ); ?>" rel="nofollow"
                                target="<?php echo esc_attr( $link_target ); ?>">
                                 <?php echo esc_html( $link_title ); ?>
                             </a>

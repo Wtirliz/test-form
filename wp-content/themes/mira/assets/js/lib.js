@@ -123,4 +123,16 @@ $(document).ready(function () {
     document.addEventListener( 'wpcf7submit', function( event ) {
         $(".wpcf7-not-valid-tip").remove();
     }, false );
+
+    function numberPhone() {
+        $('.wpcf7-tel, input[name="your-zipcode"]').on('keypress', function (e) {
+            let key = String.fromCharCode(e.which);
+            let allowedCharacters = /[0-9+-]/;
+
+            if (!allowedCharacters.test(key)) {
+                e.preventDefault();
+            }
+        });
+    }
+    numberPhone();
 });

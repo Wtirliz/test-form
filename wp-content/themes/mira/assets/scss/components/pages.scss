@@ -766,6 +766,9 @@ footer {
     }
   }
   &.steps-section {
+    @include for-size($xs) {
+      margin: 60px 0;
+    }
     .row1548 {
       width: 1300px;
       .image-and-info-wrapper {
@@ -995,7 +998,8 @@ footer {
   background: #f1f1f1;
   padding: 30px 0 127px;
   @include for-size($md){
-  padding: 80px 0;
+  padding: 0;
+    margin: 80px 0;
     background: transparent;
   }
   .row1674 {
@@ -1245,7 +1249,7 @@ footer {
     margin: 200px 0;
   }
   @media screen and (max-width: 576px) {
-    margin: 120px 0;
+    margin: 120px 0 80px 0;
   }
   h2 {
     margin-bottom: 60px;
@@ -1441,10 +1445,9 @@ footer {
    ========================================================================== */
 .single-post-temp {
   .banner-full-section {
-    margin-top: 54px;
+    margin-top: 0;
     margin-bottom: 100px;
     @media screen and (max-width: 576px) {
-      margin-top: 48px;
       margin-bottom: 20px;
     }
   }
@@ -1695,6 +1698,7 @@ footer {
   letter-spacing: 0.02em;
   display: inline-block;
   margin-bottom: 10px;
+  text-transform: uppercase;
 }
 
 .wp-block-quote {
@@ -1857,7 +1861,6 @@ footer {
       }
     }
     .category-item {
-
       opacity: 0;
       display: none;
       a {
@@ -1874,7 +1877,8 @@ footer {
       }
     }
 
-    .category-item :hover {
+    .category-item:hover {
+      color: var(--hover-color);
       a {
         color: var(--hover-color);
       }
@@ -1904,7 +1908,6 @@ footer {
   }
   .btn-wrap {
     text-align: center;
-    margin-bottom: 50px;
     .btn-global {
       background-color: $light_gray;
       min-width: 171px;
@@ -1926,6 +1929,7 @@ footer {
 .single-blog {
   &:hover {
     .image {
+      border-radius: 0;
       img {
         border-radius: 0;
       }
@@ -1936,7 +1940,11 @@ footer {
   }
   .image {
     margin-bottom: 20px;
-    img {
+    border-radius: 0 84px 0 0;
+    @include for-size(576px) {
+      border-radius: 0px 38.8115px 0px 0px;
+    }
+    img, .video-bg {
       width: 100%;
       max-height: 510px;
       height: 33vw;

@@ -1,5 +1,5 @@
 <?php get_header(); ?>
-<div id="content" class="error-page">
+<div class="error-page">
     <main>
         <article>
             <h1><?php echo __("Oops! Something went wrong.", "mira") ?></h1>
