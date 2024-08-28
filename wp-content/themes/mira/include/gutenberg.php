@@ -27,6 +27,7 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/two-images-section',
         'acf/full-screen-media',
         'acf/text-image-block',
+        'acf/map',
     );
 
         return $default_allowed_blocks;
@@ -291,5 +292,21 @@ if( function_exists('acf_register_block') ) {
         ),
         'icon' => 'embed-photo',
         'keywords' => array('Block', 'section', 'block', 'image', 'text'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'map',
+        'title' => __('Map'),
+        'mode' => 'edit',
+        'description' => __('Map'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'admin-site',
+        'keywords' => array('map', 'locations', 'service'),
     ));
 }
