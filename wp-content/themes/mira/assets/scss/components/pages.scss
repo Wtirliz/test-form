@@ -766,6 +766,9 @@ footer {
     }
   }
   &.steps-section {
+    @include for-size($xs) {
+      margin: 60px 0;
+    }
     .row1548 {
       width: 1300px;
       .image-and-info-wrapper {
@@ -1246,7 +1249,7 @@ footer {
     margin: 200px 0;
   }
   @media screen and (max-width: 576px) {
-    margin: 120px 0;
+    margin: 120px 0 80px 0;
   }
   h2 {
     margin-bottom: 60px;
@@ -1442,10 +1445,9 @@ footer {
    ========================================================================== */
 .single-post-temp {
   .banner-full-section {
-    margin-top: 54px;
+    margin-top: 0;
     margin-bottom: 100px;
     @media screen and (max-width: 576px) {
-      margin-top: 48px;
       margin-bottom: 20px;
     }
   }
@@ -1906,7 +1908,6 @@ footer {
   }
   .btn-wrap {
     text-align: center;
-    margin-bottom: 50px;
     .btn-global {
       background-color: $light_gray;
       min-width: 171px;

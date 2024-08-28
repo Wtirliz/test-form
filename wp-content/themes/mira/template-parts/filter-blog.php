@@ -91,28 +91,6 @@
         'parent' => $thisChildParent
     ));
 
-    echo '<div class="wrapper-child-list-category">';
-    if ($child_terms && !is_wp_error($child_terms) && !empty($thisChildParent)) {
-        echo '<div class="group-tabs-child">';
-        echo '<div class="row1548">';
-        echo '<div class="scroll-container">';
-        echo '<ul class="child-list-category tabs">';
-        foreach ($child_terms as $child) {
-            if ($current_term == $child->slug) {
-                echo '<li class="child-category-item active active-none tab">';
-                echo '<a href="' . get_term_link($child) . '">' . $child->name . '</a>';
-                echo '</li>';
-            } else {
-                echo '<li class="child-category-item tab"><a href="' . get_term_link($child) . '">' . $child->name . '</a></li>';
-            }
-        }
-        echo '</ul>';
-        echo '</div>';
-        echo '</div>';
-        echo '</div>';
-    }
-    echo '</div>';
-
     echo '<div class="row1548">';
 
     $args = array(
@@ -166,7 +144,6 @@
         echo '</div>';
         echo '</div>';
     endif;
-    echo '</div>';
     wp_reset_postdata();
     ?>
 

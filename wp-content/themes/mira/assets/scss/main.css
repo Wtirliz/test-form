@@ -330,7 +330,7 @@ i {
 
 .btn-num {
   height: 36px;
-  padding: 12.56px 15px 7.5px 15px !important;
+  padding: 9.56px 15px 7.5px 15px !important;
   min-width: 116px;
   -webkit-transition: max-width 0.5s ease, min-width 0.5s ease;
   transition: max-width 0.5s ease, min-width 0.5s ease;
@@ -347,7 +347,7 @@ i {
 @media (any-hover: hover) {
   .btn-num:hover {
     text-decoration: none;
-    min-width: 188px;
+    min-width: 145px;
     border-radius: 40px;
   }
   .btn-num:hover:after {
@@ -860,6 +860,12 @@ i {
   position: relative;
   width: 100%;
   min-height: 100%;
+  padding-top: 54px;
+}
+@media screen and (max-width: 576px) {
+  #wrap {
+    padding-top: 48px;
+  }
 }
 
 .c {
@@ -2599,6 +2605,11 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .image-and-info-section .row1548 .image-and-info-wrapper.right .media-block {
   margin-right: 0 !important;
 }
+@media (max-width: 576px) {
+  .image-and-info-section.steps-section {
+    margin: 60px 0;
+  }
+}
 .image-and-info-section.steps-section .row1548 {
   width: 1300px;
 }
@@ -3186,7 +3197,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media screen and (max-width: 576px) {
   .slider-reviews {
-    margin: 120px 0;
+    margin: 120px 0 80px 0;
   }
 }
 .slider-reviews h2 {
@@ -3391,12 +3402,11 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
    Single post
    ========================================================================== */
 .single-post-temp .banner-full-section {
-  margin-top: 54px;
+  margin-top: 0;
   margin-bottom: 100px;
 }
 @media screen and (max-width: 576px) {
   .single-post-temp .banner-full-section {
-    margin-top: 48px;
     margin-bottom: 20px;
   }
 }
@@ -3987,7 +3997,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .blog-posts .btn-wrap {
   text-align: center;
-  margin-bottom: 50px;
 }
 .blog-posts .btn-wrap .btn-global {
   background-color: #F1F1F1;
@@ -4559,8 +4568,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 
 .contact-form-container {
-  margin-top: 45px;
-  min-height: calc(100vh - 40px);
+  min-height: calc(100vh - 48px);
   position: relative;
   padding: 100px 0;
   display: -webkit-box;

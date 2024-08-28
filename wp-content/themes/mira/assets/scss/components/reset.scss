@@ -223,7 +223,7 @@ i {
 
 .btn-num {
   height: 36px;
-  padding: 12.56px 15px 7.5px 15px!important;
+  padding: 9.56px 15px 7.5px 15px!important;
   min-width: 116px;
   transition: max-width 0.5s ease, min-width 0.5s ease;
   overflow: hidden;
@@ -236,7 +236,7 @@ i {
   @media (any-hover: hover) {
     &:hover{
       text-decoration: none;
-      min-width: 188px;
+      min-width: 145px;
       border-radius: 40px;
       &:after {
         opacity: 0;
