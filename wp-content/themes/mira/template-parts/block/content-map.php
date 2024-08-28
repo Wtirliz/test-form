@@ -2,7 +2,7 @@
 /**
  * Block Name: Map
  *
- * This is the template that displays the Left text.
+ * This is the template that displays Map.
  */
 $mapText = get_field('text_map', 'options');
 $locations = get_field('locations', 'options');
@@ -79,7 +79,7 @@ $locations = get_field('locations', 'options');
                         <br>
                         <?php echo __('We might be coming to your area soon. Get in touch to learn more.', 'mira'); ?>
                     </p>
-                    <?php echo do_shortcode( '[contact-form-7 id="d5641cf" title="location"]' ); ?>
+                    <?php echo do_shortcode( '[contact-form-7 id="67da5d6" title="location"]' ); ?>
 
                 </div>
             </div>
