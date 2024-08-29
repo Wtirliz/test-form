@@ -87,114 +87,14 @@
                 },
                 on: {
                     slideChange: function () {
-                        swiperBottom.update(); // Обновляем конкретный экземпляр Swiper
+                        swiperBottom.update();
                     }
                 },
             });
         });
         //end swiper reviews
 
-        //swiper testimonials
-        const swiperTestimonials = new Swiper('.swiper-testimonials', {
-            spaceBetween: 20,
-            effect: "fade",
-            initialSlide: 0,
-            navigation: {
-                nextEl: '.testimonials .swiper-btn-next, .slider-testimonials-services .swiper-btn-next',
-                prevEl: '.testimonials .swiper-btn-prev, .slider-testimonials-services .swiper-btn-prev',
-            },
-        });
-        $('.post-type-archive-testimonials .category-filter').on('click', function(e) {
-            e.preventDefault();
 
-            $('.category-filter').removeClass('active');
-            $(this).addClass('active');
-
-            let category = $(this).data('category');
-
-            $('.testimonials .testimonial-item').each(function() {
-                if (category === 'all' || $(this).hasClass(category)) {
-                    $(this).show();
-                } else {
-                    $(this).hide();
-                }
-            });
-            swiperTestimonials.update();
-            swiperTestimonials.slideTo(0);
-        });
-        //end swiper testimonials
-
-
-
-        const swiperMaterials = new Swiper('.swiperMaterials', {
-            spaceBetween: 30,
-            speed: 800,
-            slidesPerView: 1,
-            navigation: {
-                nextEl: '.swiperMaterials .swiper-btn-next',
-                prevEl: '.swiperMaterials .swiper-btn-prev',
-            },
-        });
-
-        const swiperBenefits = new Swiper(".benefits-swiper", {
-            spaceBetween: 60,
-            speed: 400,
-            slidesPerView: 1,
-            pagination: {
-                el: ".benefits-swiper .swiper-pagination",
-                clickable: true
-            },
-        });
-
-        //swiper image slider cases
-        const swiperImage = new Swiper('.swiper-image-block', {
-            spaceBetween: 20,
-            speed: 1000,
-            slidesPerView: 1,
-            pagination: {
-                el: ".swiper-image-block .swiper-pagination",
-                clickable: true
-            },
-        });
-        //end swiper image slider cases
-
-
-
-        // swiper team
-        const swiperTeamImage = new Swiper('.swiper-team-image', {
-            speed: 800,
-            slidesPerView: 5,
-            spaceBetween: 0,
-            initialSlide: 1,
-            watchSlidesProgress: true,
-            breakpoints: {
-                240: {
-                    spaceBetween: 0,
-                },
-                630: {
-                    spaceBetween: 20,
-                },
-            },
-        });
-
-        const swiperTeamInfo = new Swiper('.swiper-team-info', {
-            spaceBetween: 20,
-            effect: "fade",
-            initialSlide: 1,
-            navigation: {
-                nextEl: '.slider-wrapper .swiper-btn-next',
-                prevEl: '.slider-wrapper .swiper-btn-prev',
-            },
-            thumbs: {
-                swiper: swiperTeamImage,
-            },
-            on: {
-                slideChange: function () {
-                    swiperTeamImage.update();
-                }
-            }
-        });
-        //end swiper team
 
         const textItems = document.querySelectorAll('.slide-text-item');
         const slideText = document.querySelector('.slide-text');

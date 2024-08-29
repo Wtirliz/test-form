@@ -112,6 +112,59 @@
             }
         });
 
+        //scroll To Section
+        function scrollToSection () {
+            $('.btn-arrow').click(function (event) {
+                event.preventDefault();
+
+                let target = $(this).attr('href');
+                if (target && target !== '#') {
+                    let targetElement = $(target);
+                    if (targetElement.length) {
+                        let targetOffset = targetElement.offset().top - 60;
+
+                        $('html, body').animate({
+                            scrollTop: targetOffset
+                        }, 800);
+                    }
+                }
+            });
+        }
+        scrollToSection ();
+
+
+        //button show location
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            $('body').addClass('iphone');
+        } else {
+            $('body').removeClass('iphone');
+        }
+
+        function buttonShowLocation () {
+            let $container = $('.info-map');
+            let $firstH2 = $container.find('h2:first');
+            let h2Height = $firstH2.outerHeight() + 20;
+            $container.css('height', h2Height);
+            if ($(window).width() >= 1140) {
+                $container.addClass('active').css('height', '100%');
+            }
+
+            $('.btn-show').on('click', function() {
+                $container.toggleClass('active');
+
+                if ($container.hasClass('active')) {
+                    $container.animate({
+                        height: '100%'
+                    }, 300);
+                } else {
+                    $container.animate({
+                        height: h2Height
+                    }, 300);
+                }
+            });
+        }
+        buttonShowLocation ();
+
         function houseInteriorTaber() {
             function updateCirclePosition() {
                 var isMobile = window.innerWidth <= 768;
