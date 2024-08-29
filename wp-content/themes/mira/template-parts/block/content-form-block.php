@@ -16,7 +16,7 @@ $text_modal = get_field('text_modal');
 
 ?>
 
-<div class="form-block">
+<div class="form-gutenberg-block">
     <div class="row1326">
         <div class="wrapper">
             <?php if( $video || $image ) { ?>
