@@ -26,6 +26,28 @@
         }
         //end swiper cards-plan
 
+        //swiper cards-plan
+        if ($(window).width() <= 820) {
+            const swiperCardsScroll = new Swiper('.swiper-scroll-cards', {
+                speed: 800,
+                pagination: {
+                    el: ".cards-scroll-block .swiper-pagination",
+                    clickable: true
+                },
+                breakpoints: {
+                    240: {
+                        slidesPerView: 1.07,
+                        spaceBetween: 15,
+                    },
+                    675: {
+                        slidesPerView: 2,
+                        spaceBetween: 20,
+                    },
+                },
+            });
+        }
+        //end swiper cards-plan
+
         //swiper reviews
         const swiperContainersBottom = document.querySelectorAll('.swiper-reviews-bottom');
 
