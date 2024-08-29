@@ -2046,6 +2046,13 @@ footer {
   width: 100%;
   position: absolute;
 }
+.iphone {
+  .map-wrapper {
+    .info-map {
+      max-height: calc(86vh - 90px);
+    }
+  }
+}
 .map-wrapper {
   padding-top: 30px;
   position: relative;
@@ -2060,7 +2067,7 @@ footer {
   }
   .info-map {
     max-width: 511px;
-    max-height: 88vh;
+    max-height: 86vh;
     width: 100%;
     padding: 20px;
     background: #ffffff;
@@ -2073,6 +2080,10 @@ footer {
     &::-webkit-scrollbar {
       width: 0;
     }
+    @media (max-width: 960px) {
+      margin-bottom: 20px;
+      max-height: 82vh;
+    }
     &.active {
       overflow-y: scroll;
       .btn-show {
@@ -2082,16 +2093,16 @@ footer {
     .btn-show {
       position: absolute;
       right: 20px;
-      top: 27px;
+      top: 37px;
       width: 17px;
       height: 10px;
-      display: none;
+      display: flex;
       cursor: pointer;
       will-change: transform;
       transition: all 0.3s ease;
       transform: rotate(180deg);
       @include for-size(1140px) {
-        display: flex;
+        top: 27px;
       }
 
     }
