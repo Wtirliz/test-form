@@ -1,0 +1,1277 @@
+.banner-section-home {
+  border-radius: 0 200px 0 0;
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 200px;
+  @include for-size($row) {
+    border-radius: 0 160px 0 0;
+    margin-bottom: 120px;
+  }
+  @include for-size($sm) {
+    border-radius: 0 130px 0 0;
+    margin-bottom: 80px;
+  }
+  @include for-size($xs) {
+    border-radius: 0 100px 0 0;
+    margin-bottom: 60px;
+  }
+  .row-full {
+    .banner-full-wrapper {
+      position: relative;
+      height: 51.3vw;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      @include for-size($row) {
+        height: 55.6vh;
+      }
+      .image-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 51.3vw;
+        object-fit: cover;
+        @include for-size($row) {
+          height: 55.6vh;
+        }
+      }
+      .video-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: block;
+        width: 100vw;
+        height: 51.3vw;
+        object-fit: cover;
+        @include for-size($row) {
+          height: 55.6vh;
+        }
+      }
+      .text-wrap{
+        position: relative;
+        z-index: 2;
+        margin: 0 0 85px 93px;
+        @include for-size($row) {
+          margin: 0 0 70px 60px;
+        }
+        @include for-size($sm) {
+          margin: 0 0 60px 30px;
+        }
+        @include for-size($xs) {
+          margin: 0 13px 60px 13px;
+        }
+        h1{
+          color: #fff;
+          margin-bottom: 20px;
+          @include for-size($row) {
+            font-size: 48px;
+          }
+          @include for-size($sm) {
+            font-size: 42px;
+          }
+          @include for-size($xs) {
+            font-size: 36px;
+          }
+        }
+        .description{
+          font-family: $font_second;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 100%;
+          color: #fff;
+          max-width: 328px;
+          @include for-size($xs) {
+            font-size: 13px;
+          }
+        }
+        .pop-up-form-button{
+          display: block;
+          max-width: max-content;
+          background: rgba(241, 241, 241, 0.2);
+          border-radius: 40px;
+          padding: 17px 30.5px;
+          font-family: $font;
+          font-weight: bold;
+          font-size: 14px;
+          line-height: 100%;
+          text-align: center;
+          color: #fff;
+          margin-top: 60px;
+          @include for-size($row) {
+            margin-top: 50px;
+          }
+          @include for-size($sm) {
+            margin-top: 40px;
+          }
+          @include for-size($xs) {
+            backdrop-filter: blur(20px);
+            margin-top: 30px;
+            font-size: 13px;
+            padding: 14.5px 30.5px;
+          }
+          &:hover{
+            border-radius: 3px;
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+.image-and-text-block {
+  margin: 200px 0 300px;
+  overflow: hidden;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 80px 0;
+  }
+  @include for-size($xs) {
+    margin: 60px 0;
+  }
+  .row1548 {
+    width: 1548px;
+    max-width: 96%;
+    margin: 0 auto;
+    @include for-size($xs) {
+      max-width: 89.84%;
+    }
+    .image-and-info-wrapper {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      @include for-size($sm){
+        flex-direction: column;
+      }
+      &.right {
+        flex-direction: row-reverse;
+        @include for-size($sm){
+          flex-direction: column;
+        }
+        .media-block {
+          margin-right: 0!important;
+        }
+      }
+      .media-block {
+        max-width: 833px;
+        width: 53.9%;
+        margin-right: 65px;
+        border-radius: 0 117px 0 0;
+        overflow: hidden;
+        transition: 0.3s all ease;
+        @include for-size(1728px){
+          margin-right: 3.76vw;
+        }
+        @include for-size($sm){
+          border-radius: 0 60px 0 0;
+          max-width: 100%;
+          width: 100%;
+        }
+        &:hover {
+          border-radius: 0;
+        }
+        .image-bg {
+          width: 100%;
+          max-height: 470px;
+          height: 42vw;
+          object-fit: cover;
+          @include for-size($sm) {
+            height: 55.6vh;
+          }
+          @include for-size($xs) {
+            max-height: 383px;
+            height: 46vh;
+          }
+        }
+        .video-bg {
+          width: 100%;
+          max-height: 470px;
+          height: 42vw;
+          object-fit: cover;
+          display: block;
+          @include for-size($sm) {
+            height: 55.6vh;
+          }
+          @include for-size($xs) {
+            max-height: 383px;
+            height: 46vh;
+          }
+        }
+      }
+      .info-block {
+        max-width: 568px;
+        width: 36.69%;
+        margin-right: 65px;
+        padding-top: 56px;
+        @include for-size(1728px){
+          margin-right: 3.76vw;
+        }
+        @include for-size($sm){
+          max-width: 100%;
+          width: 100%;
+          padding-top: 20px;
+        }
+        .subtitle {
+          font-weight: bold;
+          font-size: 16px;
+          color: #171717;
+          margin-bottom: 10px;
+        }
+        h3 {
+          font-weight: 400;
+          font-size: 40px;
+          line-height: 99%;
+          color: #171717;
+          margin-bottom: 20px;
+          @include for-size($row){
+            font-size: 34px;
+          }
+          @include for-size($xs){
+            font-size: 30px;
+          }
+        }
+        p {
+          font-weight: 400;
+          font-size: 16px;
+          color: #171717;
+          @include for-size($xs) {
+            font-size: 14px;
+          }
+        }
+        .button-gray {
+          display: inline-block;
+          background: #eee;
+          border-radius: 40px;
+          padding: 7.5px 30.4px;
+          font-weight: bold;
+          font-size: 14px;
+          line-height: 100%;
+          text-align: center;
+          color: #171717;
+          &:hover{
+            border-radius: 3px;
+            text-decoration: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+.form-block{
+  margin: 200px 0;
+  overflow: hidden;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 80px 0;
+  }
+  .wrapper{
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    max-width: 1261px;
+    @include for-size($sm){
+      flex-direction: column;
+    }
+    .media-wrapper{
+      flex: 1;
+      max-width: 788px;
+      overflow: hidden;
+      transition: 0.3s all ease;
+      position: relative;
+      @include for-size($sm){
+        max-width: 100%;
+        width: 100%;
+        border-radius: 0 60px 0 0;
+      }
+      .image-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        @include for-size($sm) {
+          height: 55.6vh;
+        }
+        @include for-size($xs) {
+          height: 46vh;
+          max-height: 353px;
+        }
+      }
+      .video-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        @include for-size($sm) {
+          height: 55.6vh;
+        }
+        @include for-size($xs) {
+          height: 46vh;
+          max-height: 353px;
+        }
+      }
+      h2{
+        position: absolute;
+        width: 100%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        line-height: 93%;
+        letter-spacing: -0.01em;
+        text-align: center;
+        color: #fff;
+        padding: 0 20px;
+        margin: 0;
+        @include for-size($row) {
+          font-size: 48px;
+        }
+        @include for-size($sm) {
+          font-size: 42px;
+        }
+        @include for-size($xs) {
+          font-size: 36px;
+        }
+      }
+    }
+    .form-content {
+      padding: 20px 20px 20px 16px;
+      max-width: 473px;
+      width: 100%;
+      margin: 0 auto;
+      background: #f1f1f1;
+      border-radius: 0px 35px 0px 0px;
+      position: relative;
+      @include for-size(986px){
+        max-width: 409px;
+      }
+      @include for-size($sm){
+        max-width: 100%;
+        width: 100%;
+        padding: 20px;
+        border-radius: 0;
+      }
+      .title-form {
+        font-family: $font_second;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 40px;
+        line-height: 100%;
+        color: #171717;
+        margin-bottom: 40px;
+        @include for-size($sm){
+          font-size: 30px;
+        }
+        @include for-size($xs) {
+          font-size: 24px;
+          margin-bottom: 20px;
+        }
+      }
+      p {
+        font-family: $font_second;
+        color: #171717;
+        font-size: 20px;
+        line-height: 100%;
+        padding-bottom: 40px;
+        @include for-size($xs) {
+          font-size: 14px;
+          padding-bottom: 25px;
+        }
+      }
+      .wpcf7 {
+        .wpcf7-response-output {
+          display: none !important;
+        }
+        .wpcf7-not-valid-tip {
+          font: $font_second;
+          position: relative;
+          left: 0 !important;
+          border-radius: 0 10px 0 0;
+          height: auto !important;
+          text-align: left;
+          background: transparent;
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 93%;
+          color: #f33535;
+          margin-top: 10px;
+        }
+        p {
+          margin-top: 40px;
+          font-size: 10px;
+          font-family: "Inter", sans-serif;
+          font-optical-sizing: auto;
+          font-weight: 400;
+          font-style: normal;
+          line-height: 110%;
+          color: #171717;
+          max-width: 100%;
+          padding-bottom: 0;
+          width: 100%;
+          @include for-size($xs){
+            margin-top: 25px;
+          }
+          a {
+            color: inherit;
+            text-decoration: underline;
+          }
+        }
+        label {
+          color: #171717;
+          font-size: 14px;
+          font-weight: bold;
+          margin-bottom: 9px;
+          display: block;
+          @include for-size($xs){
+            margin-bottom: 10px;
+          }
+          .wpcf7-form-control-wrap {
+            margin-top: 5px;
+            @include for-size($xs){
+              margin-top: 3.24px;
+            }
+          }
+          input {
+            height: 33px;
+            padding: 10px;
+            font-size: 14px;
+            background: #fff;
+            border-radius: 0 10px 0 0;
+            border: 1px solid transparent;
+            &::placeholder {
+              color: #a9a9a9;
+              font-size: 14px;
+            }
+            &:focus{
+              border-color: #35A8F3;
+            }
+            &.wpcf7-not-valid {
+              outline: 1px solid #f33535;
+              color: #f33535;
+            }
+          }
+        }
+        .btn-group {
+          margin-top: 113.6px;
+          display: flex;
+          @include for-size(1140px) {
+            margin-top: 50px;
+          }
+          @include for-size($xs) {
+            margin-top: 25px;
+          }
+          input[type=submit] {
+            background-color: #35a8f3;
+            border: none;
+            padding: 9px 33px;
+            line-height: 1;
+            font-family: $font;
+            color: #fff;
+          }
+          a.small {
+            display: none;
+          }
+        }
+      }
+      .modal-thanks {
+        width: 100%;
+        height: 100%;
+        border-radius: 0px 35px 0px 0px;
+        background: #f1f1f1;
+        position: absolute;
+        z-index: 10;
+        top: 0;
+        left: 0;
+        display: none;
+        .modal-thanks_wrapper {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          height: 100%;
+        }
+        .container {
+          max-width: 186px;
+          width: 100%;
+          text-align: center;
+          .logo {
+            width: 103px;
+            height: 103px;
+            margin: 0 auto 10px auto;
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+          }
+          p {
+            padding-bottom: 50px;
+            color: $green;
+            font-size: 16px;
+          }
+          .small {
+            background-color: transparent;
+            border: 2px solid $green;
+            color: $green;
+            padding: 7.2px 29px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.slider-with-big-images{
+  .wrapper{
+    position: relative;
+    height: 912px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    @media screen and (min-width: 1730px) {
+      height: 85vh;
+    }
+    @include for-size(1410px){
+      height: 65vh;
+    }
+    @include for-size($xs){
+      height: 690px;
+    }
+    .swiper{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      .swiper-wrapper{
+        .swiper-slide{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          &.swiper-slide-visible{
+            .img-wrap{
+              opacity: 1;
+            }
+          }
+          .img-wrap{
+            width: 100%;
+            max-height: 912px;
+            @media screen and (min-width: 1730px) {
+              max-height: unset;
+              height: 100%;
+            }
+            @include for-size(1410px){
+              position: absolute;
+              height: 65vh;
+            }
+            @include for-size($xs){
+              height: 690px;
+            }
+            opacity: 0;
+            transition: 3s all ease;
+            img{
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              object-fit: cover;
+              object-position: top;
+              height: 100%;
+              @include for-size(1410px){
+                height: 65vh;
+              }
+              @include for-size($xs){
+                height: 690px;
+              }
+              @media screen and (min-width: 1730px) {
+                height: 100%;
+              }
+            }
+          }
+        }
+      }
+    }
+    .slide-text{
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(40px);
+      background: rgba(181, 181, 181, 0.5);
+      border-radius: 0 20px 0 0;
+      padding: 20px;
+      max-width: 518px;
+      margin: 0 0 55px 63px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      transition: height 0.5s ease-in-out;
+      @include for-size($notebook){
+        margin: 0 0 30px 30px;
+      }
+      @include for-size($row){
+        max-width: 418px;
+      }
+      @include for-size($sm){
+        border-radius: 0 38px 0 0;
+      }
+      @include for-size($xs){
+        margin: 0 20px 20px 20px;
+        max-width: 353px;
+      }
+      .slide-text-item {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        width: calc(100% - 40px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+        .slide-title{
+          font-weight: 400;
+          font-size: 40px;
+          line-height: 100%;
+          letter-spacing: -0.01em;
+          color: #fff;
+          margin-bottom: 40px;
+          @include for-size($row){
+            margin-bottom: 20px;
+          }
+        }
+        .slide-subtitle{
+          font-weight: bold;
+          font-size: 16px;
+          line-height: 100%;
+          color: #fff;
+          margin-bottom: 10px;
+        }
+        p.slide-description{
+          font-family: $font_second;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 120%;
+          color: #fff;
+          @include for-size($xs){
+            font-size: 12px;
+          }
+        }
+        .link{
+          margin-top: 20px;
+          @include for-size($xs){
+            margin-top: 10px;
+            color: #171717;
+            &:after{
+              background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62541L1.25225 11.6353L0 10.383L4.38375 5.99928L0 1.61553L1.25225 0.363281L6.26212 5.37316C6.42815 5.53923 6.52142 5.76445 6.52142 5.99928C6.52142 6.23411 6.42815 6.45933 6.26212 6.62541Z' fill='%23171717'/%3E%3C/svg%3E");
+            }
+          }
+        }
+        &.active {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    }
+  }
+}
+
+.premises-layout-overview{
+  margin: 200px 0 100px;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 125px 0 80px;
+  }
+  .wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1570px;
+    margin-left: auto;
+    &.mobile-wrapper{
+      display: none;
+    }
+    @include for-size($sm){
+      &.desktop-wrapper{
+        display: none;
+      }
+      &.mobile-wrapper{
+        display: block;
+      }
+    }
+    .left-content{
+      max-width: 784px;
+      h2{
+        margin-bottom: 125px;
+        @include for-size($notebook){
+          font-size: 60px;
+          margin-bottom: 90px;
+        }
+        @include for-size($row){
+          font-size: 50px;
+          margin-bottom: 70px;
+        }
+        @include for-size($md){
+          font-size: 40px;
+          margin-bottom: 50px;
+        }
+        @include for-size($sm){
+          margin-bottom: 30px;
+        }
+        @include for-size($xs){
+
+        }
+      }
+      .acc {
+        max-width: 437px;
+        @include for-size($notebook){
+          max-width: 320px;
+        }
+        @include for-size($sm){
+          max-width: 100%;
+        }
+        .item {
+          position: relative;
+          margin-bottom: 18px;
+          @include for-size($sm){
+            margin-bottom: 0;
+          }
+          &:last-child{
+            margin-bottom: 0;
+            @include for-size($sm){
+              margin-bottom: 0;
+            }
+          }
+          .item-title {
+            font-weight: 400;
+            font-size: 40px;
+            line-height: 100%;
+            color: #a9a9a9;
+            transition: .4s all ease;
+            cursor: pointer;
+            @include for-size($notebook){
+              font-size: 38px;
+            }
+            @include for-size($row){
+              font-size: 36px;
+            }
+            @include for-size($md){
+              font-size: 32px;
+            }
+            @include for-size($sm){
+              color: #171717;
+            }
+            @include for-size($xs){
+
+            }
+            &.active {
+              font-size: 60px;
+              color: #171717;
+              @include for-size($notebook){
+                font-size: 50px;
+              }
+              @include for-size($row){
+                font-size: 40px;
+              }
+              @include for-size($md){
+                font-size: 32px;
+              }
+            }
+          }
+          .info {
+            display: none;
+            padding: 40px 0 16px;
+            @include for-size($notebook){
+              padding: 30px 0 16px;
+            }
+            @include for-size($row){
+              padding: 25px 0 16px;
+            }
+            @include for-size($md){
+              padding: 20px 0 16px;
+            }
+            @include for-size($sm){
+              padding: 20px 0 30px;
+              opacity: 0;
+              transition: opacity 0.4s ease;
+              flex-direction: column;
+              align-items: flex-start;
+              &.active{
+                display: flex;
+                opacity: 1;
+              }
+              &.show {
+                display: block;
+              }
+            }
+            .item-title {
+              font-weight: 400;
+              line-height: 100%;
+              transition: .4s all ease;
+              font-size: 32px;
+              color: #171717;
+              margin-bottom: 20px;
+            }
+            .item-subtitle{
+              font-weight: bold;
+              font-size: 20px;
+              line-height: 100%;
+              color: #171717;
+              margin-bottom: 10px;
+              @include for-size($notebook){
+                font-size: 18px;
+              }
+              @include for-size($row){
+                font-size: 16px;
+              }
+              @include for-size($md){
+                font-size: 14px;
+              }
+              @include for-size($sm){
+
+              }
+              @include for-size($xs){
+
+              }
+            }
+            .item-description{
+              font-family: $font_second;
+              font-weight: 400;
+              font-size: 14px;
+              line-height: 120%;
+              color: #171717;
+              @include for-size($row){
+                padding-bottom: 15px;
+              }
+            }
+            .link{
+              color: #171717;
+              &:after{
+                background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62541L1.25225 11.6353L0 10.383L4.38375 5.99928L0 1.61553L1.25225 0.363281L6.26212 5.37316C6.42815 5.53923 6.52142 5.76445 6.52142 5.99928C6.52142 6.23411 6.42815 6.45933 6.26212 6.62541Z' fill='%23171717'/%3E%3C/svg%3E");
+              }
+            }
+          }
+        }
+
+      }
+      .acc-buttons-wrap{
+        overflow-x: scroll;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        .wrapper-titles{
+          display: flex;
+          //align-items: center;
+          //justify-content: flex-start;
+          flex-wrap: wrap;
+          gap: 4px;
+          width: max-content;
+          .item-title {
+            font-weight: 700;
+            font-size: 11px;
+            line-height: 100%;
+            color: #171717;
+            transition: .4s all ease;
+            background: #d9d9d9;
+            opacity: 0.34;
+            padding: 8px 16.5px;
+            border-radius: 33px;
+            &.active {
+              background: #d6d6d6;
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+    .right-content{
+      position: relative;
+      max-width: 870px;
+      width: 100%;
+      @include for-size($sm){
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      @include for-size($xs){
+        max-width: 254px;
+      }
+      .img-wrap{
+        img{
+          &.img-desktop{
+            @include for-size($sm){
+              display: none;
+            }
+          }
+          &.img-mobile{
+            display: none;
+            width: 100%;
+            object-fit: contain;
+            margin: 0 auto;
+            @include for-size($sm){
+              display: block;
+            }
+          }
+        }
+      }
+      .item-circle{
+        transition: .4s all ease;
+        position: absolute;
+        z-index: 2;
+        transform: translate(50%, 50%);
+        @include for-size($sm){
+          transform: translate(40%, 20%);
+        }
+      }
+    }
+  }
+}
+
+.exterior-overview-house{
+  overflow: hidden;
+  .wrapper{
+    .image-wrapper{
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      @include for-size($sm){
+        height: 75vh;
+      }
+      @include for-size($xs){
+        height: 644px;
+      }
+      .img-wrap{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          @include for-size($sm){
+            object-fit: cover;
+          }
+          &.img-desktop{
+            @include for-size($sm){
+              display: none;
+            }
+          }
+          &.img-mobile{
+            display: none;
+            @include for-size($sm){
+              display: block;
+            }
+          }
+        }
+      }
+      h2{
+        position: absolute;
+        top: 28px;
+        left: 20px;
+        z-index: 2;
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 99%;
+        text-align: center;
+        color: #fff;
+        @include for-size($sm){
+          top: 20px;
+          left: 20px;
+        }
+      }
+      .absolute-wrap{
+        transform: translate(-50%, -50%);
+        position: absolute;
+        transition: .4s all ease;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        @include for-size($sm){
+          align-items: flex-start;
+        }
+        .item-circle{
+          svg{
+            &.svg-desktop{
+              @include for-size($sm){
+                display: none;
+              }
+            }
+            &.svg-mobile{
+              display: none;
+              @include for-size($sm){
+                display: block;
+              }
+            }
+          }
+        }
+        .info-wrap{
+          width: 179px;
+          @include for-size($sm){
+            margin-top: 33px;
+          }
+          .info-item{
+            flex-direction: column;
+            align-items: flex-start;
+            max-width: 179px;
+            margin-left: 20px;
+            @include for-size($row){
+              margin-left: 10px;
+            }
+            &.reverse{
+              margin-left: 0;
+              margin-right: 20px;
+              @include for-size($row){
+                margin-right: 10px;
+              }
+              @include for-size($sm){
+                margin-right: 0;
+                margin-left: 10px;
+              }
+            }
+            &.reverse-mobile{
+              @include for-size($sm){
+                margin-left: 0 !important;
+                margin-right: 10px;
+              }
+            }
+            .circle-title{
+              font-weight: 400;
+              font-size: 30px;
+              line-height: 100%;
+              color: #f1f1f1;
+              margin-bottom: 10px;
+            }
+            .circle-description{
+              font-family: $font_second;
+              font-weight: 400;
+              font-size: 14px;
+              line-height: 100%;
+              color: #f1f1f1;
+            }
+          }
+        }
+      }
+      .tabs{
+        position: relative;
+        z-index: 2;
+        margin: 0 0 28px 30px;
+        @include for-size($sm){
+          margin: 0 0 20px 20px;
+        }
+        .item{
+          &.active{
+            .item-title{
+              padding-left: 30px;
+              @include for-size($row){
+                padding-left: 25px;
+              }
+              @include for-size($md){
+                padding-left: 20px;
+              }
+              @include for-size($sm){
+                padding-left: 15px;
+              }
+            }
+          }
+          .item-title{
+            font-weight: 400;
+            font-size: 60px;
+            line-height: 100%;
+            color: #f1f1f1;
+            transition: .4s all ease;
+            cursor: pointer;
+            @include for-size($row){
+              font-size: 50px;
+            }
+            @include for-size($md){
+              font-size: 40px;
+            }
+            @include for-size($sm){
+              font-size: 30px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.horizontal-scroll-block{
+  position: relative;
+  overflow: hidden;
+  margin: 200px 0;
+  @include for-size($row) {
+    margin: 120px 0;
+  }
+  @include for-size($sm) {
+    margin: 80px 0;
+  }
+  @include for-size($xs) {
+    margin: 60px 0 85px;
+  }
+  .row1283{
+    @include for-size($sm){
+      overflow: visible;
+    }
+  }
+  .wrapper{
+    margin-bottom: 100px;
+    @include for-size($row) {
+      margin-bottom: 80px;
+    }
+    @include for-size($sm) {
+      margin-bottom: 60px;
+    }
+    @include for-size($xs) {
+      margin-bottom: 40px;
+    }
+    h2{
+      margin-bottom: 60px;
+      @include for-size($row) {
+        margin-bottom: 40px;
+        font-size: 60px;
+      }
+      @include for-size($sm) {
+        margin-bottom: 30px;
+        font-size: 40px;
+      }
+    }
+    .description, .gray-description{
+      font-family: $font_second;
+      font-weight: 400;
+      font-size: 20px;
+      color: #171717;
+      padding-bottom: 0;
+      @include for-size($row) {
+        font-size: 18px;
+      }
+      @include for-size($sm) {
+        font-size: 16px;
+      }
+      @include for-size($xs) {
+        max-width: 349px;
+      }
+    }
+    .gray-description{
+      color: #a9a9a9;
+    }
+    .link{
+      display: block;
+      max-width: max-content;
+      margin-top: 18px;
+      color: #a9a9a9;
+      &:after{
+        background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62541L1.25225 11.6353L0 10.383L4.38375 5.99928L0 1.61553L1.25225 0.363281L6.26212 5.37316C6.42815 5.53923 6.52142 5.76445 6.52142 5.99928C6.52142 6.23411 6.42815 6.45933 6.26212 6.62541Z' fill='%23a9a9a9'/%3E%3C/svg%3E");
+      }
+    }
+  }
+  .horizontal-container{
+    display: grid;
+    grid-template-rows: repeat(1, 1fr);
+    gap: 5px;
+    width: 100%;
+    @include for-size($sm){
+      display: none;
+    }
+    .horizontal-wrapper{
+      width: 100%;
+      .horizontal-scroller{
+        width: 100%;
+        .row{
+          display: flex;
+          justify-content: flex-start;
+          gap: 17.5px;
+          @include for-size($sm) {
+            gap: 20px;
+          }
+        }
+      }
+    }
+  }
+  .horizontalSwiperHome{
+    overflow: visible;
+    display: none;
+    @include for-size($sm){
+      display: block;
+    }
+    .swiper-wrapper{
+      padding-bottom: 20px;
+    }
+    .swiper-pagination{
+      line-height: 0;
+      .swiper-pagination-bullet{
+        margin: 0 5.7px 0 0;
+        &:last-child{
+          margin: 0;
+        }
+      }
+    }
+  }
+  .scroll-card{
+    flex: 0 0 auto;
+    width: 671px;
+    @include for-size($row) {
+      width: 571px;
+    }
+    @include for-size($sm) {
+      width: 100%;
+    }
+    .img-wrap{
+      border-radius: 0 90px 0 0;
+      overflow: hidden;
+      margin-bottom: 20px;
+      max-width: 671px;
+      @include for-size($row) {
+        max-width: 571px;
+      }
+      @include for-size($sm) {
+        max-width: 100%;
+      }
+      @include for-size($xs) {
+        border-radius: 0 77px 0 0;
+      }
+      img{
+        width: 100%;
+        object-fit: cover;
+        height: 554px;
+        @include for-size($row) {
+          height: 454px;
+        }
+        @include for-size($xs) {
+          max-height: 414px;
+        }
+      }
+    }
+    .title-card{
+      font-weight: 400;
+      font-size: 30px;
+      color: #171717;
+      margin-bottom: 10px;
+      @include for-size($row) {
+        font-size: 28px;
+      }
+      @include for-size($sm) {
+        font-size: 26px;
+      }
+      @include for-size($xs) {
+        font-size: 24px;
+      }
+    }
+    .description-card{
+      font-family: $font_second;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 110%;
+      color: #171717;
+      @include for-size($xs) {
+        font-size: 14px;
+      }
+    }
+  }
+}

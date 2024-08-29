@@ -944,6 +944,28 @@ footer {
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      &.green{
+        .title-big{
+          font-size: 60px;
+          @include for-size($row) {
+            font-size: 60px;
+          }
+          @include for-size($sm) {
+            font-size: 50px;
+          }
+          @include for-size($xs) {
+            font-size: 32px;
+          }
+        }
+        .btn-pink{
+          background: #02ca82;
+          padding: 16px 40.5px;
+          @include for-size($sm){
+            padding: 14px 40.5px;
+            font-size: 14px;
+          }
+        }
+      }
       .title-big {
         font-weight: 400;
         font-size: 80px;

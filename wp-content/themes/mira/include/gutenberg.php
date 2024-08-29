@@ -27,6 +27,13 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/two-images-section',
         'acf/full-screen-media',
         'acf/text-image-block',
+        'acf/banner-section-home',
+        'acf/image-and-text-block',
+        'acf/form-block',
+        'acf/slider-with-big-images',
+        'acf/premises-layout-overview',
+        'acf/exterior-overview-house',
+        'acf/horizontal-scroll-block',
     );
 
         return $default_allowed_blocks;
@@ -291,5 +298,117 @@ if( function_exists('acf_register_block') ) {
         ),
         'icon' => 'embed-photo',
         'keywords' => array('Block', 'section', 'block', 'image', 'text'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'banner-section-home',
+        'title' => __('Banner section home'),
+        'mode' => 'edit',
+        'description' => __('Fullscreen image or video and text section home'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'superhero',
+        'keywords' => array('Block', 'section', 'block', 'banner', 'image', 'video', 'text', 'home'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'image-and-text-block',
+        'title' => __('Image and text block'),
+        'mode' => 'edit',
+        'description' => __('Image and text block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'embed-photo',
+        'keywords' => array('Block', 'section', 'block', 'image', 'text'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'form-block',
+        'title' => __('Form block'),
+        'mode' => 'edit',
+        'description' => __('Form block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'format-aside',
+        'keywords' => array('Block', 'section', 'block', 'form'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'slider-with-big-images',
+        'title' => __('Slider with big images block'),
+        'mode' => 'edit',
+        'description' => __('Slider with big images block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'slides',
+        'keywords' => array('Block', 'section', 'block', 'slider'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'premises-layout-overview',
+        'title' => __('Premises layout overview block'),
+        'mode' => 'edit',
+        'description' => __('Premises layout overview block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'table-col-after',
+        'keywords' => array('Block', 'section', 'block', 'layout', 'accordion', 'overview', 'premises'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'exterior-overview-house',
+        'title' => __('Exterior overview house block'),
+        'mode' => 'edit',
+        'description' => __('Exterior overview house block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'table-col-after',
+        'keywords' => array('Block', 'section', 'block', 'exterior', 'accordion', 'overview', 'house'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'horizontal-scroll-block',
+        'title' => __('Horizontal scroll block'),
+        'mode' => 'edit',
+        'description' => __('Horizontal scroll block'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'image-flip-horizontal',
+        'keywords' => array('Block', 'section', 'block', 'horizontal', 'scroll'),
     ));
 }
