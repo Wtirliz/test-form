@@ -134,12 +134,20 @@
 
 
         //button show location
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            $('body').addClass('iphone');
+        } else {
+            $('body').removeClass('iphone');
+        }
 
         function buttonShowLocation () {
             let $container = $('.info-map');
             let $firstH2 = $container.find('h2:first');
             let h2Height = $firstH2.outerHeight() + 20;
             $container.css('height', h2Height);
+            if ($(window).width() >= 1140) {
+                $container.addClass('active').css('height', '100%');
+            }
 
             $('.btn-show').on('click', function() {
                 $container.toggleClass('active');
@@ -155,9 +163,7 @@
                 }
             });
         }
-        if ($(window).width() <= 1140) {
-            buttonShowLocation ();
-        }
+        buttonShowLocation ();
 
     });
 }(jQuery));

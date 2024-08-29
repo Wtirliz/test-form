@@ -4152,6 +4152,10 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   position: absolute;
 }
 
+.iphone .map-wrapper .info-map {
+  max-height: calc(86vh - 90px);
+}
+
 .map-wrapper {
   padding-top: 30px;
   position: relative;
@@ -4173,7 +4177,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .map-wrapper .info-map {
   max-width: 511px;
-  max-height: 88vh;
+  max-height: 86vh;
   width: 100%;
   padding: 20px;
   background: #ffffff;
@@ -4187,6 +4191,12 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .map-wrapper .info-map::-webkit-scrollbar {
   width: 0;
 }
+@media (max-width: 960px) {
+  .map-wrapper .info-map {
+    margin-bottom: 20px;
+    max-height: 82vh;
+  }
+}
 .map-wrapper .info-map.active {
   overflow-y: scroll;
 }
@@ -4197,10 +4207,12 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .map-wrapper .info-map .btn-show {
   position: absolute;
   right: 20px;
-  top: 27px;
+  top: 37px;
   width: 17px;
   height: 10px;
-  display: none;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
   cursor: pointer;
   will-change: transform;
   -webkit-transition: all 0.3s ease;
@@ -4210,9 +4222,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 1140px) {
   .map-wrapper .info-map .btn-show {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
+    top: 27px;
   }
 }
 .map-wrapper .info-map .wys h2 {
