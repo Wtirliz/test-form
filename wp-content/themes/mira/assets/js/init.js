@@ -63,8 +63,12 @@
                 $('.wpcf7-response-output').show();
             }
             if ($(form).find('.btn-group').length > 0) {
-                $('#m-thanks').show();
+                $(form).closest('.form-content').find('#m-thanks').show();
             }
+            $(form).closest('.form-content').find('#close').on('click', function() {
+                $(form).closest('.form-content').find('#m-thanks').hide();
+                $('#m-thanks').hide();
+            });
         }, false );
 
         $('#close').on('click', function() {
@@ -514,34 +518,33 @@
             }
         });
 
-        // $(window).on('scroll', function() {
-        //     $('.card-item').each(function(index) {
-        //         let elementTop = $(this).offset().top;
-        //         let elementHeight = $(this).outerHeight();
-        //         let windowHeight = $(window).height();
-        //         let windowScroll = $(window).scrollTop();
-        //
-        //         if (index === 0) {
-        //             if (windowScroll + windowHeight / 2 >= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight) {
-        //                 $(this).addClass('active');
-        //             }
-        //         } else if (index === 1){
-        //             if (windowScroll + windowHeight / 2 >= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight) {
-        //                 $(this).addClass('active');
-        //             } else if (windowScroll + windowHeight / 2 <= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight){
-        //                 $(this).removeClass('active');
-        //             }
-        //         } else if (index === 2){
-        //             if (windowScroll + windowHeight / 2 >= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight) {
-        //                 $(this).addClass('active');
-        //             } else if (windowScroll + windowHeight / 2 <= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight){
-        //                 $(this).removeClass('active');
-        //             }
-        //         }
-        //     });
-        // });
+        function popUpForm(){
+            var popUpFormButton = $('.pop-up-form-button');
+            var popUpFormElement = $('#pop-up-form');
+            var wrapper = $('#pop-up-form .wrapper');
+            var closeButton = $('#pop-up-form .close-button-form');
+            var bodyElement = $('body');
 
+            popUpFormButton.on('click', function(e) {
+                e.preventDefault();
+                popUpFormElement.addClass('active');
+                bodyElement.addClass('pop-up-form-active');
+            });
 
+            closeButton.on('click', function() {
+                popUpFormElement.removeClass('active');
+                bodyElement.removeClass('pop-up-form-active');
+            });
+
+            $(document).on('click', function(e) {
+                if (!wrapper.is(e.target) && wrapper.has(e.target).length === 0 && !popUpFormButton.is(e.target)) {
+                    popUpFormElement.removeClass('active');
+                    bodyElement.removeClass('pop-up-form-active');
+                }
+            });
+        }
+
+        popUpForm();
 
     });
 }(jQuery));
