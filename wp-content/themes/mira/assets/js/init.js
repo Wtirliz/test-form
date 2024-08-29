@@ -134,6 +134,7 @@
 
 
         //button show location
+
         function buttonShowLocation () {
             let $container = $('.info-map');
             let $firstH2 = $container.find('h2:first');
@@ -154,7 +155,10 @@
                 }
             });
         }
-        buttonShowLocation ();
+        if ($(window).width() <= 1140) {
+            buttonShowLocation ();
+        }
+
     });
 }(jQuery));
 
