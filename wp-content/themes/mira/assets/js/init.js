@@ -59,12 +59,6 @@
 
         document.addEventListener( 'wpcf7mailsent', function( event ) {
             let form = event.target;
-
-            console.log($(form).closest('.pop-up-form'));
-            console.log($('#m-thanks'));
-            console.log($(form).find('.btn-group').length > 0);
-            console.log($(form).find('#m-thanks'));
-
             if ($(form).find('.wrap-btn').length > 0) {
                 $('.wpcf7-response-output').show();
             }
@@ -177,8 +171,8 @@
 
         function houseInteriorTaber() {
             function updateCirclePosition() {
-                var isMobile = window.innerWidth <= 768;
-                var activeItem;
+                let isMobile = window.innerWidth <= 768;
+                let activeItem;
 
                 if (isMobile) {
                     activeItem = $('.premises-layout-overview .mobile-wrapper .acc .item.active');
@@ -186,8 +180,8 @@
                     activeItem = $('.premises-layout-overview .desktop-wrapper .acc .item-title.active').parent();
                 }
 
-                var positionX = activeItem.data('position-x');
-                var positionY = activeItem.data('position-y');
+                let positionX = activeItem.data('position-x');
+                let positionY = activeItem.data('position-y');
 
                 if (positionX !== undefined && positionY !== undefined) {
                     if (isMobile) {
@@ -212,9 +206,9 @@
             }
 
             function updateItemCircleSize() {
-                var isMobile = window.innerWidth <= 768;
-                var rightContent;
-                var itemCircle;
+                let isMobile = window.innerWidth <= 768;
+                let rightContent;
+                let itemCircle;
 
                 if (isMobile) {
                     rightContent = document.querySelector('.premises-layout-overview .mobile-wrapper .right-content');
@@ -224,7 +218,7 @@
                     itemCircle = document.querySelector('.premises-layout-overview .desktop-wrapper .item-circle svg');
                 }
 
-                var circleSize;
+                let circleSize;
                 if (isMobile) {
                     circleSize = 0.4;
 
@@ -249,12 +243,12 @@
 
             if (window.innerWidth <= 768) {
                 $('.premises-layout-overview .mobile-wrapper').on('click', '.acc-buttons-wrap .item-title', function () {
-                    var clickedTitle = $(this);
-                    var index = clickedTitle.index();
-                    var correspondingItem = $('.premises-layout-overview .mobile-wrapper .acc .item').eq(index);
+                    let clickedTitle = $(this);
+                    let index = clickedTitle.index();
+                    let correspondingItem = $('.premises-layout-overview .mobile-wrapper .acc .item').eq(index);
 
                     if (correspondingItem.length) {
-                        var info = correspondingItem.find('.info');
+                        let info = correspondingItem.find('.info');
 
                         $('.premises-layout-overview .mobile-wrapper .acc-buttons-wrap .item-title').removeClass('active');
                         $('.premises-layout-overview .mobile-wrapper .acc .item').removeClass('active');
@@ -275,7 +269,7 @@
                 $('.premises-layout-overview .mobile-wrapper .acc-buttons-wrap .item-title:first').click();
             } else {
                 $('.premises-layout-overview .desktop-wrapper').on('click', '.acc .item-title', function () {
-                    var title = $(this),
+                    let title = $(this),
                         info = title.next();
 
                     if (!title.hasClass('active')) {
@@ -299,18 +293,18 @@
         houseInteriorTaber();
 
         function exteriorTaber() {
-            var isMobile = window.innerWidth <= 768;
+            let isMobile = window.innerWidth <= 768;
             function updateWrapperHeight() {
-                var img = document.querySelector('.exterior-overview-house .image-wrapper img');
-                var imageWrapper = document.querySelector('.exterior-overview-house .image-wrapper');
+                let img = document.querySelector('.exterior-overview-house .image-wrapper img');
+                let imageWrapper = document.querySelector('.exterior-overview-house .image-wrapper');
 
                 img.onload = function() {
-                    var imgNaturalWidth = img.naturalWidth;
-                    var imgNaturalHeight = img.naturalHeight;
-                    var wrapperWidth = imageWrapper.clientWidth;
+                    let imgNaturalWidth = img.naturalWidth;
+                    let imgNaturalHeight = img.naturalHeight;
+                    let wrapperWidth = imageWrapper.clientWidth;
 
-                    var aspectRatio = imgNaturalWidth / imgNaturalHeight;
-                    var newHeight = wrapperWidth / aspectRatio;
+                    let aspectRatio = imgNaturalWidth / imgNaturalHeight;
+                    let newHeight = wrapperWidth / aspectRatio;
                     imageWrapper.style.height = newHeight + 'px';
 
                     updateCirclePosition();
@@ -322,10 +316,10 @@
             }
 
             function updateCirclePosition() {
-                var activeItem = $('.exterior-overview-house .image-wrapper .tabs .item.active');
+                let activeItem = $('.exterior-overview-house .image-wrapper .tabs .item.active');
 
-                var positionX;
-                var positionY;
+                let positionX;
+                let positionY;
 
                 if (isMobile){
                     positionX = activeItem.data('position-x-mobile');
@@ -389,10 +383,10 @@
 
 
             function updateItemCircleSize() {
-                var rightContent = document.querySelector('.exterior-overview-house .image-wrapper');
-                var itemCircle = document.querySelector('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle svg');
+                let rightContent = document.querySelector('.exterior-overview-house .image-wrapper');
+                let itemCircle = document.querySelector('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle svg');
 
-                var circleSize;
+                let circleSize;
 
                 if (isMobile){
                     circleSize = 0.17;
@@ -428,9 +422,9 @@
             });
 
             $('.exterior-overview-house .image-wrapper').on('click', '.tabs .item', function () {
-                var clickedTitle = $(this);
-                var index = clickedTitle.index();
-                var correspondingItem = $('.exterior-overview-house .image-wrapper .info-wrap .info-item').eq(index);
+                let clickedTitle = $(this);
+                let index = clickedTitle.index();
+                let correspondingItem = $('.exterior-overview-house .image-wrapper .info-wrap .info-item').eq(index);
 
                 if (correspondingItem.length) {
                     $('.exterior-overview-house .image-wrapper .tabs .item').removeClass('active');
@@ -470,7 +464,7 @@
         exteriorTaber();
 
         window.addEventListener("load", function() {
-            var isMobile = window.innerWidth <= 768;
+            let isMobile = window.innerWidth <= 768;
             function updateContainerHeight() {
                 let scrollCards = document.querySelectorAll(".horizontal-scroll-block .scroll-card");
                 let maxHeight = 0;
@@ -523,7 +517,6 @@
                 });
             }
         });
-
 
         function popUpForm(){
             var popUpFormButton = $('.pop-up-form-button');
