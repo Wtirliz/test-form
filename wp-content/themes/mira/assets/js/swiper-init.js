@@ -96,5 +96,70 @@
 
 
 
+        const textItems = document.querySelectorAll('.slide-text-item');
+        const slideText = document.querySelector('.slide-text');
+        const swiperWithBigImages = new Swiper('.swiper-with-big-images', {
+            direction: "vertical",
+            speed: 1400,
+            effect: "creative",
+            creativeEffect: {
+                prev: {
+                    shadow: true,
+                    translate: [0, "-20%", -1],
+                },
+                next: {
+                    translate: [0, "100%", 0],
+                },
+            },
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            slidesPerView: 1,
+            spaceBetween: 0,
+            on: {
+                init: function () {
+                    textItems[0].classList.add('active');
+                    updateSlideTextHeight();
+                },
+                slideChange: function () {
+                    textItems.forEach(item => item.classList.remove('active'));
+                    textItems[this.realIndex].classList.add('active');
+                    updateSlideTextHeight();
+                }
+            }
+        });
+        function updateSlideTextHeight() {
+            const activeItem = document.querySelector('.slide-text-item.active');
+
+            if (activeItem) {
+                const itemHeight = activeItem.offsetHeight;
+
+                const computedStyle = window.getComputedStyle(slideText);
+                const paddingTop = parseFloat(computedStyle.paddingTop);
+                const paddingBottom = parseFloat(computedStyle.paddingBottom);
+
+                slideText.style.height = `${itemHeight + paddingTop + paddingBottom}px`;
+            }
+        }
+
+        var horizontalSwiperHome = new Swiper(".horizontalSwiperHome", {
+            slidesPerView: 1.7,
+            spaceBetween: 20,
+            pagination: {
+                el: ".swiper-pagination",
+            },
+            breakpoints: {
+                0: {
+                    slidesPerView: 1.144,
+                    spaceBetween: 20,
+                },
+                576: {
+                    slidesPerView: 1.7,
+                    spaceBetween: 20,
+                },
+            }
+        });
+
    });
 }(jQuery));

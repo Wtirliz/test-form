@@ -21,6 +21,8 @@ function carc_style_js() {
 		wp_register_script( 'jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js' );
 		wp_enqueue_script( 'jquery' );
 	};
+    wp_enqueue_script( 'gsap-js', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', array(), false, true );
+    wp_enqueue_script( 'gsap-st', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js', array('gsap-js'), false, true );
 // wp_enqueue_script('googlemaps', '//maps.googleapis.com/maps/api/js?v=3.exp&amp;sensor=false', array(), '', FALSE);
     wp_enqueue_script( 'swiper-js', get_template_directory_uri() . '/assets/js/swiper-lib.js', array( 'jquery' ), '1.0', true );
     wp_enqueue_script( 'libs', get_template_directory_uri() . '/assets/js/lib.js', array( 'jquery' ), '1.0', true );

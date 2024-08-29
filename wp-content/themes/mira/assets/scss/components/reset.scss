@@ -97,12 +97,12 @@ table {
 /* ==========================================================================
    TYPOGRAPHY
    ========================================================================== */
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3, h4, h5, h6, .title-h1, .title-h2 {
   font-weight: 400;
   font-style: normal;
 }
 
-h1 {
+h1, .title-h1 {
   font-family: $font_second;
   font-size: 80px;
   line-height: 100%;
@@ -112,7 +112,7 @@ h1 {
   }
 }
 
-h2 {
+h2, .title-h2 {
   font-family: $font_second;
   font-size: 60px;
   line-height: 99%;
@@ -322,6 +322,25 @@ i {
     max-width: 89.84%;
   }
 }
+
+.row1594 {
+  width: 1594px;
+  max-width: 96%;
+  margin: 0 auto;
+  @include for-size($xs) {
+    max-width: 89.84%;
+  }
+}
+
+.row1326 {
+  width: 1326px;
+  max-width: 96%;
+  margin: 0 auto;
+  @media screen and (max-width: 576px) {
+    max-width: 89.84%;
+  }
+}
+
 .row1300 {
   width: 1300px;
   max-width: 96%;
@@ -342,6 +361,15 @@ i {
 
 .row1286 {
   width: 1286px;
+  max-width: 96%;
+  margin: 0 auto;
+  @include for-size($xs) {
+    max-width: 89.84%;
+  }
+}
+
+.row1283 {
+  width: 1283px;
   max-width: 96%;
   margin: 0 auto;
   @include for-size($xs) {
