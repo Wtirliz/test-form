@@ -2071,7 +2071,7 @@ footer {
 .iphone {
   .map-wrapper {
     .info-map {
-      max-height: calc(86vh - 90px);
+      margin-bottom: 75px;
     }
   }
 }
@@ -2314,4 +2314,131 @@ footer {
       }
     }
   }
+}
+
+/* ==========================================================================
+   Cards scroll
+   ========================================================================== */
+.cards-scroll-block {
+  margin: 300px 0;
+  @include for-size(1140px) {
+    margin: 200px 0;
+    overflow: hidden;
+  }
+  @include for-size(820px) {
+    overflow: hidden;
+  }
+  @include for-size(576px) {
+    margin: 80px 0 100px 0;
+  }
+  .title-section {
+    margin-bottom: 60px;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 100%;
+    text-align: center;
+    @include for-size(576px) {
+      margin-bottom: 40px;
+    }
+  }
+
+  .swiper-scroll-cards {
+    overflow: visible;
+    padding-bottom: 40px;
+    position: relative;
+    .swiper-wrapper {
+      flex-direction: column;
+      row-gap: 20px;
+      @include for-size(820px) {
+        flex-direction: unset;
+      }
+    }
+    .card-item {
+      background: #F1F1F1;
+      border-radius: 0px 40px 0px 0px;
+      padding: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+      transition: all 0.3s ease;
+      filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.1));
+      position: sticky;
+      z-index: 1;
+      @include for-size(820px) {
+        position: static;
+      }
+      &:nth-child(1) {
+        top: 220px;
+      }
+
+      &:nth-child(2) {
+        top: 240px;
+      }
+
+      &:nth-child(3) {
+        top: 260px;
+      }
+
+      @include for-size(820px) {
+        flex-direction: column;
+        align-items: start;
+        padding: 20px 20px 24px 20px;
+      }
+      .left-content {
+        display: flex;
+        align-items: center;
+        @include for-size(820px) {
+          flex-direction: column;
+          align-items: start;
+          margin-bottom: 80px;
+        }
+        .num {
+          margin-right: 113px;
+          font-size: 70px;
+          line-height: 1;
+          @include for-size(1024px) {
+            margin-right: 50px;
+          }
+          @include for-size(820px) {
+            margin-bottom: 10px;
+            font-size: 64px;
+          }
+        }
+        .text-content {
+          h3 {
+            margin-bottom: 10px;
+            font-size: 40px;
+            line-height: 1;
+            @include for-size(576px) {
+              font-size: 30px;
+            }
+          }
+          .description {
+            @include for-size(576px) {
+              font-size: 14px;
+            }
+          }
+        }
+      }
+      .right-content {
+        @include for-size(820px) {
+          width: 100%;
+        }
+      }
+      .btn-global {
+        @include for-size(820px) {
+          display: flex;
+          padding: 16px 40.5px;
+          font-size: 16px;
+          @media screen and (max-width: 576px) {
+            font-size: 14px;
+            padding: 20px 40.5px;
+          }
+        }
+      }
+    }
+  }
+
 }

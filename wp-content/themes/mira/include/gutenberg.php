@@ -35,6 +35,7 @@ function custom_allowed_block_types($allowed_blocks, $post){
         'acf/exterior-overview-house',
         'acf/horizontal-scroll-block',
         'acf/map',
+        'acf/cards-scroll-section',
     );
 
         return $default_allowed_blocks;
@@ -427,5 +428,21 @@ if( function_exists('acf_register_block') ) {
         ),
         'icon' => 'admin-site',
         'keywords' => array('map', 'locations', 'service'),
+    ));
+
+    acf_register_block(array(
+        'name' => 'cards-scroll-section',
+        'title' => __('Cards scroll section'),
+        'mode' => 'edit',
+        'description' => __('Cards scroll section'),
+        'render_callback' => 'my_acf_block_render_callback',
+        'render_template' => 'my_acf_block_render_callback',
+        'enqueue_assets' => 'carc_style_js',
+        'category' => 'mira',
+        'supports' => array(
+            'anchor' => true
+        ),
+        'icon' => 'image-flip-vertical',
+        'keywords' => array('section', 'block', 'cards', 'plan', 'scroll'),
     ));
 }
