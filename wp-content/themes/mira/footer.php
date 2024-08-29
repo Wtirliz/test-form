@@ -221,6 +221,8 @@ $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
     </div>
 </div>
 
+<?php get_template_part('/template-parts/pop-up-form');?>
+
 <?php wp_footer(); ?>
 </body>
 </html>
