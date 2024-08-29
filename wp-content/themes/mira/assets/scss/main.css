@@ -3770,6 +3770,9 @@ footer {
     @media (max-width: 1140px) {
       .banner-section-home .row-full .banner-full-wrapper {
         height: 55.6vh; } }
+    @media (max-width: 576px) {
+      .banner-section-home .row-full .banner-full-wrapper {
+        height: 52.382vh; } }
     .banner-section-home .row-full .banner-full-wrapper .image-bg {
       position: absolute;
       top: 0;
@@ -3780,6 +3783,9 @@ footer {
       @media (max-width: 1140px) {
         .banner-section-home .row-full .banner-full-wrapper .image-bg {
           height: 55.6vh; } }
+      @media (max-width: 576px) {
+        .banner-section-home .row-full .banner-full-wrapper .image-bg {
+          height: 52.382vh; } }
     .banner-section-home .row-full .banner-full-wrapper .video-bg {
       position: absolute;
       top: 0;
@@ -3791,6 +3797,9 @@ footer {
       @media (max-width: 1140px) {
         .banner-section-home .row-full .banner-full-wrapper .video-bg {
           height: 55.6vh; } }
+      @media (max-width: 576px) {
+        .banner-section-home .row-full .banner-full-wrapper .video-bg {
+          height: 52.382vh; } }
     .banner-section-home .row-full .banner-full-wrapper .text-wrap {
       position: relative;
       z-index: 2;
@@ -3981,58 +3990,58 @@ footer {
             border-radius: 3px;
             text-decoration: none; }
 
-.form-block {
+.form-gutenberg-block {
   margin: 200px 0;
   overflow: hidden; }
   @media (max-width: 1140px) {
-    .form-block {
+    .form-gutenberg-block {
       margin: 120px 0; } }
   @media (max-width: 768px) {
-    .form-block {
+    .form-gutenberg-block {
       margin: 80px 0; } }
-  .form-block .wrapper {
+  .form-gutenberg-block .wrapper {
     display: flex;
     align-items: stretch;
     justify-content: space-between;
     max-width: 1261px; }
     @media (max-width: 768px) {
-      .form-block .wrapper {
+      .form-gutenberg-block .wrapper {
         flex-direction: column; } }
-    .form-block .wrapper .media-wrapper {
+    .form-gutenberg-block .wrapper .media-wrapper {
       flex: 1;
       max-width: 788px;
       overflow: hidden;
       transition: 0.3s all ease;
       position: relative; }
       @media (max-width: 768px) {
-        .form-block .wrapper .media-wrapper {
+        .form-gutenberg-block .wrapper .media-wrapper {
           max-width: 100%;
           width: 100%;
           border-radius: 0 60px 0 0; } }
-      .form-block .wrapper .media-wrapper .image-bg {
+      .form-gutenberg-block .wrapper .media-wrapper .image-bg {
         width: 100%;
         height: 100%;
         object-fit: cover; }
         @media (max-width: 768px) {
-          .form-block .wrapper .media-wrapper .image-bg {
+          .form-gutenberg-block .wrapper .media-wrapper .image-bg {
             height: 55.6vh; } }
         @media (max-width: 576px) {
-          .form-block .wrapper .media-wrapper .image-bg {
+          .form-gutenberg-block .wrapper .media-wrapper .image-bg {
             height: 46vh;
             max-height: 353px; } }
-      .form-block .wrapper .media-wrapper .video-bg {
+      .form-gutenberg-block .wrapper .media-wrapper .video-bg {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block; }
         @media (max-width: 768px) {
-          .form-block .wrapper .media-wrapper .video-bg {
+          .form-gutenberg-block .wrapper .media-wrapper .video-bg {
             height: 55.6vh; } }
         @media (max-width: 576px) {
-          .form-block .wrapper .media-wrapper .video-bg {
+          .form-gutenberg-block .wrapper .media-wrapper .video-bg {
             height: 46vh;
             max-height: 353px; } }
-      .form-block .wrapper .media-wrapper h2 {
+      .form-gutenberg-block .wrapper .media-wrapper h2 {
         position: absolute;
         width: 100%;
         top: 50%;
@@ -4045,15 +4054,15 @@ footer {
         padding: 0 20px;
         margin: 0; }
         @media (max-width: 1140px) {
-          .form-block .wrapper .media-wrapper h2 {
+          .form-gutenberg-block .wrapper .media-wrapper h2 {
             font-size: 48px; } }
         @media (max-width: 768px) {
-          .form-block .wrapper .media-wrapper h2 {
+          .form-gutenberg-block .wrapper .media-wrapper h2 {
             font-size: 42px; } }
         @media (max-width: 576px) {
-          .form-block .wrapper .media-wrapper h2 {
+          .form-gutenberg-block .wrapper .media-wrapper h2 {
             font-size: 36px; } }
-    .form-block .wrapper .form-content {
+    .form-gutenberg-block .wrapper .form-content {
       padding: 20px 20px 20px 16px;
       max-width: 473px;
       width: 100%;
@@ -4062,15 +4071,15 @@ footer {
       border-radius: 0px 35px 0px 0px;
       position: relative; }
       @media (max-width: 986px) {
-        .form-block .wrapper .form-content {
+        .form-gutenberg-block .wrapper .form-content {
           max-width: 409px; } }
       @media (max-width: 768px) {
-        .form-block .wrapper .form-content {
+        .form-gutenberg-block .wrapper .form-content {
           max-width: 100%;
           width: 100%;
           padding: 20px;
           border-radius: 0; } }
-      .form-block .wrapper .form-content .title-form {
+      .form-gutenberg-block .wrapper .form-content .title-form {
         font-family: "Store Norske Tango", sans-serif;
         font-style: normal;
         font-weight: 400;
@@ -4079,25 +4088,25 @@ footer {
         color: #171717;
         margin-bottom: 40px; }
         @media (max-width: 768px) {
-          .form-block .wrapper .form-content .title-form {
+          .form-gutenberg-block .wrapper .form-content .title-form {
             font-size: 30px; } }
         @media (max-width: 576px) {
-          .form-block .wrapper .form-content .title-form {
+          .form-gutenberg-block .wrapper .form-content .title-form {
             font-size: 24px;
             margin-bottom: 20px; } }
-      .form-block .wrapper .form-content p {
+      .form-gutenberg-block .wrapper .form-content p {
         font-family: "Store Norske Tango", sans-serif;
         color: #171717;
         font-size: 20px;
         line-height: 100%;
         padding-bottom: 40px; }
         @media (max-width: 576px) {
-          .form-block .wrapper .form-content p {
+          .form-gutenberg-block .wrapper .form-content p {
             font-size: 14px;
             padding-bottom: 25px; } }
-      .form-block .wrapper .form-content .wpcf7 .wpcf7-response-output {
+      .form-gutenberg-block .wrapper .form-content .wpcf7 .wpcf7-response-output {
         display: none !important; }
-      .form-block .wrapper .form-content .wpcf7 .wpcf7-not-valid-tip {
+      .form-gutenberg-block .wrapper .form-content .wpcf7 .wpcf7-not-valid-tip {
         font: "Store Norske Tango", sans-serif;
         position: relative;
         left: 0 !important;
@@ -4110,7 +4119,7 @@ footer {
         line-height: 93%;
         color: #f33535;
         margin-top: 10px; }
-      .form-block .wrapper .form-content .wpcf7 p {
+      .form-gutenberg-block .wrapper .form-content .wpcf7 p {
         margin-top: 40px;
         font-size: 10px;
         font-family: "Inter", sans-serif;
@@ -4123,59 +4132,59 @@ footer {
         padding-bottom: 0;
         width: 100%; }
         @media (max-width: 576px) {
-          .form-block .wrapper .form-content .wpcf7 p {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 p {
             margin-top: 25px; } }
-        .form-block .wrapper .form-content .wpcf7 p a {
+        .form-gutenberg-block .wrapper .form-content .wpcf7 p a {
           color: inherit;
           text-decoration: underline; }
-      .form-block .wrapper .form-content .wpcf7 label {
+      .form-gutenberg-block .wrapper .form-content .wpcf7 label {
         color: #171717;
         font-size: 14px;
         font-weight: bold;
         margin-bottom: 9px;
         display: block; }
         @media (max-width: 576px) {
-          .form-block .wrapper .form-content .wpcf7 label {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 label {
             margin-bottom: 10px; } }
-        .form-block .wrapper .form-content .wpcf7 label .wpcf7-form-control-wrap {
+        .form-gutenberg-block .wrapper .form-content .wpcf7 label .wpcf7-form-control-wrap {
           margin-top: 5px; }
           @media (max-width: 576px) {
-            .form-block .wrapper .form-content .wpcf7 label .wpcf7-form-control-wrap {
+            .form-gutenberg-block .wrapper .form-content .wpcf7 label .wpcf7-form-control-wrap {
               margin-top: 3.24px; } }
-        .form-block .wrapper .form-content .wpcf7 label input {
+        .form-gutenberg-block .wrapper .form-content .wpcf7 label input {
           height: 33px;
           padding: 10px;
           font-size: 14px;
           background: #fff;
           border-radius: 0 10px 0 0;
           border: 1px solid transparent; }
-          .form-block .wrapper .form-content .wpcf7 label input::placeholder {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 label input::placeholder {
             color: #a9a9a9;
             font-size: 14px; }
-          .form-block .wrapper .form-content .wpcf7 label input:focus {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 label input:focus {
             border-color: #35A8F3; }
-          .form-block .wrapper .form-content .wpcf7 label input.wpcf7-not-valid {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 label input.wpcf7-not-valid {
             outline: 1px solid #f33535;
             color: #f33535; }
-      .form-block .wrapper .form-content .wpcf7 .btn-group {
+      .form-gutenberg-block .wrapper .form-content .wpcf7 .btn-group {
         margin-top: 113.6px;
         display: flex; }
         @media (max-width: 1140px) {
-          .form-block .wrapper .form-content .wpcf7 .btn-group {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 .btn-group {
             margin-top: 50px; } }
         @media (max-width: 576px) {
-          .form-block .wrapper .form-content .wpcf7 .btn-group {
+          .form-gutenberg-block .wrapper .form-content .wpcf7 .btn-group {
             margin-top: 25px; } }
-        .form-block .wrapper .form-content .wpcf7 .btn-group input[type=submit] {
+        .form-gutenberg-block .wrapper .form-content .wpcf7 .btn-group input[type=submit] {
           background-color: #35a8f3;
           border: none;
           padding: 9px 33px;
           line-height: 1;
           font-family: "Store Norske Skandia", sans-serif;
           color: #fff; }
-        .form-block .wrapper .form-content .wpcf7 .btn-group a.small {
+        .form-gutenberg-block .wrapper .form-content .wpcf7 .btn-group a.small {
           display: none; }
-      .form-block .wrapper .form-content .modal-thanks {
+      .form-gutenberg-block .wrapper .form-content .modal-thanks {
         width: 100%;
         height: 100%;
         border-radius: 0px 35px 0px 0px;
@@ -4185,29 +4194,29 @@ footer {
         top: 0;
         left: 0;
         display: none; }
-        .form-block .wrapper .form-content .modal-thanks .modal-thanks_wrapper {
+        .form-gutenberg-block .wrapper .form-content .modal-thanks .modal-thanks_wrapper {
           display: flex;
           align-items: center;
           justify-content: center;
           width: 100%;
           height: 100%; }
-        .form-block .wrapper .form-content .modal-thanks .container {
+        .form-gutenberg-block .wrapper .form-content .modal-thanks .container {
           max-width: 186px;
           width: 100%;
           text-align: center; }
-          .form-block .wrapper .form-content .modal-thanks .container .logo {
+          .form-gutenberg-block .wrapper .form-content .modal-thanks .container .logo {
             width: 103px;
             height: 103px;
             margin: 0 auto 10px auto; }
-            .form-block .wrapper .form-content .modal-thanks .container .logo img {
+            .form-gutenberg-block .wrapper .form-content .modal-thanks .container .logo img {
               width: 100%;
               height: 100%;
               object-fit: contain; }
-          .form-block .wrapper .form-content .modal-thanks .container p {
+          .form-gutenberg-block .wrapper .form-content .modal-thanks .container p {
             padding-bottom: 50px;
             color: #02CA82;
             font-size: 16px; }
-          .form-block .wrapper .form-content .modal-thanks .container .small {
+          .form-gutenberg-block .wrapper .form-content .modal-thanks .container .small {
             background-color: transparent;
             border: 2px solid #02CA82;
             color: #02CA82;
@@ -4229,6 +4238,7 @@ footer {
     .slider-with-big-images .wrapper {
       height: 690px; } }
   .slider-with-big-images .wrapper .swiper {
+    pointer-events: none;
     position: absolute;
     top: 0;
     left: 0;
