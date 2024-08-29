@@ -135,7 +135,7 @@
         if ($current_page < $max_pages) {
             echo '<a href="' . $load_more_link . '" class="load-more btn-global small">';
             echo '<span>';
-            echo __("Show Less Articles", "mira");
+            echo __("Load More Articles", "mira");
             echo '</span>';
             echo '</a>';
         }
