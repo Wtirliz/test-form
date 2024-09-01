@@ -468,7 +468,17 @@
             $('.exterior-overview-house .image-wrapper .tabs .item:first').click();
         }
 
-        exteriorTaber();
+        if ($('body').hasClass('home')) {
+            if ($('.exterior-overview-house').length < 0) {
+                exteriorTaber();
+            }
+            if ($('.premises-layout-overview').length < 0) {
+                houseInteriorTaber();
+            }
+        }
+
+
+
 
         window.addEventListener("load", function() {
             let isMobile = window.innerWidth <= 768;
