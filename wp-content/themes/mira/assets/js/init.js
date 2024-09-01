@@ -469,10 +469,10 @@
         }
 
         if ($('body').hasClass('home')) {
-            if ($('.exterior-overview-house').length < 0) {
+            if ($('.exterior-overview-house').length > 0) {
                 exteriorTaber();
             }
-            if ($('.premises-layout-overview').length < 0) {
+            if ($('.premises-layout-overview').length > 0) {
                 houseInteriorTaber();
             }
         }
