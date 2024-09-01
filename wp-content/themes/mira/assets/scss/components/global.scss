@@ -477,7 +477,7 @@ div.wpcf7 form.submitting .ajax-loader {
     will-change: transform, opacity;
     display: flex;
     @include transform (translateY(-110%));
-    @include transition(all, .2s, ease-in-out);
+    @include transition(all, .5s, ease-in-out);
     overflow-y: scroll;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -716,7 +716,8 @@ div.wpcf7 form.submitting .ajax-loader {
   /* resp_menu_active
 ========================================================================== */
   .mobile_menu_active {
-    overflow: hidden;
+    //overflow: hidden;
+    touch-action: none;
     &:before {
       position: absolute;
       z-index: 100;
@@ -737,13 +738,16 @@ div.wpcf7 form.submitting .ajax-loader {
   }
 
 .mobile_menu_active.padding-scroll {
-  padding-right: 13px;
-  .mobile_menu_container {
-    padding-right: 13px;
-  }
-  header {
-    padding-right: 13px;
-  }
+  //padding-right: 13px;
+  //.mobile_menu_container {
+  //  .row1670 {
+  //    padding-right: 13px;
+  //  }
+  //}
+  //header {
+  //  padding-right: 13px;
+  //
+  //}
   &.firefox {
     .mobile_menu_container {
       padding-right: 0px;

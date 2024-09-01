@@ -19,29 +19,25 @@
   .row-full {
     .banner-full-wrapper {
       position: relative;
-      height: 51.3vw;
+      height: calc(100vh - 54px);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: flex-end;
-      @include for-size($row) {
-        height: 55.6vh;
-      }
-      @include for-size($xs){
-        height: 52.382vh;
+      @include for-size(768px){
+        height: 162vw;
+        max-height: calc(100vh - 54px);
       }
       .image-bg {
         position: absolute;
         top: 0;
         left: 0;
         width: 100vw;
-        height: 51.3vw;
+        height: calc(100vh - 54px);
         object-fit: cover;
-        @include for-size($row) {
-          height: 55.6vh;
-        }
-        @include for-size($xs){
-          height: 52.382vh;
+        @include for-size(768px){
+          height: 162vw;
+          max-height: calc(100vh - 54px);
         }
       }
       .video-bg {
@@ -50,13 +46,11 @@
         left: 0;
         display: block;
         width: 100vw;
-        height: 51.3vw;
+        height: calc(100vh - 54px);
         object-fit: cover;
-        @include for-size($row) {
-          height: 55.6vh;
-        }
-        @include for-size($xs){
-          height: 52.382vh;
+        @include for-size(768px){
+          height: 162vw;
+          max-height: calc(100vh - 54px);
         }
       }
       .text-wrap{
@@ -86,7 +80,6 @@
           }
         }
         .description{
-          font-family: $font_second;
           font-weight: 400;
           font-size: 14px;
           line-height: 100%;
@@ -99,7 +92,9 @@
         .pop-up-form-button{
           display: block;
           max-width: max-content;
-          background: rgba(241, 241, 241, 0.2);
+          background: rgba(181, 181, 181, 0.5);
+          -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
           border-radius: 40px;
           padding: 17px 30.5px;
           font-family: $font;
@@ -116,6 +111,7 @@
             margin-top: 40px;
           }
           @include for-size($xs) {
+            -webkit-backdrop-filter: blur(20px);
             backdrop-filter: blur(20px);
             margin-top: 30px;
             font-size: 13px;
@@ -382,7 +378,6 @@
         }
       }
       p {
-        font-family: $font_second;
         color: #171717;
         font-size: 20px;
         line-height: 100%;
@@ -609,6 +604,7 @@
     .slide-text{
       position: relative;
       z-index: 2;
+      -webkit-backdrop-filter: blur(40px);
       backdrop-filter: blur(40px);
       background: rgba(181, 181, 181, 0.5);
       border-radius: 0 20px 0 0;
@@ -660,7 +656,6 @@
           margin-bottom: 10px;
         }
         p.slide-description{
-          font-family: $font_second;
           font-weight: 400;
           font-size: 14px;
           line-height: 120%;
@@ -671,13 +666,6 @@
         }
         .link{
           margin-top: 20px;
-          @include for-size($xs){
-            margin-top: 10px;
-            color: #171717;
-            &:after{
-              background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62541L1.25225 11.6353L0 10.383L4.38375 5.99928L0 1.61553L1.25225 0.363281L6.26212 5.37316C6.42815 5.53923 6.52142 5.76445 6.52142 5.99928C6.52142 6.23411 6.42815 6.45933 6.26212 6.62541Z' fill='%23171717'/%3E%3C/svg%3E");
-            }
-          }
         }
         &.active {
           opacity: 1;
@@ -738,6 +726,7 @@
       }
       .acc {
         max-width: 437px;
+        min-height: 430px;
         @include for-size($notebook){
           max-width: 320px;
         }
@@ -747,6 +736,7 @@
         .item {
           position: relative;
           margin-bottom: 18px;
+          will-change: transform;
           @include for-size($sm){
             margin-bottom: 0;
           }
@@ -761,8 +751,10 @@
             font-size: 40px;
             line-height: 100%;
             color: #a9a9a9;
-            transition: .4s all ease;
+            transition: .3s all ease;
             cursor: pointer;
+            font-family: $font_second;
+            will-change: transform;
             @include for-size($notebook){
               font-size: 38px;
             }
@@ -795,6 +787,7 @@
           .info {
             display: none;
             padding: 40px 0 16px;
+            will-change: transform;
             @include for-size($notebook){
               padding: 30px 0 16px;
             }
@@ -849,19 +842,12 @@
               }
             }
             .item-description{
-              font-family: $font_second;
               font-weight: 400;
               font-size: 14px;
               line-height: 120%;
               color: #171717;
               @include for-size($row){
                 padding-bottom: 15px;
-              }
-            }
-            .link{
-              color: #171717;
-              &:after{
-                background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62541L1.25225 11.6353L0 10.383L4.38375 5.99928L0 1.61553L1.25225 0.363281L6.26212 5.37316C6.42815 5.53923 6.52142 5.76445 6.52142 5.99928C6.52142 6.23411 6.42815 6.45933 6.26212 6.62541Z' fill='%23171717'/%3E%3C/svg%3E");
               }
             }
           }
@@ -874,8 +860,6 @@
         scrollbar-width: none;
         .wrapper-titles{
           display: flex;
-          //align-items: center;
-          //justify-content: flex-start;
           flex-wrap: wrap;
           gap: 4px;
           width: max-content;
@@ -1056,9 +1040,9 @@
               line-height: 100%;
               color: #f1f1f1;
               margin-bottom: 10px;
+              font-family: $font_second;
             }
             .circle-description{
-              font-family: $font_second;
               font-weight: 400;
               font-size: 14px;
               line-height: 100%;
@@ -1096,6 +1080,7 @@
             color: #f1f1f1;
             transition: .4s all ease;
             cursor: pointer;
+            font-family: $font_second;
             @include for-size($row){
               font-size: 50px;
             }
@@ -1153,7 +1138,6 @@
       }
     }
     .description, .gray-description{
-      font-family: $font_second;
       font-weight: 400;
       font-size: 20px;
       color: #171717;
@@ -1232,11 +1216,17 @@
     @include for-size($sm) {
       width: 100%;
     }
+    &:hover {
+      .img-wrap{
+        border-radius: 0;
+      }
+    }
     .img-wrap{
       border-radius: 0 90px 0 0;
       overflow: hidden;
       margin-bottom: 20px;
       max-width: 671px;
+      transition: all 0.3s ease;
       @include for-size($row) {
         max-width: 571px;
       }
@@ -1274,7 +1264,6 @@
       }
     }
     .description-card{
-      font-family: $font_second;
       font-weight: 400;
       font-size: 16px;
       line-height: 110%;

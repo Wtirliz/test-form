@@ -39,16 +39,15 @@ $number_phone = get_field( 'number_phone', 'options' );
             <div class="wrapper">
                 <?php if ($text_number_phone || $number_phone) { ?>
                     <div class="show-number">
-                        <span class="text"><?php echo $text_number_phone; ?></span>
                         <?php if( $number_phone ) {
                             $link_url = $number_phone['url'];
                             $link_title = $number_phone['title'];
                             $link_target = $number_phone['target'] ? $number_phone['target'] : '_self';
                             ?>
-                            <a class="num" href="<?php echo esc_url( $link_url ); ?>" rel="nofollow"
-                               target="<?php echo esc_attr( $link_target ); ?>">
-                                <?php echo esc_html( $link_title ); ?>
-                            </a>
+                            <a href="<?php echo esc_url( $link_url ); ?>" class="num btn-num"  data-text="<?php echo $text_number_phone; ?>"
+                               data-hover="<?php echo esc_html( $link_title ); ?>"
+                               target="<?php echo esc_attr( $link_target ); ?>"
+                               rel="nofollow"></a>
                         <?php } ?>
                     </div>
                 <?php }?>

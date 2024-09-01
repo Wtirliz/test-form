@@ -36,10 +36,16 @@
     // });
 
         //show hidden contact information
-        $('.show-number').on('click', function() {
-            $(this).find('.text').hide();
-            $(this).find('.num').show();
-        });
+        function showNum () {
+            const $btn = $('.btn-num');
+            const intervalTime = 10000;
+
+            setInterval(function() {
+                $btn.toggleClass('active');
+            }, intervalTime);
+        }
+        showNum ()
+
 
         //form
         function contactFormEmptySpace() {
@@ -101,11 +107,11 @@
             $(this).toggleClass('active');
             if ($(this).hasClass('active')) {
                 $('.category-item').each(function(index) {
-                    $(this).stop().css('opacity', '0').show().animate({ opacity: 1 }, 100);
+                    $(this).stop().css('opacity', '0').show().animate({ opacity: 1 }, 500);
                 });
             } else {
                 $('.category-item').each(function(index) {
-                    $(this).stop().animate({ opacity: 0 }, 100, function() {
+                    $(this).stop().animate({ opacity: 0 }, 500, function() {
                         $(this).hide();
                     });
                 });
@@ -145,10 +151,6 @@
             let $firstH2 = $container.find('h2:first');
             let h2Height = $firstH2.outerHeight() + 20;
             $container.css('height', h2Height);
-            if ($(window).width() >= 1140) {
-                $container.addClass('active').css('height', '100%');
-            }
-
             $('.btn-show').on('click', function() {
                 $container.toggleClass('active');
 
@@ -163,7 +165,10 @@
                 }
             });
         }
-        buttonShowLocation ();
+        if ($(window).width() <= 1140) {
+            buttonShowLocation ();
+        }
+
 
         function houseInteriorTaber() {
             function updateCirclePosition() {
@@ -271,12 +276,12 @@
                     if (!title.hasClass('active')) {
                         $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active');
                         title.addClass('active');
-                        $('.premises-layout-overview .desktop-wrapper .acc .info').slideUp(400);
-                        info.slideDown(400);
+                        $('.premises-layout-overview .desktop-wrapper .acc .info').hide();
+                        info.show();
 
                         updateCirclePosition();
                     } else {
-                        $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active').next().slideUp(400);
+                        // $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active').next().hide(400);
                     }
 
                     return false;
@@ -285,8 +290,6 @@
                 $('.premises-layout-overview .desktop-wrapper .acc .item:first .item-title').click();
             }
         }
-
-        houseInteriorTaber();
 
         function exteriorTaber() {
             let isMobile = window.innerWidth <= 768;
@@ -457,7 +460,12 @@
             $('.exterior-overview-house .image-wrapper .tabs .item:first').click();
         }
 
-        exteriorTaber();
+        if ($('body').hasClass('home')) {
+            exteriorTaber();
+            houseInteriorTaber();
+        }
+
+
 
         window.addEventListener("load", function() {
             let isMobile = window.innerWidth <= 768;
@@ -514,35 +522,43 @@
             }
         });
 
-        // $(window).on('scroll', function() {
-        //     $('.card-item').each(function(index) {
-        //         let elementTop = $(this).offset().top;
-        //         let elementHeight = $(this).outerHeight();
-        //         let windowHeight = $(window).height();
-        //         let windowScroll = $(window).scrollTop();
-        //
-        //         if (index === 0) {
-        //             if (windowScroll + windowHeight / 2 >= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight) {
-        //                 $(this).addClass('active');
-        //             }
-        //         } else if (index === 1){
-        //             if (windowScroll + windowHeight / 2 >= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight) {
-        //                 $(this).addClass('active');
-        //             } else if (windowScroll + windowHeight / 2 <= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight){
-        //                 $(this).removeClass('active');
-        //             }
-        //         } else if (index === 2){
-        //             if (windowScroll + windowHeight / 2 >= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight) {
-        //                 $(this).addClass('active');
-        //             } else if (windowScroll + windowHeight / 2 <= elementTop && windowScroll + windowHeight / 2 <= elementTop + elementHeight + elementHeight){
-        //                 $(this).removeClass('active');
-        //             }
-        //         }
-        //     });
-        // });
+
+        //cards scroll
+        function cardsScroll () {
+            $('.card-item').each(function(index) {
+                let totalItems = $('.card-item').length;
+                $(this).css('z-index', totalItems - index);
+            });
+            $(window).on('scroll', function() {
+                $('.card-item').each(function(index) {
+                    let elementTop = $(this).offset().top;
+                    let elementHeight = $(this).outerHeight();
+                    let windowHeight = $(window).height();
+                    let windowScroll = $(window).scrollTop();
+                    let scrollMidpoint = windowScroll + windowHeight / 4;
+                    let scrollMidpoint1 = scrollMidpoint - 120;
+                    let scrollMidpoint2 = scrollMidpoint + 150;
+                    let activationStart = elementTop - elementHeight;
 
 
-
+                    if (index === 0) {
+                        $(this).addClass('active');
+                    }
+                    if (!(index === 0)) {
+                        if (scrollMidpoint1 > activationStart) {
+                            if ($(this).prev().hasClass('active')) {
+                                setTimeout(() => {
+                                    $(this).addClass('active');
+                                }, 300);
+                            }
+                        } else if (scrollMidpoint2 < activationStart) {
+                            $(this).removeClass('active');
+                        }
+                    }
+                });
+            });
+        }
+        cardsScroll ();
     });
 }(jQuery));
 
