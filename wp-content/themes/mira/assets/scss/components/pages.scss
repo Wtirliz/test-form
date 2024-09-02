@@ -729,8 +729,8 @@ footer {
           position: relative;
           padding-right: 16px;
           &:before {
-            transition: 0.3s all ease;
             position: absolute;
+            transition: 0.3s all ease;
             top: 50%;
             transform: translate(0, -50%);
             right: 0;
