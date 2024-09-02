@@ -732,6 +732,7 @@
         }
         @include for-size($sm){
           max-width: 100%;
+          min-height: 0;
         }
         .item {
           position: relative;

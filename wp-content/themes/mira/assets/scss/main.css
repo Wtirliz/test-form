@@ -4647,6 +4647,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
     -webkit-filter: unset;
             filter: unset;
     position: static;
+    height: auto;
   }
 }
 .cards-scroll-block .swiper-scroll-cards .card-item:not(:first-of-type) {
@@ -6360,6 +6361,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 @media (max-width: 768px) {
   .premises-layout-overview .wrapper .left-content .acc {
     max-width: 100%;
+    min-height: 0;
   }
 }
 .premises-layout-overview .wrapper .left-content .acc .item {

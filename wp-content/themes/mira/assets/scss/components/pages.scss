@@ -2408,6 +2408,7 @@ footer {
       @include for-size(820px) {
         filter: unset;
         position: static;
+        height: auto;
       }
 
 

@@ -28,10 +28,10 @@ function carc_style_js() {
     wp_enqueue_script( 'libs', get_template_directory_uri() . '/assets/js/lib.js', array( 'jquery' ), '1.0', true );
     wp_enqueue_script( 'swiper-init', get_template_directory_uri() . '/assets/js/swiper-init.js', array( 'jquery' ), '1.1', true );
     wp_enqueue_script( 'filters', get_template_directory_uri() . '/assets/js/filters.js', array( 'jquery' ), '1.0', true );
-    wp_enqueue_script( 'init', get_template_directory_uri() . '/assets/js/init.js', array( 'jquery' ), '1.1', true );
+    wp_enqueue_script( 'init', get_template_directory_uri() . '/assets/js/init.js', array( 'jquery' ), '1.3', true );
     wp_enqueue_style( 'swiper-css', get_template_directory_uri() . '/assets/scss/components/swiper-lib.css' );
     wp_enqueue_style( 'plugins', get_template_directory_uri() . '/assets/scss/components/lib.css' );
-	wp_enqueue_style( 'main', get_template_directory_uri() . '/assets/scss/main.css', '', '1.1' );
+	wp_enqueue_style( 'main', get_template_directory_uri() . '/assets/scss/main.css', '', '1.3' );
 //wp_enqueue_style('style', get_template_directory_uri() . '/scss/main.css?uid='.md5(uniqid(rand(),1)));
 }
 
