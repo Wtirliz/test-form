@@ -111,11 +111,11 @@
             $(this).toggleClass('active');
             if ($(this).hasClass('active')) {
                 $('.category-item').each(function(index) {
-                    $(this).stop().css('opacity', '0').show().animate({ opacity: 1 }, 100);
+                    $(this).stop().css('opacity', '0').show().animate({ opacity: 1 }, 300);
                 });
             } else {
                 $('.category-item').each(function(index) {
-                    $(this).stop().animate({ opacity: 0 }, 100, function() {
+                    $(this).stop().animate({ opacity: 0 }, 300, function() {
                         $(this).hide();
                     });
                 });
@@ -475,65 +475,62 @@
             if ($('.premises-layout-overview').length > 0) {
                 houseInteriorTaber();
             }
-        }
 
+            window.addEventListener("load", function() {
+                let isMobile = window.innerWidth <= 768;
+                function updateContainerHeight() {
+                    let scrollCards = document.querySelectorAll(".horizontal-scroll-block .scroll-card");
+                    let maxHeight = 0;
 
+                    scrollCards.forEach(card => {
+                        let cardHeight = card.offsetHeight;
+                        if (cardHeight > maxHeight) {
+                            maxHeight = cardHeight;
+                        }
+                    });
 
+                    let horizontalContainer = document.querySelector(".horizontal-scroll-block .horizontal-container");
+                    horizontalContainer.style.height = `${maxHeight}px`;
 
-        window.addEventListener("load", function() {
-            let isMobile = window.innerWidth <= 768;
-            function updateContainerHeight() {
-                let scrollCards = document.querySelectorAll(".horizontal-scroll-block .scroll-card");
-                let maxHeight = 0;
+                }
+                function updateContainerWidth() {
+                    let container = document.querySelector(".horizontal-scroller");
+                    let row1283 = document.querySelector(".horizontal-scroll-block .row1283");
 
-                scrollCards.forEach(card => {
-                    let cardHeight = card.offsetHeight;
-                    if (cardHeight > maxHeight) {
-                        maxHeight = cardHeight;
-                    }
-                });
+                    let rect = row1283.getBoundingClientRect();
+                    let leftMargin = rect.left;
+                    let rightMargin = window.innerWidth - rect.right;
 
-                let horizontalContainer = document.querySelector(".horizontal-scroll-block .horizontal-container");
-                horizontalContainer.style.height = `${maxHeight}px`;
+                    let containerWidth = container.scrollWidth - document.documentElement.clientWidth;
 
-            }
-            function updateContainerWidth() {
-                let container = document.querySelector(".horizontal-scroller");
-                let row1283 = document.querySelector(".horizontal-scroll-block .row1283");
+                    containerWidth += rightMargin + 40;
 
-                let rect = row1283.getBoundingClientRect();
-                let leftMargin = rect.left;
-                let rightMargin = window.innerWidth - rect.right;
+                    gsap.to(container, {
+                        x: () => -containerWidth,
+                        scrollTrigger: {
+                            markers: false,
+                            trigger: '.horizontal-scroll-block .horizontal-wrapper',
+                            start: 'center center',
+                            scrub: 0.5,
+                            pin: '.horizontal-scroll-block .horizontal-container',
+                            end: () => "+=" + containerWidth,
+                            invalidateOnRefresh: true,
+                        }
+                    });
 
-                let containerWidth = container.scrollWidth - document.documentElement.clientWidth;
+                }
 
-                containerWidth += rightMargin + 40;
-
-                gsap.to(container, {
-                    x: () => -containerWidth,
-                    scrollTrigger: {
-                        markers: false,
-                        trigger: '.horizontal-scroll-block .horizontal-wrapper',
-                        start: 'center center',
-                        scrub: 0.5,
-                        pin: '.horizontal-scroll-block .horizontal-container',
-                        end: () => "+=" + containerWidth,
-                        invalidateOnRefresh: true,
-                    }
-                });
-
-            }
-
-            if (!isMobile){
-                updateContainerWidth();
-                updateContainerHeight();
-
-                window.addEventListener("resize", function (){
+                if (!isMobile){
                     updateContainerWidth();
                     updateContainerHeight();
-                });
-            }
-        });
+
+                    window.addEventListener("resize", function (){
+                        updateContainerWidth();
+                        updateContainerHeight();
+                    });
+                }
+            });
+        }
 
         //cards scroll
         function cardsScroll () {
