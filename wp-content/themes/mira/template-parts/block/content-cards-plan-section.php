@@ -11,7 +11,7 @@ $cards = get_field('cards');
 <div class="cards-plan-block" id="card_plan">
     <div class="row1300">
         <?php if ($title) { ?>
-            <h2 class="title-section title-h1">
+            <h2 class="title-section">
                 <?php echo $title ?>
             </h2>
         <?php } ?>

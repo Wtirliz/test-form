@@ -36,10 +36,16 @@
     // });
 
         //show hidden contact information
-        $('.show-number').on('click', function() {
-            $(this).find('.text').hide();
-            $(this).find('.num').show();
-        });
+        function showNum () {
+            const $btn = $('.btn-num');
+            const intervalTime = 10000;
+
+            setInterval(function() {
+                $btn.toggleClass('active');
+            }, intervalTime);
+        }
+        showNum ()
+
 
         //form
         function contactFormEmptySpace() {
@@ -167,7 +173,10 @@
                 }
             });
         }
-        buttonShowLocation ();
+        if ($(window).width() <= 1140) {
+            buttonShowLocation ();
+        }
+
 
         function houseInteriorTaber() {
             function updateCirclePosition() {
@@ -275,12 +284,12 @@
                     if (!title.hasClass('active')) {
                         $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active');
                         title.addClass('active');
-                        $('.premises-layout-overview .desktop-wrapper .acc .info').slideUp(400);
-                        info.slideDown(400);
+                        $('.premises-layout-overview .desktop-wrapper .acc .info').hide();
+                        info.show();
 
                         updateCirclePosition();
                     } else {
-                        $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active').next().slideUp(400);
+                        // $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active').next().hide(400);
                     }
 
                     return false;
@@ -289,8 +298,6 @@
                 $('.premises-layout-overview .desktop-wrapper .acc .item:first .item-title').click();
             }
         }
-
-        houseInteriorTaber();
 
         function exteriorTaber() {
             let isMobile = window.innerWidth <= 768;
@@ -461,7 +468,17 @@
             $('.exterior-overview-house .image-wrapper .tabs .item:first').click();
         }
 
-        exteriorTaber();
+        if ($('body').hasClass('home')) {
+            if ($('.exterior-overview-house').length > 0) {
+                exteriorTaber();
+            }
+            if ($('.premises-layout-overview').length > 0) {
+                houseInteriorTaber();
+            }
+        }
+
+
+
 
         window.addEventListener("load", function() {
             let isMobile = window.innerWidth <= 768;
@@ -518,6 +535,43 @@
             }
         });
 
+        //cards scroll
+        function cardsScroll () {
+            $('.card-item').each(function(index) {
+                let totalItems = $('.card-item').length;
+                $(this).css('z-index', totalItems - index);
+            });
+            $(window).on('scroll', function() {
+                $('.card-item').each(function(index) {
+                    let elementTop = $(this).offset().top;
+                    let elementHeight = $(this).outerHeight();
+                    let windowHeight = $(window).height();
+                    let windowScroll = $(window).scrollTop();
+                    let scrollMidpoint = windowScroll + windowHeight / 4;
+                    let scrollMidpoint1 = scrollMidpoint - 120;
+                    let scrollMidpoint2 = scrollMidpoint + 150;
+                    let activationStart = elementTop - elementHeight;
+
+
+                    if (index === 0) {
+                        $(this).addClass('active');
+                    }
+                    if (!(index === 0)) {
+                        if (scrollMidpoint1 > activationStart) {
+                            if ($(this).prev().hasClass('active')) {
+                                setTimeout(() => {
+                                    $(this).addClass('active');
+                                }, 300);
+                            }
+                        } else if (scrollMidpoint2 < activationStart) {
+                            $(this).removeClass('active');
+                        }
+                    }
+                });
+            });
+        }
+        cardsScroll ();
+
         function popUpForm(){
             var popUpFormButton = $('.pop-up-form-button');
             var popUpFormElement = $('#pop-up-form');
@@ -545,7 +599,6 @@
         }
 
         popUpForm();
-
     });
 }(jQuery));
 

@@ -96,7 +96,7 @@
             const swiperBottom = document.querySelector('.swiper-reviews-bottom').swiper;
 
             new Swiper(container, {
-                speed: 800,
+                speed: 1000,
                 slidesPerView: 3,
                 centeredSlides: true,
                 loop: true,
@@ -123,16 +123,7 @@
         const swiperWithBigImages = new Swiper('.swiper-with-big-images', {
             direction: "vertical",
             speed: 1400,
-            effect: "creative",
-            creativeEffect: {
-                prev: {
-                    shadow: true,
-                    translate: [0, "-20%", -1],
-                },
-                next: {
-                    translate: [0, "100%", 0],
-                },
-            },
+            effect: "fade",
             autoplay: {
                 delay: 2500,
                 disableOnInteraction: false,

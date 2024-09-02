@@ -15,6 +15,10 @@ $logo_modal = get_field( 'logo_modal', 'options' );
 <div class="map-wrapper">
     <div id="map"></div>
     <div class="row1670">
+        <div class="map-controls">
+            <button id="zoom-in" class="zoom-button">+</button>
+            <button id="zoom-out" class="zoom-button">−</button>
+        </div>
         <div class="info-map">
             <span class="btn-show">
                 <svg width="17" height="10" viewBox="0 0 17 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -98,6 +102,18 @@ $logo_modal = get_field( 'logo_modal', 'options' );
         style: 'mapbox://styles/mapbox/light-v10',
         center: [-84.3880, 33.7490],
         zoom: 11
+    });
+
+    // Отключаем изменение масштаба при прокрутке колесика мыши
+    map.scrollZoom.disable();
+
+    // Добавляем обработчики для кастомных кнопок
+    document.getElementById('zoom-in').addEventListener('click', () => {
+        map.zoomIn();
+    });
+
+    document.getElementById('zoom-out').addEventListener('click', () => {
+        map.zoomOut();
     });
 
     const points = <?php echo json_encode($locations); ?>;
