@@ -80,7 +80,7 @@
             width: 28px;
             height: 3px;
             background: $green;
-            transition: 0.3s all ease;
+            transition: 0.5s all ease;
             @include for-size (576px) {
               width: 16px;
               height: 2px;

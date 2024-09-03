@@ -284,8 +284,8 @@
                     if (!title.hasClass('active')) {
                         $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active');
                         title.addClass('active');
-                        $('.premises-layout-overview .desktop-wrapper .acc .info').hide();
-                        info.show();
+                        $('.premises-layout-overview .desktop-wrapper .acc .info').slideUp();
+                        info.slideDown();
 
                         updateCirclePosition();
                     } else {
