@@ -538,6 +538,34 @@
                 let totalItems = $('.card-item').length;
                 $(this).css('z-index', totalItems - index);
             });
+        //     $(window).on('scroll', function() {
+        //         $('.card-item').each(function(index) {
+        //             let elementTop = $(this).offset().top;
+        //             let elementHeight = $(this).outerHeight();
+        //             let windowHeight = $(window).height();
+        //             let windowScroll = $(window).scrollTop();
+        //             let scrollMidpoint = windowScroll + windowHeight / 4;
+        //             let scrollMidpoint1 = scrollMidpoint - 120;
+        //             let scrollMidpoint2 = scrollMidpoint + 150;
+        //             let activationStart = elementTop - elementHeight;
+        //
+        //
+        //             if (index === 0) {
+        //                 $(this).addClass('active');
+        //             }
+        //             if (!(index === 0)) {
+        //                 if (scrollMidpoint1 > activationStart) {
+        //                     if ($(this).prev().hasClass('active')) {
+        //                         setTimeout(() => {
+        //                             $(this).addClass('active');
+        //                         }, 300);
+        //                     }
+        //                 } else if (scrollMidpoint2 < activationStart) {
+        //                     $(this).removeClass('active');
+        //                 }
+        //             }
+        //         });
+        //     });
         }
         cardsScroll ();
 
