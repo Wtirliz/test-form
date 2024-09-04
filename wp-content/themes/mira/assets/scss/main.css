@@ -4584,6 +4584,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
    ========================================================================== */
 .cards-scroll-block {
   margin: 300px 0;
+  min-height: 600px;
 }
 @media (max-width: 1140px) {
   .cards-scroll-block {
@@ -4593,6 +4594,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 @media (max-width: 820px) {
   .cards-scroll-block {
     overflow: hidden;
+    min-height: 0;
   }
 }
 @media (max-width: 576px) {
