@@ -48,7 +48,7 @@
           position: absolute;
           left: -16px;
           top: 3px;
-          transition: all 0.3s ease;
+          transition: all 0.5s ease;
           background-repeat: no-repeat;
           background-size: contain;
           background-position: center;
@@ -193,13 +193,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: 0.3s all ease;
+    transition: 0.5s all ease;
     text-decoration: none !important;
     position: relative;
 
     input {
       padding: 13px 17px;
-      transition: 0.3s all ease;
+      transition: 0.5s all ease;
       height: 41px;
       border: none !important;
       font-family: $font;

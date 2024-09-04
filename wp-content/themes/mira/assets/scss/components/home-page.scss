@@ -168,7 +168,7 @@
         margin-right: 65px;
         border-radius: 0 117px 0 0;
         overflow: hidden;
-        transition: 0.3s all ease;
+        transition: 0.5s all ease;
         @include for-size(1728px){
           margin-right: 3.76vw;
         }
@@ -289,7 +289,7 @@
       flex: 1;
       max-width: 788px;
       overflow: hidden;
-      transition: 0.3s all ease;
+      transition: 0.5s all ease;
       position: relative;
       @include for-size($sm){
         max-width: 100%;
@@ -752,7 +752,7 @@
             font-size: 40px;
             line-height: 100%;
             color: #a9a9a9;
-            transition: .3s all ease;
+            transition: .5s all ease;
             cursor: pointer;
             font-family: $font_second;
             will-change: transform;
@@ -815,7 +815,7 @@
             .item-title {
               font-weight: 400;
               line-height: 100%;
-              transition: .4s all ease;
+              transition: .5s all ease;
               font-size: 32px;
               color: #171717;
               margin-bottom: 20px;
@@ -869,7 +869,7 @@
             font-size: 11px;
             line-height: 100%;
             color: #171717;
-            transition: .4s all ease;
+            transition: .5s all ease;
             background: #d9d9d9;
             opacity: 0.34;
             padding: 8px 16.5px;
@@ -912,7 +912,7 @@
         }
       }
       .item-circle{
-        transition: .4s all ease;
+        transition: .5s all ease;
         position: absolute;
         z-index: 2;
         transform: translate(50%, 50%);
@@ -983,7 +983,7 @@
       .absolute-wrap{
         transform: translate(-50%, -50%);
         position: absolute;
-        transition: .4s all ease;
+        transition: .5s all ease;
         display: flex;
         align-items: center;
         justify-content: flex-start;
@@ -1079,7 +1079,7 @@
             font-size: 60px;
             line-height: 100%;
             color: #f1f1f1;
-            transition: .4s all ease;
+            transition: .5s all ease;
             cursor: pointer;
             font-family: $font_second;
             @include for-size($row){
@@ -1227,7 +1227,7 @@
       overflow: hidden;
       margin-bottom: 20px;
       max-width: 671px;
-      transition: all 0.3s ease;
+      transition: all 0.5s ease;
       @include for-size($row) {
         max-width: 571px;
       }
@@ -1289,7 +1289,7 @@ body.pop-up-form-active{
   visibility: hidden;
   opacity: 0;
   z-index: -10;
-  transition: .4s all ease;
+  transition: .5s all ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1337,7 +1337,7 @@ body.pop-up-form-active{
         width: 23px;
         height: 2.4px;
         background: #fff;
-        transition: .3s all ease;
+        transition: .5s all ease;
         @include for-size($sm){
           width: 16px;
         }
@@ -1353,7 +1353,7 @@ body.pop-up-form-active{
       flex: 1;
       max-width: 784px;
       overflow: hidden;
-      transition: 0.3s all ease;
+      transition: 0.5s all ease;
       position: relative;
       border-radius: 0 120px 0 0;
       @include for-size($sm){

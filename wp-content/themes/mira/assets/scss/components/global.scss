@@ -104,7 +104,7 @@
   outline: 0;
   background: $btn;
   appearance: none;
-  @include transition(all, .4s, ease);
+  @include transition(all, .5s, ease);
   @include for-size(sm) {
     font-size: 14px;
     padding: 10px 15px;
@@ -443,13 +443,23 @@ div.wpcf7 form.submitting .ajax-loader {
     justify-content: space-between;
     flex-direction: column;
     will-change: transform;
+    position: relative;
+    &:before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 500%;
+      top: -15px;
+      left: -70%;
+      display: block;
+    }
 
     .burger-icon {
       background-color: $dark;
       width: 19px;
       height: 2px;
       display: block;
-      transition: all 0.3s ease;
+      transition: all 0.5s ease;
       will-change: transform;
 
     }
@@ -726,7 +736,7 @@ div.wpcf7 form.submitting .ajax-loader {
       margin: 0 auto;
       content: '';
       background: rgba(0, 0, 0, .7);
-      @include transition(all, .2s, ease-in-out);
+      @include transition(all, .5s, ease-in-out);
     }
     .show-number {
       display: none;

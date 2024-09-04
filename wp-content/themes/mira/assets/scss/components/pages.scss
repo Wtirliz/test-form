@@ -635,7 +635,7 @@ footer {
         margin-right: 65px;
         border-radius: 0 117px 0 0;
         overflow: hidden;
-        transition: 0.3s all ease;
+        transition: 0.5s all ease;
         @include for-size(1728px){
           margin-right: 3.76vw;
         }
@@ -730,7 +730,7 @@ footer {
           padding-right: 16px;
           &:before {
             position: absolute;
-            transition: 0.3s all ease;
+            transition: 0.5s all ease;
             top: 50%;
             transform: translate(0, -50%);
             right: 0;
@@ -789,7 +789,7 @@ footer {
           margin-right: 0;
           border-radius: 0 117px 0 0;
           overflow: hidden;
-          transition: 0.3s all ease;
+          transition: 0.5s all ease;
           @include for-size(1728px){
             margin-right: 0;
           }
@@ -910,7 +910,7 @@ footer {
           &:before {
             position: absolute;
             top: 50%;
-            transition: 0.3s all ease;
+            transition: 0.5s all ease;
             transform: translate(0, -50%);
             right: 0;
             content: '';
@@ -1062,7 +1062,7 @@ footer {
             padding: 28px 20px;
             border-radius: 0 30px 0 0;
             background: #f1f1f1;
-            transition: 0.4s all ease;
+            transition: 0.5s all ease;
           }
           &:last-child {
             margin-bottom: 0;
@@ -1120,7 +1120,7 @@ footer {
               width: 28px;
               height: 3px;
               background: #171717;
-              transition: 0.3s all ease;
+              transition: 0.5s all ease;
               @include for-size($md){
                 width: 20px;
                 height: 2px;
@@ -1464,7 +1464,7 @@ footer {
       }
     }
     .text-content {
-      transition: all 0.3s ease;
+      transition: all 0.5s ease;
     }
     h3 {
       text-align: center;
@@ -1645,7 +1645,7 @@ footer {
           width: 100%;
           border-radius: 0 117px 0 0;
           overflow: hidden;
-          transition: 0.3s all ease;
+          transition: 0.5s all ease;
           transform: translateX(130px);
           @include for-size(1580px) {
             transform: translateX(calc(100vw - 1450px));
@@ -1817,7 +1817,7 @@ footer {
       width: calc(50% - 10px);
       border-radius: 0 94px 0 0;
       overflow: hidden;
-      transition: 0.3s all ease;
+      transition: 0.5s all ease;
       @include for-size($sm){
         border-radius: 0 51px 0 0;
         max-width: 100%;
@@ -1903,7 +1903,7 @@ footer {
       display: none;
       a {
         color: inherit;
-        transition: all 0.3s ease;
+        transition: all 0.5s ease;
         margin: 5px 0;
         cursor: pointer;
       }
@@ -1988,7 +1988,7 @@ footer {
       height: 33vw;
       object-fit: cover;
       border-radius: 0 84px 0 0;
-      transition: all 0.3s ease;
+      transition: all 0.5s ease;
       @include for-size(768px) {
         height: 59vw;
       }
@@ -2167,7 +2167,7 @@ footer {
       display: none;
       cursor: pointer;
       will-change: transform;
-      transition: all 0.3s ease;
+      transition: all 0.5s ease;
       transform: rotate(180deg);
       @include for-size(1140px) {
         display: flex;
@@ -2221,13 +2221,13 @@ footer {
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: 0.3s all ease;
+        transition: 0.5s all ease;
         text-decoration: none !important;
         position: relative;
 
         input {
           padding: 6px 17px;
-          transition: 0.3s all ease;
+          transition: 0.5s all ease;
           height: 41px;
           border: none !important;
           font-family: $font;
@@ -2362,12 +2362,13 @@ footer {
    ========================================================================== */
 .cards-scroll-block {
   margin: 300px 0;
+  min-height: 600px;
   @include for-size(1140px) {
     margin: 200px 0;
-
   }
   @include for-size(820px) {
     overflow: hidden;
+    min-height: 0;
   }
   @include for-size(576px) {
     margin: 80px 0 100px 0;
@@ -2417,7 +2418,6 @@ footer {
         @include for-size(820px) {
           margin-top: 0;
         }
-
       }
       &.active {
         margin-top: 0;

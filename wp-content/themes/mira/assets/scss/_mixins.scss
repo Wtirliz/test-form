@@ -51,7 +51,7 @@
     }
   }
 }
-@mixin transition($property: all, $duration: .3s, $easing: ease) {
+@mixin transition($property: all, $duration: .5s, $easing: ease) {
   $transitions: ($property $duration $easing);
   @include prefixer('transition', $transitions);
 }

@@ -194,7 +194,7 @@ i {
   cursor: pointer;
   user-select: none;
   will-change: transform;
-  transition: all 0.3s ease;
+  transition: all 0.5s ease;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -266,7 +266,7 @@ i {
   &:after {
     content: attr(data-text);
     z-index: 1;
-    transition: all 0.3s ease;
+    transition: all 0.5s ease;
     position: absolute;
     opacity: 1;
     width: max-content;
@@ -278,7 +278,7 @@ i {
   position: relative;
   font-size: 14px;
   font-weight: bold;
-  transition: all 0.3s ease;
+  transition: all 0.5s ease;
   @media screen and (max-width: 576px) {
     font-size: 13px;
   }
@@ -290,7 +290,7 @@ i {
     display: block;
     width: 6.5px;
     height: 11.2px;
-    transition: all 0.3s ease;
+    transition: all 0.5s ease;
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
@@ -302,10 +302,10 @@ i {
     }
   }
   &:hover {
-    color: #1D93E0;
+    color: #1D93E0 !important;
     &:after {
       right: -26px;
-      background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62931L1.25225 11.6392L0 10.3869L4.38375 6.00319L0 1.61944L1.25225 0.367188L6.26212 5.37706C6.42815 5.54314 6.52142 5.76836 6.52142 6.00319C6.52142 6.23802 6.42815 6.46324 6.26212 6.62931Z' fill='%231D93E0'/%3E%3C/svg%3E%0A");
+      background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62931L1.25225 11.6392L0 10.3869L4.38375 6.00319L0 1.61944L1.25225 0.367188L6.26212 5.37706C6.42815 5.54314 6.52142 5.76836 6.52142 6.00319C6.52142 6.23802 6.42815 6.46324 6.26212 6.62931Z' fill='%231D93E0'/%3E%3C/svg%3E%0A") !important;
     }
   }
 }
@@ -390,7 +390,7 @@ i {
     width: 8px;
     height: 8px;
     background: #D9D9D9;
-    transition: all 0.3s ease;
+    transition: all 0.5s ease;
     &:last-child{
       margin-right: 0;
     }

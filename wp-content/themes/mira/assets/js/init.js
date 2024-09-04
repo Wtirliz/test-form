@@ -284,8 +284,8 @@
                     if (!title.hasClass('active')) {
                         $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active');
                         title.addClass('active');
-                        $('.premises-layout-overview .desktop-wrapper .acc .info').hide();
-                        info.show();
+                        $('.premises-layout-overview .desktop-wrapper .acc .info').slideUp();
+                        info.slideDown();
 
                         updateCirclePosition();
                     } else {
@@ -538,34 +538,34 @@
                 let totalItems = $('.card-item').length;
                 $(this).css('z-index', totalItems - index);
             });
-            $(window).on('scroll', function() {
-                $('.card-item').each(function(index) {
-                    let elementTop = $(this).offset().top;
-                    let elementHeight = $(this).outerHeight();
-                    let windowHeight = $(window).height();
-                    let windowScroll = $(window).scrollTop();
-                    let scrollMidpoint = windowScroll + windowHeight / 4;
-                    let scrollMidpoint1 = scrollMidpoint - 120;
-                    let scrollMidpoint2 = scrollMidpoint + 150;
-                    let activationStart = elementTop - elementHeight;
-
-
-                    if (index === 0) {
-                        $(this).addClass('active');
-                    }
-                    if (!(index === 0)) {
-                        if (scrollMidpoint1 > activationStart) {
-                            if ($(this).prev().hasClass('active')) {
-                                setTimeout(() => {
-                                    $(this).addClass('active');
-                                }, 300);
-                            }
-                        } else if (scrollMidpoint2 < activationStart) {
-                            $(this).removeClass('active');
-                        }
-                    }
-                });
-            });
+        //     $(window).on('scroll', function() {
+        //         $('.card-item').each(function(index) {
+        //             let elementTop = $(this).offset().top;
+        //             let elementHeight = $(this).outerHeight();
+        //             let windowHeight = $(window).height();
+        //             let windowScroll = $(window).scrollTop();
+        //             let scrollMidpoint = windowScroll + windowHeight / 4;
+        //             let scrollMidpoint1 = scrollMidpoint - 120;
+        //             let scrollMidpoint2 = scrollMidpoint + 150;
+        //             let activationStart = elementTop - elementHeight;
+        //
+        //
+        //             if (index === 0) {
+        //                 $(this).addClass('active');
+        //             }
+        //             if (!(index === 0)) {
+        //                 if (scrollMidpoint1 > activationStart) {
+        //                     if ($(this).prev().hasClass('active')) {
+        //                         setTimeout(() => {
+        //                             $(this).addClass('active');
+        //                         }, 300);
+        //                     }
+        //                 } else if (scrollMidpoint2 < activationStart) {
+        //                     $(this).removeClass('active');
+        //                 }
+        //             }
+        //         });
+        //     });
         }
         cardsScroll ();
 
@@ -596,6 +596,43 @@
         }
 
         popUpForm();
+
+
+        if ($(window).width() >= 821) {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
+                { y: 0 },
+                {
+                    y: 200,
+                    ease: "none",
+
+                    scrollTrigger: {
+                        trigger: ".card-item:nth-child(2)",
+                        start: '200px 80%',
+                        end: '+=300',
+                        scrub: true,
+                    }
+                }
+            );
+
+            gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
+                { y: 0 },
+                {
+                    y: 400,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: ".card-item:nth-child(3)",
+                        start: '200px 80%',
+                        end: '+=600',
+                        scrub: true,
+                    }
+                }
+            );
+        }
+
+
+
     });
 }(jQuery));
 
