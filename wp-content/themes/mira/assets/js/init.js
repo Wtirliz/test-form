@@ -601,7 +601,7 @@
         if ($(window).width() >= 821) {
             gsap.registerPlugin(ScrollTrigger);
 
-            gsap.fromTo(".card-item:nth-child(2)",
+            gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
                 { y: 0 },
                 {
                     y: 200,
@@ -616,7 +616,7 @@
                 }
             );
 
-            gsap.fromTo(".card-item:nth-child(3)",
+            gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
                 { y: 0 },
                 {
                     y: 400,
