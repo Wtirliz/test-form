@@ -10,6 +10,7 @@ header {
   left: 0;
   right: 0;
   padding: 16px 0;
+  transition: background-color 0.5s ease;
   .row1670 {
     @media screen and (min-width: 1729px) {
       width: 100%;
@@ -55,17 +56,23 @@ header {
     font-weight: bold;
     margin-right: 20px;
     cursor: pointer;
+    display: flex;
     @media screen and (max-width: 576px) {
       display: none;
     }
-    a {
+    a.small {
+      background-color: #F1F1F1;
       color: $dark;
-      display: inline-flex;
-      justify-content: center;
-      min-width: 110px;
-      align-items: center;
-      padding: 5px 0 0 0!important;
-      height: 16px !important;
+      margin-left: 10px;
+      font-size: 12px;
+      padding: 4px 15px!important;
+      height: 22px;
+      min-width: 88px;
+      &.active {
+        text-decoration: none;
+        min-width: 114px;
+        border-radius: 40px;
+      }
     }
   }
 }
@@ -392,18 +399,6 @@ footer {
           a {
             &:hover {
               opacity: 0.8;
-            }
-            animation: flap 3s infinite;
-            @keyframes flap {
-              0% {
-                transform: scaleX(1);
-              }
-              50% {
-                transform: scaleX(0.85);
-              }
-              100% {
-                transform: scaleX(1);
-              }
             }
           }
         }
@@ -1085,10 +1080,6 @@ footer {
             @include for-size($md){
               box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
               background: #02ca82;
-              margin-top: -35px;
-              &:first-child {
-                margin-top: 0;
-              }
             }
           }
           h3 {
@@ -1326,11 +1317,12 @@ footer {
           line-height: 100%;
           width: 80%;
           margin: 0 auto 20px auto;
-          @media screen and (max-width: 576px) {
-            width: 100%;
-          }
           span {
             font-weight: bold;
+            display: block;
+          }
+          @media screen and (max-width: 576px) {
+            width: 100%;
           }
         }
       }
@@ -1470,11 +1462,13 @@ footer {
       text-align: center;
       margin-bottom: 20px;
       line-height: 100%;
+      font-size: 20px;
       @media screen and (max-width: 1140px) {
         font-size: 20px;
       }
       span {
         font-weight: bold;
+        display: block;
       }
     }
     p {
@@ -2398,23 +2392,31 @@ footer {
     }
     .card-item {
       transition: all 1s ease;
-      background: #F1F1F1;
       border-radius: 0px 40px 0px 0px;
       padding: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       z-index: 10;
-      filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.1));
+      -webkit-filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
+      filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
       @include for-size(820px) {
         filter: unset;
         position: static;
         height: auto;
       }
-
+      &:nth-child(1) {
+        background-color: #A4A82A;
+      }
+      &:nth-child(2) {
+        background-color: #FFE4F2;
+      }
+      &:nth-child(3) {
+        background-color: #C14F2B;
+      }
 
       &:not(:first-of-type) {
-        margin-top: -190px;
+        margin-top: -170px;
         @include for-size(820px) {
           margin-top: 0;
         }
@@ -2470,6 +2472,8 @@ footer {
         }
       }
       .btn-global {
+        background-color: #171717;
+        color: $white;
         @include for-size(820px) {
           display: flex;
           padding: 16px 40.5px;

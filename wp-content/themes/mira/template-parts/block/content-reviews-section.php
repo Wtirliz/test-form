@@ -55,7 +55,7 @@ $reviews = get_field('reviews');
                                     <?php if ($text_reviews || $author_reviews) { ?>
                                     <h3 class="title-h3">
                                         <?php echo $text_reviews; ?>
-                                        <span>—<?php echo $author_reviews; ?></span>
+                                        <span><?php echo $author_reviews; ?></span>
                                     </h3>
                                     <?php } ?>
                                     <?php if ($company_name) { ?>
@@ -82,7 +82,7 @@ $reviews = get_field('reviews');
                                     <?php if ($text_reviews || $author_reviews) { ?>
                                         <h3 class="title-h3">
                                             <?php echo $text_reviews; ?>
-                                            <span>—<?php echo $author_reviews; ?></span>
+                                            <span><?php echo $author_reviews; ?></span>
                                         </h3>
                                     <?php } ?>
                                     <?php if ($company_name) { ?>

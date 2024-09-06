@@ -23,6 +23,11 @@ $logo_text = get_field( 'logo_text', 'options' );
 $text_number_phone = get_field( 'text_number_phone', 'options' );
 $number_phone = get_field( 'number_phone', 'options' );
 ?>
+<script>
+    $(window).on('resize', function() {
+        location.reload();
+    });
+</script>
 <div id="wrap">
     <header class="header">
         <div class="row1670 flex v-center">
@@ -44,7 +49,7 @@ $number_phone = get_field( 'number_phone', 'options' );
                             $link_title = $number_phone['title'];
                             $link_target = $number_phone['target'] ? $number_phone['target'] : '_self';
                             ?>
-                            <a href="<?php echo esc_url( $link_url ); ?>" class="num btn-num"  data-text="<?php echo $text_number_phone; ?>"
+                            <a href="<?php echo esc_url( $link_url ); ?>" class="btn-global small btn-num"  data-text="<?php echo $text_number_phone; ?>"
                                data-hover="<?php echo esc_html( $link_title ); ?>"
                                target="<?php echo esc_attr( $link_target ); ?>"
                                rel="nofollow"></a>
