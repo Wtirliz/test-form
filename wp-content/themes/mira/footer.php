@@ -202,9 +202,6 @@ $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
                     <?php } ?>
                 </div>
                 <div class="image_with_input">
-                    <?php if  ($image_menu) { ?>
-                        <img src="<?php echo $image_menu?>" alt="logo">
-                    <?php }?>
                     <?php if ($text_after_the_picture) { ?>
                         <span class="text">
                             <?php echo $text_after_the_picture; ?>
