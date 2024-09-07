@@ -1907,6 +1907,7 @@ header .show-number a.small.active {
 footer {
   padding-bottom: 30px;
   color: #171717;
+  margin-top: 30px;
 }
 @media (max-width: 576px) {
   footer {
@@ -2918,11 +2919,11 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
    Faq section global
    ========================================================================== */
 .small-faq-section {
-  padding: 30px 0 100px;
+  margin: 30px 0 100px;
 }
 @media (max-width: 960px) {
   .small-faq-section {
-    padding: 20px 0 80px;
+    margin: 20px 0 80px;
   }
 }
 .small-faq-section .row1674 {
@@ -4154,7 +4155,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .map-controls {
   position: absolute;
   bottom: 30px;
-  left: 2%;
+  right: 2%;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -4166,7 +4167,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media screen and (min-width: 1729px) {
   .map-controls {
-    left: 34.563px;
+    right: 34.563px;
   }
 }
 @media screen and (max-width: 660px) {
@@ -4176,16 +4177,21 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
     left: unset;
   }
 }
+@media screen and (max-width: 576px) {
+  .map-controls {
+    display: none;
+  }
+}
 
 .zoom-button {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: none;
   background-color: white;
   -webkit-box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
           box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-  font-size: 24px;
+  font-size: 40px;
   cursor: pointer;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -4196,6 +4202,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
+  padding-top: 3px;
 }
 
 .zoom-button:focus {
@@ -4236,7 +4243,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   border-top-right-radius: 35px;
   position: relative;
   z-index: 2;
-  margin-left: auto;
+  margin-right: auto;
   margin-bottom: 30px;
   -ms-overflow-style: none;
   scrollbar-width: none;
