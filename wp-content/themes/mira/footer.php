@@ -17,28 +17,6 @@
         <div class="footer-wrapper">
             <?php if ($navSite || $customerLinks || $hoursWorks) { ?>
                 <div class="left-content">
-                    <?php if ($navSite) { ?>
-                        <div class="column">
-                            <?php if ($navSiteTitle) { ?>
-                                <h3 class="column-title">
-                                    <?php echo $navSiteTitle; ?>
-                                </h3>
-                            <?php } ?>
-                            <div class="nav-footer">
-                                <?php foreach ($navSite as $navSite_item) {
-                                    $link = $navSite_item['link']; ?>
-                                    <?php if ($link) {
-                                        $link_url = $link['url'];
-                                        $link_title = $link['title'];
-                                        $link_target = $link['target'] ? $link['target'] : '_self';
-                                        ?>
-                                        <a class="link-foot" href="<?php echo esc_url($link_url); ?>"
-                                           target="<?php echo esc_attr($link_target); ?>"><?php echo esc_html($link_title); ?></a>
-                                    <?php } ?>
-                                <?php } ?>
-                            </div>
-                        </div>
-                    <?php } ?>
                     <?php if ($customerLinks) { ?>
                         <div class="column">
                             <?php if ($customerTitle) { ?>
@@ -84,6 +62,28 @@
                                     <?php } ?>
                                 <?php } ?>
                             </ul>
+                        </div>
+                    <?php } ?>
+                    <?php if ($navSite) { ?>
+                        <div class="column">
+                            <?php if ($navSiteTitle) { ?>
+                                <h3 class="column-title">
+                                    <?php echo $navSiteTitle; ?>
+                                </h3>
+                            <?php } ?>
+                            <div class="nav-footer">
+                                <?php foreach ($navSite as $navSite_item) {
+                                    $link = $navSite_item['link']; ?>
+                                    <?php if ($link) {
+                                        $link_url = $link['url'];
+                                        $link_title = $link['title'];
+                                        $link_target = $link['target'] ? $link['target'] : '_self';
+                                        ?>
+                                        <a class="link-foot" href="<?php echo esc_url($link_url); ?>" rel="nofollow"
+                                           target="<?php echo esc_attr($link_target); ?>"><?php echo esc_html($link_title); ?></a>
+                                    <?php } ?>
+                                <?php } ?>
+                            </div>
                         </div>
                     <?php } ?>
                 </div>
@@ -132,6 +132,8 @@ $image_menu = get_field( 'image_menu', 'options' );
 $additional_links = get_field( 'additional_links', 'options' );
 $privacy_links = get_field( 'privacy_links', 'options' );
 $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
+$number_phone = get_field( 'number_phone', 'options' );
+
 ?>
 <div class="mobile_menu_container desctop_hide cfx">
     <div class="row1670">
@@ -183,8 +185,19 @@ $text_after_the_picture = get_field( 'text_after_the_picture', 'options' );
                             <?php } ?>
                         </div>
                     <?php } ?>
-                    <?php if ($privacy_links) { ?>
+                    <?php if ($privacy_links || $number_phone) { ?>
                         <div class="privacy-links">
+                            <?php if( $number_phone ) {
+                                $link_url = $number_phone['url'];
+                                $link_title = $number_phone['title'];
+                                $link_target = $number_phone['target'] ? $number_phone['target'] : '_self';
+                                ?>
+                                <a href="<?php echo esc_url( $link_url ); ?>"
+                                   target="<?php echo esc_attr( $link_target ); ?>"
+                                   rel="nofollow">
+                                    <?php echo esc_html( $link_title ); ?>
+                                </a>
+                            <?php } ?>
                             <?php foreach ($privacy_links as $item) {
                                 $link = $item['link_item'];?>
                                 <?php if( $link ) {

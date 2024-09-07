@@ -626,6 +626,13 @@ div.wpcf7 form.submitting .ajax-loader {
           letter-spacing: -0.01em;
           margin-bottom: 20px;
           display: block;
+          @media screen and (max-width: 576px) {
+            b {
+              display: block;
+              line-height: 200%;
+            }
+          }
+
         }
       }
     }

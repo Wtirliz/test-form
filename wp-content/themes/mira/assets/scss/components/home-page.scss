@@ -281,13 +281,13 @@
     display: flex;
     align-items: stretch;
     justify-content: space-between;
-    max-width: 1261px;
+    max-width: 1286px;
     @include for-size($sm){
       flex-direction: column;
     }
     .media-wrapper{
       flex: 1;
-      max-width: 788px;
+      max-width: 817px;
       overflow: hidden;
       transition: 0.5s all ease;
       position: relative;
@@ -333,12 +333,7 @@
         color: #fff;
         padding: 0 20px;
         margin: 0;
-        @include for-size($row) {
-          font-size: 48px;
-        }
-        @include for-size($sm) {
-          font-size: 42px;
-        }
+        font-size: 40px;
         @include for-size($xs) {
           font-size: 36px;
         }
@@ -461,7 +456,7 @@
           }
         }
         .btn-group {
-          margin-top: 113.6px;
+          margin-top: 193.6px;
           display: flex;
           @include for-size(1140px) {
             margin-top: 50px;
@@ -725,8 +720,8 @@
         }
       }
       .acc {
-        max-width: 437px;
-        min-height: 430px;
+        max-width: 579px;
+        min-height: 350px;
         @include for-size($notebook){
           max-width: 320px;
         }
@@ -772,14 +767,7 @@
 
             }
             &.active {
-              font-size: 60px;
               color: #171717;
-              @include for-size($notebook){
-                font-size: 50px;
-              }
-              @include for-size($row){
-                font-size: 40px;
-              }
               @include for-size($md){
                 font-size: 32px;
               }
@@ -787,11 +775,6 @@
           }
           .info {
             display: none;
-            padding: 40px 0 16px;
-            will-change: transform;
-            @include for-size($notebook){
-              padding: 30px 0 16px;
-            }
             @include for-size($row){
               padding: 25px 0 16px;
             }
@@ -812,43 +795,50 @@
                 display: block;
               }
             }
-            .item-title {
-              font-weight: 400;
-              line-height: 100%;
-              transition: .5s all ease;
-              font-size: 32px;
-              color: #171717;
-              margin-bottom: 20px;
-            }
-            .item-subtitle{
-              font-weight: bold;
-              font-size: 20px;
-              line-height: 100%;
-              color: #171717;
-              margin-bottom: 10px;
+            .info-wrapper {
+              padding: 20px 0;
+              will-change: transform;
               @include for-size($notebook){
-                font-size: 18px;
+                padding: 30px 0 16px;
               }
-              @include for-size($row){
-                font-size: 16px;
+              .item-title {
+                font-weight: 400;
+                line-height: 100%;
+                transition: .5s all ease;
+                font-size: 32px;
+                color: #171717;
+                margin-bottom: 20px;
               }
-              @include for-size($md){
+              .item-subtitle{
+                font-weight: bold;
+                font-size: 20px;
+                line-height: 100%;
+                color: #171717;
+                margin-bottom: 10px;
+                @include for-size($notebook){
+                  font-size: 18px;
+                }
+                @include for-size($row){
+                  font-size: 16px;
+                }
+                @include for-size($md){
+                  font-size: 14px;
+                }
+                @include for-size($sm){
+
+                }
+                @include for-size($xs){
+
+                }
+              }
+              .item-description{
+                font-weight: 400;
                 font-size: 14px;
-              }
-              @include for-size($sm){
-
-              }
-              @include for-size($xs){
-
-              }
-            }
-            .item-description{
-              font-weight: 400;
-              font-size: 14px;
-              line-height: 120%;
-              color: #171717;
-              @include for-size($row){
-                padding-bottom: 15px;
+                line-height: 120%;
+                color: #171717;
+                @include for-size($row){
+                  padding-bottom: 15px;
+                }
               }
             }
           }
@@ -891,7 +881,7 @@
         margin: 0 auto;
       }
       @include for-size($xs){
-        max-width: 254px;
+        max-width: 363px;
       }
       .img-wrap{
         img{
@@ -1091,6 +1081,29 @@
             @include for-size($sm){
               font-size: 30px;
             }
+          }
+        }
+      }
+      .points {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        font-size: 30px;
+        color: $white;
+        .item {
+          display: inline;
+          position: absolute;
+          z-index: 2;
+          transform: translate(-132%, -53%);
+          width: 110px;
+          height: 110px;
+          .item-title {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
           }
         }
       }
