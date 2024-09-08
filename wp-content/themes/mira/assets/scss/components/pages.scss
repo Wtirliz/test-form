@@ -836,7 +836,7 @@ footer {
         height: 52.8vw;
         object-fit: cover;
         @include for-size($row) {
-          height: 55.6vh;
+          height: 55.6vw;
         }
         @include for-size($sm){
           height: 70.2vh;
@@ -851,7 +851,7 @@ footer {
         height: 52.8vw;
         object-fit: cover;
         @include for-size($row) {
-          height: 55.6vh;
+          height: 55.6vw;
         }
         @include for-size($sm){
           height: 70.2vh;
@@ -860,22 +860,44 @@ footer {
           height: 81.2vh;
         }
       }
-      .info-block {
+      .row1548 {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        backdrop-filter: blur(40px);
-        background: rgba(181, 181, 181, 0.5);
+        left: 0;
+        right: 0;
+        bottom: 80px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        @include for-size(1024px){
+          bottom: 20px;
+        }
+        @include for-size(650px){
+          flex-direction: column;
+          align-items: start;
+        }
+        .small {
+          color: $white;
+          -webkit-backdrop-filter: blur(20px);
+          background: rgba(241, 241, 241, 0.2);
+          backdrop-filter: blur(20px);
+        }
+      }
+      .info-block {
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(241, 241, 241, 0.2);
+        backdrop-filter: blur(20px);
         border-radius: 0 20px 0 0;
         padding: 20px;
         max-width: 518px;
         width: 90%;
-        @include for-size($xs){
-        top: unset;
-          bottom: 30px;
-          transform: translate(-50%, 0);
-          border-radius: 0 35px 0 0;
+        @include for-size($row){
+          max-width: 418px;
+        }
+        @include for-size($sm){
+          border-radius: 0 38px 0 0;
+        }
+        @include for-size(650px){
+          margin-bottom: 20px;
         }
         h3 {
           color: #fff;
@@ -886,40 +908,12 @@ footer {
         }
         .wys {
           color: #fff;
-          margin-bottom: 27px;
           p {
             font-weight: 400;
             font-size: 14px;
             line-height: 120%;
             &:last-child {
               padding-bottom: 0;
-            }
-          }
-        }
-        .btn-arrow {
-          font-weight: 700;
-          font-size: 14px;
-          line-height: 100%;
-          color: #35a8f3;
-          position: relative;
-          padding-right: 16px;
-          &:before {
-            position: absolute;
-            top: 50%;
-            transition: 0.5s all ease;
-            transform: translate(0, -50%);
-            right: 0;
-            content: '';
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
-            width: 7px;
-            height: 12px;
-            background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%2335A8F3' /%3E%3C/svg%3E");          }
-          &:hover {
-            text-decoration: none;
-            &:before {
-              right: -10px;
             }
           }
         }
@@ -1256,6 +1250,10 @@ footer {
     }
     .swiper-pagination {
       bottom: 0px !important;
+      width: 30% !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin: 0 auto !important;
     }
     .swiper-slide {
 

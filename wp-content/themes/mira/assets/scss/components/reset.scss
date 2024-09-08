@@ -201,7 +201,6 @@ i {
   line-height: 1;
   font-weight: bold;
   color: $dark;
-  //background-color: $green;
   &:hover {
     border-radius: 3px;
     text-decoration: none;
@@ -219,9 +218,12 @@ i {
     }
   }
   &.small {
-    padding: 9px 31px;
+    padding: 10px 31px;
     font-size: 14px;
     border-radius: 40px;
+    &:hover {
+      border-radius: 3px;
+    }
   }
 }
 
