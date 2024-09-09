@@ -89,6 +89,46 @@ $tabs = get_field('tabs');
                             <?php } ?>
                         </div>
                     <?php } ?>
+                    <?php if ($tabs) { ?>
+                        <div class="points points_mobile">
+                            <?php foreach ($tabs as $tab) {
+                                $circle_position_x_mobile = $tab['circle_position_x_mobile'];
+                                $circle_position_y_mobile = $tab['circle_position_y_mobile'];
+                                ?>
+                                <div class="item" style="left: <?php echo $circle_position_x_mobile ?>%; top: <?php echo $circle_position_y_mobile ?>%;"
+                                     data-position-x-mobile="<?php echo $circle_position_x_mobile ?>"
+                                     data-position-y-mobile="<?php echo $circle_position_y_mobile ?>">
+                                    <?php if ($tab_title) { ?>
+                                        <div class="item-title">
+                                            <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="3.77051" cy="3.99561" r="3.5" fill="white"/>
+                                            </svg>
+                                        </div>
+                                    <?php } ?>
+                                </div>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
+                    <?php if ($tabs) { ?>
+                        <div class="points points_desk">
+                            <?php foreach ($tabs as $tab) {
+                                $circle_position_x = $tab['circle_position_x'];
+                                $circle_position_y = $tab['circle_position_y'];
+                                ?>
+                                <div class="item" style="left: <?php echo $circle_position_x ?>%; top: <?php echo $circle_position_y ?>%;"
+                                     data-position-x="<?php echo $circle_position_x ?>"
+                                     data-position-y="<?php echo $circle_position_y ?>">
+                                    <?php if ($tab_title) { ?>
+                                        <div class="item-title">
+                                            <svg width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <circle cx="3.77051" cy="3.99561" r="3.5" fill="white"/>
+                                            </svg>
+                                        </div>
+                                    <?php } ?>
+                                </div>
+                            <?php } ?>
+                        </div>
+                    <?php } ?>
                 </div>
             <?php } ?>
         </div>

@@ -2372,7 +2372,7 @@ footer {
       }
 
       &:not(:first-of-type) {
-        margin-top: -170px;
+
         @include for-size(820px) {
           margin-top: 0;
         }

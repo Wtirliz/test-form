@@ -4735,9 +4735,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .cards-scroll-block .swiper-scroll-cards .card-item:nth-child(3) {
   background-color: #C14F2B;
 }
-.cards-scroll-block .swiper-scroll-cards .card-item:not(:first-of-type) {
-  margin-top: -170px;
-}
 @media (max-width: 820px) {
   .cards-scroll-block .swiper-scroll-cards .card-item:not(:first-of-type) {
     margin-top: 0;
@@ -6401,16 +6398,16 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 
 .premises-layout-overview {
-  margin: 200px 0 100px;
+  margin: 150px 0 100px;
 }
 @media (max-width: 1140px) {
   .premises-layout-overview {
-    margin: 120px 0;
+    margin: 120px 0 100px;
   }
 }
 @media (max-width: 768px) {
   .premises-layout-overview {
-    margin: 125px 0 80px;
+    margin: 100px 0;
   }
 }
 .premises-layout-overview .wrapper {
@@ -6422,6 +6419,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
           justify-content: space-between;
   max-width: 1570px;
   margin-left: auto;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
 }
 .premises-layout-overview .wrapper.mobile-wrapper {
   display: none;
@@ -6438,18 +6438,23 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   max-width: 784px;
   margin-top: 100px;
 }
+@media (max-width: 1200px) {
+  .premises-layout-overview .wrapper .left-content {
+    margin-top: 0;
+  }
+}
 .premises-layout-overview .wrapper .left-content h2 {
+  font-size: 60px;
   margin-bottom: 100px;
 }
 @media (max-width: 1400px) {
   .premises-layout-overview .wrapper .left-content h2 {
-    font-size: 60px;
     margin-bottom: 90px;
   }
 }
 @media (max-width: 1140px) {
   .premises-layout-overview .wrapper .left-content h2 {
-    font-size: 50px;
+    font-size: 48px;
     margin-bottom: 70px;
   }
 }
@@ -6461,7 +6466,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 768px) {
   .premises-layout-overview .wrapper .left-content h2 {
-    margin-bottom: 30px;
+    margin-bottom: 0px;
   }
 }
 .premises-layout-overview .wrapper .left-content .acc {
@@ -6539,19 +6544,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .premises-layout-overview .wrapper .left-content .acc .item .info {
   display: none;
 }
-@media (max-width: 1140px) {
-  .premises-layout-overview .wrapper .left-content .acc .item .info {
-    padding: 25px 0 16px;
-  }
-}
-@media (max-width: 960px) {
-  .premises-layout-overview .wrapper .left-content .acc .item .info {
-    padding: 20px 0 16px;
-  }
-}
 @media (max-width: 768px) {
   .premises-layout-overview .wrapper .left-content .acc .item .info {
-    padding: 20px 0 30px;
     opacity: 0;
     -webkit-transition: opacity 0.4s ease;
     transition: opacity 0.4s ease;
@@ -6577,9 +6571,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   padding: 20px 0;
   will-change: transform;
 }
-@media (max-width: 1400px) {
+@media (max-width: 768px) {
   .premises-layout-overview .wrapper .left-content .acc .item .info .info-wrapper {
-    padding: 30px 0 16px;
+    padding: 0 0 20px 0;
   }
 }
 .premises-layout-overview .wrapper .left-content .acc .item .info .info-wrapper .item-title {
@@ -6671,6 +6665,12 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   .premises-layout-overview .wrapper .right-content {
     max-width: 363px;
   }
+}
+.premises-layout-overview .wrapper .right-content .img-wrap img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 @media (max-width: 768px) {
   .premises-layout-overview .wrapper .right-content .img-wrap img.img-desktop {
@@ -6794,12 +6794,29 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -webkit-box-pack: start;
       -ms-flex-pack: start;
           justify-content: flex-start;
+  will-change: transform;
 }
 @media (max-width: 768px) {
   .exterior-overview-house .wrapper .image-wrapper .absolute-wrap {
     -webkit-box-align: start;
         -ms-flex-align: start;
             align-items: flex-start;
+  }
+}
+.exterior-overview-house .wrapper .image-wrapper .absolute-wrap.reverse {
+  -webkit-transform: translate(-106%, -50%) !important;
+          transform: translate(-106%, -50%) !important;
+}
+@media (max-width: 768px) {
+  .exterior-overview-house .wrapper .image-wrapper .absolute-wrap.reverse {
+    -webkit-transform: translate(-119%, -50%) !important;
+            transform: translate(-119%, -50%) !important;
+  }
+}
+@media (max-width: 992px) {
+  .exterior-overview-house .wrapper .image-wrapper .absolute-wrap .item-circle svg {
+    width: 80px;
+    height: 80px;
   }
 }
 @media (max-width: 768px) {
@@ -6817,6 +6834,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .exterior-overview-house .wrapper .image-wrapper .absolute-wrap .info-wrap {
   width: 179px;
+  will-change: transform;
 }
 @media (max-width: 768px) {
   .exterior-overview-house .wrapper .image-wrapper .absolute-wrap .info-wrap {
@@ -6824,6 +6842,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   }
 }
 .exterior-overview-house .wrapper .image-wrapper .absolute-wrap .info-wrap .info-item {
+  will-change: transform;
   -webkit-box-orient: vertical;
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
@@ -6842,6 +6861,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .exterior-overview-house .wrapper .image-wrapper .absolute-wrap .info-wrap .info-item.reverse {
   margin-left: 0;
   margin-right: 20px;
+  will-change: transform;
 }
 @media (max-width: 1140px) {
   .exterior-overview-house .wrapper .image-wrapper .absolute-wrap .info-wrap .info-item.reverse {
@@ -6945,6 +6965,14 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   width: 110px;
   height: 110px;
   cursor: pointer;
+}
+@media (max-width: 768px) {
+  .exterior-overview-house .wrapper .image-wrapper .points .item {
+    -webkit-transform: translate(-132%, -53%);
+    transform: translate(-132%, -50%);
+    width: 109px;
+    height: 50px;
+  }
 }
 .exterior-overview-house .wrapper .image-wrapper .points .item .item-title {
   width: 100%;

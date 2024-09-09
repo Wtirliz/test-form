@@ -2,6 +2,41 @@
     $(document).ready(function () {
         "use strict";
 
+        //cookie
+        $(document).on('click', '.cky-policy', function (event) {
+            event.preventDefault();
+            $('body').addClass('cookie-open-hide');
+            $('.cky-modal').addClass('cky-modal-open');
+            $('.cky-overlay').removeClass('cky-hide');
+        });
+        $(document).on('classChange', '.cky-modal', function () {
+            if ($(this).hasClass('cky-modal-open')) {
+                $('body').addClass('cookie-open-hide');
+            } else {
+                $('body').removeClass('cookie-open-hide');cky-policy
+            }
+        });
+        let observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === "class") {
+                    let currentClassState = $(mutation.target).prop(mutation.attributeName);
+                    // Перевірка, чи має елемент клас 'cky-modal-open'
+                    if ($(mutation.target).hasClass('cky-modal-open')) {
+                        $('body').addClass('cookie-open-hide');
+                    } else {
+                        $('body').removeClass('cookie-open-hide');
+                    }
+                }
+            });
+        });
+
+        let config = { attributes: true, attributeFilter: ['class'] };
+
+        let targetNode = $('.cky-modal')[0];
+
+        observer.observe(targetNode, config);
+        // end cookie
+
         // scroll Body Menu
         function scrollBodyMenu() {
             let windowHeight = $(window).height();
@@ -229,10 +264,9 @@
 
                 let circleSize;
                 if (isMobile) {
-                    circleSize = 0.4;
-
+                    circleSize = 0.25;
                 } else {
-                    circleSize = 0.26;
+                    circleSize = 0.2;
                 }
 
                 if (rightContent && itemCircle) {
@@ -288,10 +322,7 @@
                         info.slideDown();
 
                         updateCirclePosition();
-                    } else {
-                        // $('.premises-layout-overview .desktop-wrapper .acc .item-title').removeClass('active').next().hide(400);
                     }
-
                     return false;
                 });
 
@@ -324,20 +355,29 @@
 
             function updateCirclePosition() {
                 let activeItem = $('.exterior-overview-house .image-wrapper .tabs .item.active');
-
+                let activePoint = $('.exterior-overview-house .image-wrapper .points .item.active');
                 let positionX;
                 let positionY;
+                let positionXp;
+                let positionYp;
 
                 if (isMobile){
                     positionX = activeItem.data('position-x-mobile');
                     positionY = activeItem.data('position-y-mobile');
+                    positionXp = activePoint.data('position-x-mobile');
+                    positionYp = activePoint.data('position-y-mobile');
                 } else {
                     positionX = activeItem.data('position-x');
                     positionY = activeItem.data('position-y');
+                    positionXp = activePoint.data('position-x');
+                    positionYp = activePoint.data('position-y');
+
                 }
 
                 let xPos = positionX;
                 let yPos = positionY;
+                let xPosP = positionXp;
+                let yPosP = positionYp;
 
                 if (positionX !== undefined && positionY !== undefined) {
                     const imageWrapper = $('.exterior-overview-house .image-wrapper');
@@ -369,46 +409,76 @@
                         xPos = Math.max(0, Math.min(100, xPos));
                         yPos = Math.max(0, Math.min(100, yPos));
                     }
+                    $('.exterior-overview-house .image-wrapper .absolute-wrap.reverse').css({
+                        'left': `${xPos}%`,
+                        'top': `${yPos}%`,
+                    });
 
                     $('.exterior-overview-house .image-wrapper .absolute-wrap').css({
                         'left': `${xPos}%`,
                         'top': `${yPos}%`,
-                        'transform': `translate(-50%, -50%)`,
+                    });
+
+                    $('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle, .exterior-overview-house .image-wrapper .absolute-wrap .info-wrap').css({
+                        'opacity': 1,
+                    });
+
+                }
+
+                if (positionXp !== undefined && positionYp !== undefined) {
+                    const imageWrapper = $('.exterior-overview-house .image-wrapper');
+                    const img = imageWrapper.find('img');
+
+                    if (!isMobile){
+                        const imgNaturalWidth = img[0].naturalWidth;
+                        const imgNaturalHeight = img[0].naturalHeight;
+
+                        const wrapWidth = imageWrapper.width();
+                        const wrapHeight = imageWrapper.height();
+
+                        const widthRatio = wrapWidth / imgNaturalWidth;
+                        const heightRatio = wrapHeight / imgNaturalHeight;
+
+                        xPosP = positionXp;
+                        yPosP = positionYp;
+
+                        if (widthRatio > heightRatio) {
+                            const newHeight = imgNaturalHeight * widthRatio;
+                            const cropY = (newHeight - wrapHeight) / 2;
+                            yPosP = positionY - (cropY / newHeight * 100);
+                        } else {
+                            const newWidth = imgNaturalWidth * heightRatio;
+                            const cropX = (newWidth - wrapWidth) / 2;
+                            xPosP = positionX - (cropX / newWidth * 100);
+                        }
+
+                        xPosP = Math.max(0, Math.min(100, xPos));
+                        yPosP = Math.max(0, Math.min(100, yPos));
+                    }
+
+                    $('.exterior-overview-house .image-wrapper .absolute-wrap').css({
+                        'left': `${xPosP}%`,
+                        'top': `${yPosP}%`,
+                    });
+                    $('.exterior-overview-house .image-wrapper .absolute-wrap.reverse').css({
+                        'left': `${xPos}%`,
+                        'top': `${yPos}%`,
                     });
                     $('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle, .exterior-overview-house .image-wrapper .absolute-wrap .info-wrap').css({
                         'opacity': 1,
                     });
 
                 }
+
                 if (!positionX && !positionY){
                     $('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle, .exterior-overview-house .image-wrapper .absolute-wrap .info-wrap').css({
-                        'opacity': 0,
+                        'opacity': 1,
                     });
                 }
-            }
-
-
-
-            function updateItemCircleSize() {
-                let rightContent = document.querySelector('.exterior-overview-house .image-wrapper');
-                let itemCircle = document.querySelector('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle svg');
-
-                let circleSize;
-
-                if (isMobile){
-                    circleSize = 0.17;
-                } else {
-                    circleSize = 0.153;
-                }
-
-                if (rightContent && itemCircle) {
-                    const rightContentWidth = rightContent.offsetWidth;
-                    const rightContentHeight = rightContent.offsetHeight;
-
-                    const minDimension = Math.min(rightContentWidth, rightContentHeight);
-
-                    itemCircle.style.width = `${minDimension * circleSize}px`;
-                    itemCircle.style.height = `${minDimension * circleSize}px`;
+                if (!positionXp && !positionYp){
+                    $('.exterior-overview-house .image-wrapper .absolute-wrap .item-circle, .exterior-overview-house .image-wrapper .absolute-wrap .info-wrap').css({
+                        'opacity': 1,
+                    });
                 }
             }
 
@@ -417,7 +487,6 @@
                     updateWrapperHeight();
                 }
                 updateCirclePosition();
-                updateItemCircleSize();
             };
 
             $(window).on('resize', function() {
@@ -425,47 +494,89 @@
                     updateWrapperHeight();
                 }
                 updateCirclePosition();
-                updateItemCircleSize();
             });
 
-            $('.exterior-overview-house .image-wrapper').on('click', '.tabs .item', function () {
+
+            $('.exterior-overview-house .image-wrapper').on('click', '.tabs .item, .points_desk .item, .points_mobile .item', function () {
                 let clickedTitle = $(this);
                 let index = clickedTitle.index();
                 let correspondingItem = $('.exterior-overview-house .image-wrapper .info-wrap .info-item').eq(index);
 
+                let title = $('.exterior-overview-house .image-wrapper .points_desk .item').eq(index);
+                let title1 = $('.exterior-overview-house .image-wrapper .tabs .item').eq(index);
+                let title2 = $('.exterior-overview-house .image-wrapper .points_mobile .item').eq(index);
+
                 if (correspondingItem.length) {
-                    $('.exterior-overview-house .image-wrapper .tabs .item').removeClass('active');
-                    $('.exterior-overview-house .image-wrapper .info-wrap .info-item').removeClass('active');
+                    $('.exterior-overview-house .image-wrapper .tabs .item, .points_desk .item, .info-wrap .info-item, .points_mobile .item').removeClass('active');
 
                     clickedTitle.addClass('active');
                     correspondingItem.addClass('active');
+                    title.addClass('active');
+                    title1.addClass('active');
+                    title2.addClass('active');
 
-                    if (isMobile){
+                    if (typeof isMobile !== 'undefined' && isMobile) {
                         if (correspondingItem.hasClass('reverse-mobile')) {
-                            $('.exterior-overview-house .image-wrapper .absolute-wrap').css('flex-direction', 'row-reverse');
+                            updateAbsoluteWrap(clickedTitle, true);
                         } else {
-                            $('.exterior-overview-house .image-wrapper .absolute-wrap').css('flex-direction', 'row');
+                            updateAbsoluteWrap(clickedTitle, false);
                         }
                     } else {
                         if (correspondingItem.hasClass('reverse')) {
-                            $('.exterior-overview-house .image-wrapper .absolute-wrap').css('flex-direction', 'row-reverse');
+                            updateAbsoluteWrap(clickedTitle, true);
                         } else {
-                            $('.exterior-overview-house .image-wrapper .absolute-wrap').css('flex-direction', 'row');
+                            updateAbsoluteWrap(clickedTitle, false);
                         }
                     }
 
-                    $('.exterior-overview-house .image-wrapper .info-wrap .info-item').removeClass('active').css('display', 'none').css('opacity', '0');
-                    correspondingItem.css('display', 'flex').animate({opacity: 1}, 300, function() {
+                    $('.exterior-overview-house .image-wrapper .info-wrap .info-item').css({
+                        'display': 'none',
+                        'opacity': 0
+                    });
+                    correspondingItem.css('display', 'flex').animate({ opacity: 1 }, 300, function() {
                         $(this).addClass('active');
                     });
 
                     updateCirclePosition();
                 }
-
                 return false;
             });
 
-            $('.exterior-overview-house .image-wrapper .tabs .item:first').click();
+            function updateAbsoluteWrap(clickedElement, reverse) {
+                let absoluteWrap = clickedElement.closest('.image-wrapper').find('.absolute-wrap');
+                if (reverse) {
+                    absoluteWrap.addClass('reverse').css('flex-direction', 'row-reverse');
+                } else {
+                    absoluteWrap.removeClass('reverse').css('flex-direction', 'row');
+                }
+            }
+
+            $('.exterior-overview-house .image-wrapper .points_desk .item:first, .tabs .item:first, .points_mobile .item:first').click();
+
+            var intervalTime = 2000;
+            var currentIndex = 0;
+            var items = $('.exterior-overview-house .image-wrapper .points_desk .item, .tabs .item, .points_mobile .item');
+            var totalItems = items.length;
+            var interval;
+
+            function clickItem(index) {
+                items.eq(index).click();
+            }
+            function startAutoClick() {
+                interval = setInterval(function () {
+                    currentIndex = (currentIndex + 1) % totalItems;
+                    clickItem(currentIndex);
+                }, intervalTime);
+            }
+
+            items.on('click', function () {
+                clearInterval(interval);
+                currentIndex = $(this).index();
+                startAutoClick();
+            });
+
+            startAutoClick();
+
         }
 
         if ($('body').hasClass('home')) {
@@ -475,94 +586,95 @@
             if ($('.premises-layout-overview').length > 0) {
                 houseInteriorTaber();
             }
+            if (($('.horizontal-scroll-block').length > 0) || ($('.cards-scroll-block').length > 0)) {
+                window.addEventListener("load", function() {
+                    let isMobile = window.innerWidth <= 768;
+                    function updateContainerHeight() {
+                        let scrollCards = document.querySelectorAll(".horizontal-scroll-block .scroll-card");
+                        let maxHeight = 0;
 
-            window.addEventListener("load", function() {
-                let isMobile = window.innerWidth <= 768;
-                function updateContainerHeight() {
-                    let scrollCards = document.querySelectorAll(".horizontal-scroll-block .scroll-card");
-                    let maxHeight = 0;
+                        scrollCards.forEach(card => {
+                            let cardHeight = card.offsetHeight;
+                            if (cardHeight > maxHeight) {
+                                maxHeight = cardHeight;
+                            }
+                        });
 
-                    scrollCards.forEach(card => {
-                        let cardHeight = card.offsetHeight;
-                        if (cardHeight > maxHeight) {
-                            maxHeight = cardHeight;
-                        }
-                    });
+                        let horizontalContainer = document.querySelector(".horizontal-scroll-block .horizontal-container");
+                        horizontalContainer.style.height = `${maxHeight}px`;
 
-                    let horizontalContainer = document.querySelector(".horizontal-scroll-block .horizontal-container");
-                    horizontalContainer.style.height = `${maxHeight}px`;
+                    }
+                    function updateContainerWidth() {
+                        let container = document.querySelector(".horizontal-scroller");
+                        let row1283 = document.querySelector(".horizontal-scroll-block .row1283");
 
-                }
-                function updateContainerWidth() {
-                    let container = document.querySelector(".horizontal-scroller");
-                    let row1283 = document.querySelector(".horizontal-scroll-block .row1283");
+                        let rect = row1283.getBoundingClientRect();
+                        let leftMargin = rect.left;
+                        let rightMargin = window.innerWidth - rect.right;
 
-                    let rect = row1283.getBoundingClientRect();
-                    let leftMargin = rect.left;
-                    let rightMargin = window.innerWidth - rect.right;
+                        let containerWidth = container.scrollWidth - document.documentElement.clientWidth;
 
-                    let containerWidth = container.scrollWidth - document.documentElement.clientWidth;
+                        containerWidth += rightMargin + 40;
 
-                    containerWidth += rightMargin + 40;
+                        gsap.to(container, {
+                            x: () => -containerWidth,
+                            scrollTrigger: {
+                                markers: false,
+                                trigger: '.horizontal-scroll-block .horizontal-wrapper',
+                                start: 'center center',
+                                scrub: 0.5,
+                                pin: '.horizontal-scroll-block .horizontal-container',
+                                end: () => "+=" + containerWidth,
+                                invalidateOnRefresh: true,
+                            }
+                        });
 
-                    gsap.to(container, {
-                        x: () => -containerWidth,
-                        scrollTrigger: {
-                            markers: false,
-                            trigger: '.horizontal-scroll-block .horizontal-wrapper',
-                            start: 'center center',
-                            scrub: 0.5,
-                            pin: '.horizontal-scroll-block .horizontal-container',
-                            end: () => "+=" + containerWidth,
-                            invalidateOnRefresh: true,
-                        }
-                    });
+                    }
 
-                }
-
-                if (!isMobile){
-                    updateContainerWidth();
-                    updateContainerHeight();
-
-                    window.addEventListener("resize", function (){
+                    if (!isMobile){
                         updateContainerWidth();
                         updateContainerHeight();
-                    });
-                }
 
-                if ($(window).width() >= 821) {
-                    gsap.registerPlugin(ScrollTrigger);
+                        window.addEventListener("resize", function (){
+                            updateContainerWidth();
+                            updateContainerHeight();
+                        });
+                    }
 
-                    gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
-                        { y: 0 },
-                        {
-                            y: 170,
-                            ease: "none",
+                    if ($(window).width() >= 821) {
+                        gsap.registerPlugin(ScrollTrigger);
 
-                            scrollTrigger: {
-                                trigger: ".card-item:nth-child(2)",
-                                start: 'top center',
-                                end: '+=300',
-                                scrub: true,
+                        gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
+                            { y: -170 },
+                            {
+                                y: 0,
+                                ease: "none",
+                                scrollTrigger: {
+                                    trigger: ".card-item:nth-child(2)",
+                                    start: 'center bottom',
+                                    end: '+=300',
+                                    scrub: true,
+                                }
                             }
-                        }
-                    );
+                        );
 
-                    gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
-                        { y: 0 },
-                        {
-                            y: 340,
-                            ease: "none",
-                            scrollTrigger: {
-                                trigger: ".card-item:nth-child(3)",
-                                start: 'top center',
-                                end: '+=500',
-                                scrub: true,
+                        gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
+                            { y: -340 },
+                            {
+                                y: 0,
+                                ease: "none",
+                                scrollTrigger: {
+                                    trigger: ".card-item:nth-child(2)",
+                                    start: 'center bottom',
+                                    end: '+=600',
+                                    scrub: true,
+                                }
                             }
-                        }
-                    );
-                }
-            });
+                        );
+                    }
+                });
+            }
+
         }
 
         //cards scroll
@@ -601,38 +713,94 @@
         }
 
         popUpForm();
-        // if ($(window).width() >= 821) {
-        //     gsap.registerPlugin(ScrollTrigger);
+
+        //Taber
+        function taber(container) {
+            $(container).find(".tabs .tab-title:first").addClass("active");
+            let tabContents = $(container).find(".tab-content");
+            let activeTabContent = tabContents.first().addClass('active').show();
+
+            let tabContentWrapper = $("<div class='tab-content-wrapper'></div>").css({
+                position: 'relative',
+                overflow: 'hidden',
+                height: activeTabContent.outerHeight()
+            });
+
+            tabContents.wrapAll(tabContentWrapper);
+
+            $(container).find(".tabs .tab-title").click(function () {
+                let index = $(this).index();
+
+                if (!$(this).hasClass('active')) {
+                    $(container).find(".tabs .tab-title").removeClass("active");
+                    $(this).addClass("active");
+
+                    let newTabContent = tabContents.eq(index);
+                    let newHeight = newTabContent.outerHeight();
+
+                    tabContents.parent().animate({ height: newHeight }, 500, function () {
+                        tabContents.hide().removeClass('active');
+                        newTabContent.fadeIn(500).addClass('active');
+                    });
+                }
+            });
+        }
+
+        $(".slider-with-big-images").each(function() {
+            taber(this);
+        });
+
+        // function scrollImage() {
+        //     let isInSection = false; // Флаг для отслеживания секции
         //
-        //     gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
-        //         { y: 0 },
-        //         {
-        //             y: 170,
-        //             ease: "none",
+        //     $(window).on('scroll', function() {
+        //         let scrollTop = $(window).scrollTop();
+        //         let windowHeight = $(window).height();
         //
-        //             scrollTrigger: {
-        //                 trigger: ".card-item:nth-child(2)",
-        //                 start: 'top center',
-        //                 end: '+=300',
-        //                 scrub: true,
+        //         $('.swiper-scroll-cards').each(function() {
+        //             let sectionTop = $(this).offset().top;
+        //             let sectionHeight = $(this).outerHeight();
+        //             let sectionBottom = sectionTop + sectionHeight;
+        //
+        //             let windowCenter = scrollTop + windowHeight / 2;
+        //
+        //             // Проверяем, когда центр окна попадает в секцию
+        //             if (windowCenter > sectionTop && windowCenter < sectionBottom) {
+        //                 isInSection = true;
+        //             } else {
+        //                 isInSection = false;
         //             }
-        //         }
-        //     );
         //
-        //     gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
-        //         { y: 0 },
-        //         {
-        //             y: 340,
-        //             ease: "none",
-        //             scrollTrigger: {
-        //                 trigger: ".card-item:nth-child(3)",
-        //                 start: 'top center',
-        //                 end: '+=500',
-        //                 scrub: true,
+        //             // Анимация элемента при прокрутке
+        //             if (isInSection) {
+        //                 let scrollOffset = windowCenter - sectionTop;
+        //                 let maxScroll = sectionHeight / 2;
+        //
+        //                 let offset2 = Math.min(170, (scrollOffset / maxScroll) * 170);
+        //                 $('.card-item:nth-child(2)').css('transform', 'translateY(' + offset2 + 'px)');
+        //
+        //                 let offset3 = Math.min(340, (scrollOffset / sectionHeight) * 340);
+        //                 $('.card-item:nth-child(3)').css('transform', 'translateY(' + offset3 + 'px)');
+        //
+        //                 // Замедляем прокрутку
+        //                 slowScroll();
         //             }
+        //         });
+        //     });
+        //
+        //     function slowScroll() {
+        //         if (isInSection) {
+        //             let currentScroll = $(window).scrollTop();
+        //             let targetScroll = currentScroll + 0.5; // Замедляем прокрутку
+        //             window.scrollTo(0, targetScroll);
+        //             requestAnimationFrame(slowScroll);
         //         }
-        //     );
+        //     }
         // }
+        //
+        // scrollImage();
+
+
     });
 }(jQuery));
 

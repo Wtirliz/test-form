@@ -118,63 +118,66 @@
 
 
         //swiper full image tabs
-        function taber(container, swiperInstance) {
+        if ($('.slider-with-big-images').length > 0) {
+            function taber(container, swiperInstance) {
 
-            $(container).find(".tabs .tab-title:first").addClass("active");
-            let tabContents = $(container).find(".tab-content");
-            let activeTabContent = tabContents.first().show();
-            $(container).find(".slide-btn .small:first").addClass("active");
+                $(container).find(".tabs .tab-title:first").addClass("active");
+                let tabContents = $(container).find(".tab-content");
+                let activeTabContent = tabContents.first().show();
+                $(container).find(".slide-btn .small:first").addClass("active");
 
-            let tabContentWrapper = $("<div class='tab-content-wrapper'></div>").css({
-                position: 'relative',
-                overflow: 'hidden',
-                height: activeTabContent.outerHeight()
-            });
-            tabContents.wrapAll(tabContentWrapper);
+                let tabContentWrapper = $("<div class='tab-content-wrapper'></div>").css({
+                    position: 'relative',
+                    overflow: 'hidden',
+                    height: activeTabContent.outerHeight()
+                });
+                tabContents.wrapAll(tabContentWrapper);
 
-            $(container).find(".tabs .tab-title").click(function () {
-                let index = $(this).index();
+                $(container).find(".tabs .tab-title").click(function () {
+                    let index = $(this).index();
 
-                if (!$(this).hasClass('active')) {
+                    if (!$(this).hasClass('active')) {
+                        $(container).find(".tabs .tab-title").removeClass("active");
+                        $(this).addClass("active");
+                        swiperInstance.slideTo(index);
+                    }
+                });
+                swiperInstance.on('slideChange', function () {
+                    let activeIndex = swiperInstance.activeIndex;
                     $(container).find(".tabs .tab-title").removeClass("active");
-                    $(this).addClass("active");
-                    swiperInstance.slideTo(index);
-                }
-            });
-            swiperInstance.on('slideChange', function () {
-                let activeIndex = swiperInstance.activeIndex;
-                $(container).find(".tabs .tab-title").removeClass("active");
-                $(container).find(".tabs .tab-title").eq(activeIndex).addClass("active");
-                $(container).find(".slide-btn .small").removeClass("active");
-                $(container).find(".slide-btn .small").eq(activeIndex).addClass("active");
+                    $(container).find(".tabs .tab-title").eq(activeIndex).addClass("active");
+                    $(container).find(".slide-btn .small").removeClass("active");
+                    $(container).find(".slide-btn .small").eq(activeIndex).addClass("active");
 
 
-                let newTabContent = tabContents.eq(activeIndex);
-                let newHeight = newTabContent.outerHeight();
+                    let newTabContent = tabContents.eq(activeIndex);
+                    let newHeight = newTabContent.outerHeight();
 
-                tabContents.parent().animate({ height: newHeight }, 1000, function () {
-                    tabContents.filter(':visible').fadeOut(300, function() {
-                        newTabContent.fadeIn(300);
+                    tabContents.parent().animate({ height: newHeight }, 1000, function () {
+                        tabContents.filter(':visible').fadeOut(300, function() {
+                            newTabContent.fadeIn(300);
+                        });
                     });
                 });
+            }
+
+            const swiperWithBigImages = new Swiper('.swiper-with-big-images', {
+                direction: "vertical",
+                speed: 1400,
+                effect: "fade",
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false,
+                },
+                slidesPerView: 1,
+                spaceBetween: 0,
+            });
+
+            $(".slider-with-big-images").each(function () {
+                taber(this, swiperWithBigImages);
             });
         }
 
-        const swiperWithBigImages = new Swiper('.swiper-with-big-images', {
-            direction: "vertical",
-            speed: 1400,
-            effect: "fade",
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: false,
-            },
-            slidesPerView: 1,
-            spaceBetween: 0,
-        });
-
-        $(".slider-with-big-images").each(function () {
-            taber(this, swiperWithBigImages);
-        });
         //end swiper full image tabs
 
         var horizontalSwiperHome = new Swiper(".horizontalSwiperHome", {
