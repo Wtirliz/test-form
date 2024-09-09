@@ -26,7 +26,7 @@
         }
         //end swiper cards-plan
 
-        //swiper cards-plan
+        //swiper cards scroll
         if ($(window).width() <= 820) {
             const swiperCardsScroll = new Swiper('.swiper-scroll-cards', {
                 speed: 800,
@@ -36,7 +36,7 @@
                 },
                 breakpoints: {
                     240: {
-                        slidesPerView: 1.07,
+                        slidesPerView: 1.15,
                         spaceBetween: 15,
                     },
                     675: {
