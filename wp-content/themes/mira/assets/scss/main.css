@@ -6414,9 +6414,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: end;
   max-width: 1570px;
   margin-left: auto;
   -webkit-box-align: start;
@@ -6435,7 +6435,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   }
 }
 .premises-layout-overview .wrapper .left-content {
-  max-width: 784px;
+  max-width: 653px;
   margin-top: 100px;
 }
 @media (max-width: 1200px) {
@@ -6652,7 +6652,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .premises-layout-overview .wrapper .right-content {
   position: relative;
-  max-width: 870px;
+  max-width: 806px;
   width: 100%;
 }
 @media (max-width: 768px) {
