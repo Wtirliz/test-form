@@ -8,7 +8,6 @@ $select_video_or_image = get_field('select_video_or_image');
 $image = get_field('image');
 $video = get_field('video');
 $text_on_the_image = get_field('text_on_the_image');
-$title_form = get_field('title_form');
 $description_form = get_field('description_form');
 $select_a_form = get_field('select_a_form');
 $logo_modal = get_field('logo_modal', 'options');
@@ -44,11 +43,6 @@ $text_modal = get_field('text_modal', 'options');
                 </div>
             <?php } ?>
             <div class="form-content">
-                <?php if ($title_form) { ?>
-                    <div class="title-form">
-                        <?php echo $title_form; ?>
-                    </div>
-                <?php } ?>
                 <?php if ($description_form) { ?>
                     <p>
                         <?php echo $description_form; ?>

@@ -33,25 +33,28 @@ $select = get_field('select_video_or_image');
                     <?php } ?>
                 <?php } ?>
                 <?php if ($title || $text || $link) { ?>
-                    <div class="info-block">
-                        <?php if ($title) { ?>
-                            <h3>
-                                <?php echo $title; ?>
-                            </h3>
-                        <?php } ?>
-                        <?php if ($text) { ?>
-                            <div class="wys">
-                                <?php echo $text; ?>
-                            </div>
-                        <?php } ?>
+                    <div class="row1548">
+                        <div class="info-block">
+                            <?php if ($title) { ?>
+                                <h3>
+                                    <?php echo $title; ?>
+                                </h3>
+                            <?php } ?>
+                            <?php if ($text) { ?>
+                                <div class="wys">
+                                    <?php echo $text; ?>
+                                </div>
+                            <?php } ?>
+                        </div>
                         <?php if( $link ) {
                             $link_url = $link['url'];
                             $link_title = $link['title'];
                             $link_target = $link['target'] ? $link['target'] : '_self';
                             ?>
-                            <a class="link" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>"><?php echo esc_html( $link_title ); ?></a>
+                            <a class="btn-global small" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>"><?php echo esc_html( $link_title ); ?></a>
                         <?php } ?>
                     </div>
+
                 <?php } ?>
             </div>
         </div>

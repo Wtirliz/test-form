@@ -27,7 +27,7 @@ if ($select_section_type === 'pink'){
                     $link_title = $button['title'];
                     $link_target = $button['target'] ? $button['target'] : '_self';
                     ?>
-                    <a class="btn-pink" href="<?php echo esc_url($link_url); ?>"
+                    <a class="btn-global big" href="<?php echo esc_url($link_url); ?>"
                        target="<?php echo esc_attr($link_target); ?>"><?php echo esc_html($link_title); ?></a>
                 <?php } ?>
             </div>

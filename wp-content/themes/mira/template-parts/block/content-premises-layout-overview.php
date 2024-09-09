@@ -39,25 +39,27 @@ $accordion = get_field('accordion');
                                     <?php } ?>
                                     <?php if ($subtitle || $description || $button) { ?>
                                         <div class="info">
-                                            <?php if ($subtitle) { ?>
-                                                <div class="item-subtitle">
-                                                    <?php echo $subtitle ?>
-                                                </div>
-                                            <?php } ?>
-                                            <?php if ($description) { ?>
-                                                <p class="item-description">
-                                                    <?php echo $description ?>
-                                                </p>
-                                            <?php } ?>
-                                            <?php if ($button) {
-                                                $link_url = $button['url'];
-                                                $link_title = $button['title'];
-                                                $link_target = $button['target'] ? $button['target'] : '_self'; ?>
-                                                <a class="link" href="<?php echo esc_url($link_url); ?>"
-                                                   target="<?php echo esc_attr($link_target); ?>">
-                                                    <?php echo esc_html($link_title); ?>
-                                                </a>
-                                            <?php } ?>
+                                            <div class="info-wrapper">
+                                                <?php if ($subtitle) { ?>
+                                                    <div class="item-subtitle">
+                                                        <?php echo $subtitle ?>
+                                                    </div>
+                                                <?php } ?>
+                                                <?php if ($description) { ?>
+                                                    <p class="item-description">
+                                                        <?php echo $description ?>
+                                                    </p>
+                                                <?php } ?>
+                                                <?php if ($button) {
+                                                    $link_url = $button['url'];
+                                                    $link_title = $button['title'];
+                                                    $link_target = $button['target'] ? $button['target'] : '_self'; ?>
+                                                    <a class="link" href="<?php echo esc_url($link_url); ?>"
+                                                       target="<?php echo esc_attr($link_target); ?>">
+                                                        <?php echo esc_html($link_title); ?>
+                                                    </a>
+                                                <?php } ?>
+                                            </div>
                                         </div>
                                     <?php } ?>
                                 </div>
@@ -126,30 +128,32 @@ $accordion = get_field('accordion');
                                  data-position-y="<?php echo $circle_position_y ?>">
                                 <?php if ($title_item || $subtitle || $description || $button) { ?>
                                     <div class="info">
-                                        <?php if ($title_item) { ?>
-                                            <div class="item-title">
-                                                <?php echo $title_item ?>
-                                            </div>
-                                        <?php } ?>
-                                        <?php if ($subtitle) { ?>
-                                            <div class="item-subtitle">
-                                                <?php echo $subtitle ?>
-                                            </div>
-                                        <?php } ?>
-                                        <?php if ($description) { ?>
-                                            <p class="item-description">
-                                                <?php echo $description ?>
-                                            </p>
-                                        <?php } ?>
-                                        <?php if ($button) {
-                                            $link_url = $button['url'];
-                                            $link_title = $button['title'];
-                                            $link_target = $button['target'] ? $button['target'] : '_self'; ?>
-                                            <a class="link" href="<?php echo esc_url($link_url); ?>"
-                                               target="<?php echo esc_attr($link_target); ?>">
-                                                <?php echo esc_html($link_title); ?>
-                                            </a>
-                                        <?php } ?>
+                                        <div class="info-wrapper">
+                                            <?php if ($title_item) { ?>
+                                                <div class="item-title">
+                                                    <?php echo $title_item ?>
+                                                </div>
+                                            <?php } ?>
+                                            <?php if ($subtitle) { ?>
+                                                <div class="item-subtitle">
+                                                    <?php echo $subtitle ?>
+                                                </div>
+                                            <?php } ?>
+                                            <?php if ($description) { ?>
+                                                <p class="item-description">
+                                                    <?php echo $description ?>
+                                                </p>
+                                            <?php } ?>
+                                            <?php if ($button) {
+                                                $link_url = $button['url'];
+                                                $link_title = $button['title'];
+                                                $link_target = $button['target'] ? $button['target'] : '_self'; ?>
+                                                <a class="link" href="<?php echo esc_url($link_url); ?>"
+                                                   target="<?php echo esc_attr($link_target); ?>">
+                                                    <?php echo esc_html($link_title); ?>
+                                                </a>
+                                            <?php } ?>
+                                        </div>
                                     </div>
                                 <?php } ?>
                             </div>

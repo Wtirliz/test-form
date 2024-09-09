@@ -178,11 +178,11 @@ header {
    FOOTER
    ========================================================================== */
 footer {
-  padding: 30px 0;
-  background: #f1f1f1;
+  padding-bottom: 30px;
   color: #171717;
+  margin-top: 30px;
   @include for-size($xs){
-  padding: 20px 0;
+    padding-bottom: 20px;
   }
   .row1674 {
     width: 1674px;
@@ -209,14 +209,13 @@ footer {
           max-width: 100%;
           width: 100%;
           margin-right: 0;
-          margin-bottom: 40px;
+          margin-bottom: 30px;
           flex-wrap: wrap;
           justify-content: space-between;
         }
         .column {
-          margin-right: 60px;
-          max-width: 100px;
-          width: 100%;
+          margin-right: 100px;
+          width: max-content;
           @include for-size(1920px){
             margin-right: 12%;
           }
@@ -225,13 +224,6 @@ footer {
           }
           @include for-size($md){
             margin-bottom: 50px;
-          }
-          &:last-child {
-            max-width: 117px;
-            margin-bottom: 0;
-            h3 {
-              padding-bottom: 17px;
-            }
           }
           h3 {
             font-weight: 700;
@@ -250,10 +242,11 @@ footer {
             justify-content: flex-start;
             a {
               font-weight: 400;
-              font-size: 16px;
+              font-size: 14px;
               line-height: 100%;
               margin-bottom: 10px;
               color: #171717;
+              width: max-content;
               @include for-size($xs){
                 font-size: 14px;
                 margin-bottom: 12px;
@@ -269,12 +262,14 @@ footer {
           }
           .hours-work {
             li {
-              margin-bottom: 17px;
+              margin-bottom: 10px;
+              display: flex;
               span {
                 display: block;
                 font-weight: 400;
-                font-size: 16px;
+                font-size: 14px;
                 line-height: 100%;
+                width: max-content;
               }
             }
           }
@@ -288,7 +283,7 @@ footer {
           width: 100%;
         }
         .form-block {
-          margin-bottom: 40px;
+          margin-bottom: 20px;
           h3 {
             font-weight: 700;
             font-size: 16px;
@@ -301,7 +296,7 @@ footer {
             line-height: 100%;
             letter-spacing: -0.01em;
             margin-bottom: 20px;
-            max-width: 231px;
+            max-width: 240px;
           }
           form {
             position: relative;
@@ -316,7 +311,7 @@ footer {
                 letter-spacing: -0.01em;
                 border-radius: 0 10px 0 0;
                 padding: 10px;
-                background: #fff;
+                background: #F1F1F1;
                 &::placeholder {
                   color: #b5b5b5;
                 }
@@ -341,9 +336,11 @@ footer {
             .submit-button {
               position: absolute;
               right: 0;
-              top: 5px;
+              top: 0;
               background: none;
               cursor: pointer;
+              height: 31px;
+              display: flex;
               .wpcf7-submit {
                 background: none;
                 border: none;
@@ -351,8 +348,10 @@ footer {
                 font-weight: 700;
                 font-size: 14px;
                 line-height: 93%;
-                color: #02ca82;
                 cursor: pointer;
+                &:hover {
+                  color: $blue;
+                }
               }
               .wpcf7-spinner {
                 display: none;
@@ -397,6 +396,8 @@ footer {
             color: #c1c1c1;
           }
           a {
+            width: 70px;
+            height: 70px;
             &:hover {
               opacity: 0.8;
             }
@@ -835,7 +836,7 @@ footer {
         height: 52.8vw;
         object-fit: cover;
         @include for-size($row) {
-          height: 55.6vh;
+          height: 55.6vw;
         }
         @include for-size($sm){
           height: 70.2vh;
@@ -850,7 +851,7 @@ footer {
         height: 52.8vw;
         object-fit: cover;
         @include for-size($row) {
-          height: 55.6vh;
+          height: 55.6vw;
         }
         @include for-size($sm){
           height: 70.2vh;
@@ -859,22 +860,44 @@ footer {
           height: 81.2vh;
         }
       }
-      .info-block {
+      .row1548 {
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        backdrop-filter: blur(40px);
-        background: rgba(181, 181, 181, 0.5);
+        left: 0;
+        right: 0;
+        bottom: 80px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        @include for-size(1024px){
+          bottom: 20px;
+        }
+        @include for-size(650px){
+          flex-direction: column;
+          align-items: start;
+        }
+        .small {
+          color: $white;
+          -webkit-backdrop-filter: blur(20px);
+          background: rgba(241, 241, 241, 0.2);
+          backdrop-filter: blur(20px);
+        }
+      }
+      .info-block {
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(241, 241, 241, 0.2);
+        backdrop-filter: blur(20px);
         border-radius: 0 20px 0 0;
         padding: 20px;
         max-width: 518px;
         width: 90%;
-        @include for-size($xs){
-        top: unset;
-          bottom: 30px;
-          transform: translate(-50%, 0);
-          border-radius: 0 35px 0 0;
+        @include for-size($row){
+          max-width: 418px;
+        }
+        @include for-size($sm){
+          border-radius: 0 38px 0 0;
+        }
+        @include for-size(650px){
+          margin-bottom: 20px;
         }
         h3 {
           color: #fff;
@@ -885,40 +908,12 @@ footer {
         }
         .wys {
           color: #fff;
-          margin-bottom: 27px;
           p {
             font-weight: 400;
             font-size: 14px;
             line-height: 120%;
             &:last-child {
               padding-bottom: 0;
-            }
-          }
-        }
-        .btn-arrow {
-          font-weight: 700;
-          font-size: 14px;
-          line-height: 100%;
-          color: #35a8f3;
-          position: relative;
-          padding-right: 16px;
-          &:before {
-            position: absolute;
-            top: 50%;
-            transition: 0.5s all ease;
-            transform: translate(0, -50%);
-            right: 0;
-            content: '';
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
-            width: 7px;
-            height: 12px;
-            background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.62614L1.25225 11.636L0 10.3838L4.38375 6.00001L0 1.61626L1.25225 0.364014L6.26212 5.37389C6.42815 5.53997 6.52142 5.76518 6.52142 6.00001C6.52142 6.23484 6.42815 6.46006 6.26212 6.62614Z' fill='%2335A8F3' /%3E%3C/svg%3E");          }
-          &:hover {
-            text-decoration: none;
-            &:before {
-              right: -10px;
             }
           }
         }
@@ -950,7 +945,7 @@ footer {
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      &.green{
+      &.pink{
         .title-big{
           font-size: 60px;
           @include for-size($row) {
@@ -963,12 +958,10 @@ footer {
             font-size: 32px;
           }
         }
-        .btn-pink{
-          background: #02ca82;
-          padding: 16px 40.5px;
-          @include for-size($sm){
-            padding: 14px 40.5px;
-            font-size: 14px;
+        .big{
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M3.04447 10.074C4.78793 4.97099 9.84221 2.47836 15.229 2.22873C31.4726 1.47599 71.2371 0 133.308 0C195.222 0 234.942 1.46849 251.263 2.22298C256.727 2.47555 261.833 5.03914 263.548 10.2331C264.967 14.5342 266.242 20.8837 266.242 29.818C266.242 38.7621 264.964 45.1158 263.543 49.4171C261.829 54.6021 256.733 57.1636 251.278 57.4207C234.965 58.1897 195.24 59.6876 133.308 59.6876C71.2314 59.6876 31.4654 58.1827 15.2246 57.4154C9.84049 57.161 4.79085 54.6653 3.0478 49.5648C1.57681 45.2604 0.242188 38.8615 0.242188 29.812C0.242188 20.7693 1.57479 14.3756 3.04447 10.074Z' fill='%23FFE4F2'/%3E%3C/svg%3E");
+          &:hover {
+            background-color: $light_pink;
           }
         }
       }
@@ -992,29 +985,6 @@ footer {
           font-size: 30px;
         }
       }
-      .btn-pink {
-        border-radius: 40px;
-        padding: 16px 40.5px;
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        background: #ffe4f2;
-        font-weight: 700;
-        font-size: 16px;
-        line-height: 100%;
-        color: #171717;
-        @include for-size($sm){
-          padding: 22px 40.5px;
-          font-size: 14px;
-        }
-        @include for-size($xs){
-          font-size: 12px;
-        }
-        &:hover {
-          border-radius: 3px;
-          text-decoration: none;
-        }
-      }
     }
   }
 }
@@ -1023,12 +993,9 @@ footer {
    Faq section global
    ========================================================================== */
 .small-faq-section {
-  background: #f1f1f1;
-  padding: 30px 0 127px;
+  margin: 30px 0 100px;
   @include for-size($md){
-  padding: 0;
-    margin: 80px 0;
-    background: transparent;
+    margin: 20px 0 80px;
   }
   .row1674 {
     width: 1674px;
@@ -1052,34 +1019,16 @@ footer {
       .acc_faq {
         .item {
           margin-bottom: 20px;
-          @include for-size($md) {
-            margin-bottom: 10px;
-            padding: 28px 20px;
-            border-radius: 0 30px 0 0;
-            background: #f1f1f1;
-            transition: 0.5s all ease;
-          }
           &:last-child {
             margin-bottom: 0;
           }
           &.active {
             h3 {
               color: #02CA82;
-              @include for-size($md){
-                color: #171717;
-              }
-
               &:before, &:after {
                 background: #02CA82;
                 transform: translate(0, -50%) rotate(0);
-                @include for-size($md){
-                  background: #171717;
-                }
               }
-            }
-            @include for-size($md){
-              box-shadow: 0 -4px 10px 0 rgba(0, 0, 0, 0.1);
-              background: #02ca82;
             }
           }
           h3 {
@@ -1095,11 +1044,8 @@ footer {
               font-size: 30px;
             }
             @include for-size($sm){
-              font-size: 20px;
+              font-size: 24px;
               padding-right: 36px;
-            }
-            @include for-size($xs){
-              font-size: 16px;
               line-height: 120%;
             }
             &:before, &:after {
@@ -1112,13 +1058,14 @@ footer {
               height: 3px;
               background: #171717;
               transition: 0.5s all ease;
+              will-change: transform;
               @include for-size($md){
-                width: 20px;
+                width: 17px;
                 height: 2px;
-                background: #02CA82;
               }
               @include for-size($xs){
-                width: 14px;
+                height: 1px;
+                top: 13px;
               }
             }
             &:before{
@@ -1303,6 +1250,10 @@ footer {
     }
     .swiper-pagination {
       bottom: 0px !important;
+      width: 30% !important;
+      left: 0 !important;
+      right: 0 !important;
+      margin: 0 auto !important;
     }
     .swiper-slide {
 
@@ -2076,32 +2027,37 @@ footer {
 .map-controls {
   position: absolute;
   bottom: 30px;
-  left: 2%;
+  right: 2%;
   display: flex;
   flex-direction: row;
   gap: 10px;
   @media screen and (min-width: 1729px) {
-    left: 34.563px;
+    right: 34.563px;
   }
   @media screen and (max-width: 660px) {
     bottom: unset;
     top: 20px;
     left: unset;
   }
+  @media screen and (max-width: 576px) {
+    display: none;
+  }
+
 }
 
 .zoom-button {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: none;
   background-color: white;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-  font-size: 24px;
+  font-size: 40px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding-top: 3px;
 }
 
 .zoom-button:focus {
@@ -2134,7 +2090,7 @@ footer {
     border-top-right-radius: 35px;
     position: relative;
     z-index: 2;
-    margin-left: auto;
+    margin-right: auto;
     margin-bottom: 30px;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -2416,7 +2372,7 @@ footer {
       }
 
       &:not(:first-of-type) {
-        margin-top: -170px;
+
         @include for-size(820px) {
           margin-top: 0;
         }
@@ -2470,20 +2426,18 @@ footer {
         @include for-size(820px) {
           width: 100%;
         }
-      }
-      .btn-global {
-        background-color: #171717;
-        color: $white;
-        @include for-size(820px) {
-          display: flex;
-          padding: 16px 40.5px;
-          font-size: 16px;
-          @media screen and (max-width: 576px) {
-            font-size: 14px;
-            padding: 20px 40.5px;
+        display: flex;
+        .big {
+          flex: 1;
+          width: 266px;
+          color: $white;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M2.89604 10.074C4.63949 4.97099 9.69377 2.47836 15.0806 2.22873C31.3242 1.47599 71.0886 0 133.16 0C195.073 0 234.793 1.4685 251.115 2.22298C256.578 2.47555 261.685 5.03913 263.399 10.2331C264.819 14.5341 266.094 20.8837 266.094 29.818C266.094 38.7621 264.816 45.1158 263.394 49.4171C261.681 54.6021 256.584 57.1636 251.129 57.4207C234.817 58.1897 195.092 59.6876 133.16 59.6876C71.083 59.6876 31.3169 58.1827 15.0762 57.4154C9.69206 57.161 4.64242 54.6653 2.89937 49.5648C1.42837 45.2604 0.09375 38.8615 0.09375 29.812C0.09375 20.7693 1.42636 14.3756 2.89604 10.074Z' fill='%23171717'/%3E%3C/svg%3E");
+          &:hover {
+            background-color: $dark;
           }
         }
       }
+
     }
   }
 
