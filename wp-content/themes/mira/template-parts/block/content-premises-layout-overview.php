@@ -40,11 +40,6 @@ $accordion = get_field('accordion');
                                     <?php if ($subtitle || $description || $button) { ?>
                                         <div class="info">
                                             <div class="info-wrapper">
-                                                <?php if ($subtitle) { ?>
-                                                    <div class="item-subtitle">
-                                                        <?php echo $subtitle ?>
-                                                    </div>
-                                                <?php } ?>
                                                 <?php if ($description) { ?>
                                                     <p class="item-description">
                                                         <?php echo $description ?>

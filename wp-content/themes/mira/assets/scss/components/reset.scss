@@ -20,6 +20,7 @@ body {
   height: auto;
   min-height: 100vh;
   position: relative;
+  background-color: $white;
   @include flexbox();
   @include flex-direction (column);
   ::-moz-selection {
@@ -174,21 +175,6 @@ strong, b {
 i {
   font-style: normal;
 }
-@media screen and (min-width: $row) {
-  //::-webkit-scrollbar {
-  //  width: 13px;
-  //}
-  //::-webkit-scrollbar-track {
-  //  background-color: #eaeaea;
-  //  border-left: 1px solid #cccccc;
-  //}
-  //::-webkit-scrollbar-thumb {
-  //  background-color: $a;
-  //}
-  //::-webkit-scrollbar-thumb:hover {
-  //  background: darken($a, 5%);
-  //}
-}
 
 .btn-global {
   cursor: pointer;
@@ -208,7 +194,7 @@ i {
   &.big {
     padding: 22px 52.5px;
     font-size: 16px;
-    transition: background 0.5s ease;
+    transition: background 1s ease;
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;

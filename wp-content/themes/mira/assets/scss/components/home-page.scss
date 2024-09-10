@@ -533,16 +533,10 @@
   }
   .wrapper{
     position: relative;
-    height: 912px;
+    min-height: calc(100vh - 54px);
     display: flex;
     align-items: flex-end;
     justify-content: flex-start;
-    @media screen and (min-width: 1730px) {
-      height: 85vh;
-    }
-    @include for-size(1410px){
-      height: 65vh;
-    }
     @include for-size($xs){
       height: 690px;
     }
@@ -617,9 +611,9 @@
         padding-bottom: 54px;
       }
       .slide-text{
-        -webkit-backdrop-filter: blur(40px);
-        backdrop-filter: blur(40px);
-        background: rgba(181, 181, 181, 0.5);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        background: rgba(241, 241, 241, 0.2);
         border-radius: 0 20px 0 0;
         padding: 20px;
         max-width: 518px;
@@ -673,6 +667,7 @@
           line-height: 100%;
           letter-spacing: -0.01em;
           color: #fff;
+          font-family: $font_second;
           margin-bottom: 40px;
           @include for-size($row){
             font-size: 36px;
@@ -937,7 +932,7 @@
         z-index: 2;
         transform: translate(50%, 50%);
         @include for-size($sm){
-          transform: translate(40%, 20%);
+          transform: translate(31%, 27%);
         }
       }
     }
@@ -1017,7 +1012,7 @@
       .absolute-wrap{
         transform: translate(-50%, -50%);
         position: absolute;
-        transition: .5s all ease;
+        transition: 2.5s all ease;
         display: flex;
         align-items: center;
         justify-content: flex-start;
@@ -1344,6 +1339,7 @@
       font-size: 30px;
       color: #171717;
       margin-bottom: 10px;
+      font-family: $font_second;
       @include for-size($row) {
         font-size: 28px;
       }

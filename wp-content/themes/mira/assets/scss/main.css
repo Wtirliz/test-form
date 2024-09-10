@@ -68,6 +68,7 @@ body {
   height: auto;
   min-height: 100vh;
   position: relative;
+  background-color: #ffffff;
   display: -webkit-box;
   display: -moz-flex;
   display: -ms-flexbox;
@@ -297,8 +298,8 @@ i {
 .btn-global.big {
   padding: 22px 52.5px;
   font-size: 16px;
-  -webkit-transition: background 0.5s ease;
-  transition: background 0.5s ease;
+  -webkit-transition: background 1s ease;
+  transition: background 1s ease;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
@@ -1454,6 +1455,7 @@ div.wpcf7 form.submitting .ajax-loader {
     -webkit-box-direction: normal;
         -ms-flex-direction: column;
             flex-direction: column;
+    margin-bottom: 80px;
   }
 }
 .mobile_menu_container .bottom-content .additional_link {
@@ -1484,7 +1486,10 @@ div.wpcf7 form.submitting .ajax-loader {
 @media screen and (max-width: 620px) {
   .mobile_menu_container .bottom-content .additional_link {
     width: 100%;
-    top: 328px;
+    top: 300px;
+  }
+  .mobile_menu_container .bottom-content .additional_link a {
+    font-size: 16px;
   }
 }
 @media screen and (max-width: 768px) {
@@ -1608,7 +1613,7 @@ div.wpcf7 form.submitting .ajax-loader {
 }
 @media screen and (max-width: 620px) {
   .mobile_menu_container .level_a {
-    height: 280px;
+    height: 245px;
   }
 }
 .mobile_menu_container .level_a > li {
@@ -1619,7 +1624,6 @@ div.wpcf7 form.submitting .ajax-loader {
   padding-right: 25px;
 }
 .mobile_menu_container .level_a > li.current-menu-item > a {
-  color: #35A8F3;
   pointer-events: none;
 }
 @media screen and (max-width: 768px) {
@@ -1649,6 +1653,7 @@ div.wpcf7 form.submitting .ajax-loader {
 @media screen and (max-width: 620px) {
   .mobile_menu_container .level_a > li > a {
     font-size: 26px;
+    padding-bottom: 14px;
   }
 }
 .mobile_menu_container .level_a > li > a:hover {
@@ -2036,6 +2041,12 @@ footer .row1674 {
   max-width: 96%;
   margin: 0 auto;
 }
+@media screen and (min-width: 1729px) {
+  footer .row1674 {
+    width: 100%;
+    margin: 0 34.563px;
+  }
+}
 @media (max-width: 576px) {
   footer .row1674 {
     max-width: 89.84%;
@@ -2200,7 +2211,6 @@ footer .row1674 .footer-wrapper .right-content .form-block .sub-title {
   line-height: 100%;
   letter-spacing: -0.01em;
   margin-bottom: 20px;
-  max-width: 240px;
 }
 footer .row1674 .footer-wrapper .right-content .form-block form {
   position: relative;
@@ -3081,11 +3091,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item:last-child {
   margin-bottom: 0;
 }
-.small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3 {
-  color: #02CA82;
-}
 .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item.active h3:after {
-  background: #02CA82;
   -webkit-transform: translate(0, -50%) rotate(0);
           transform: translate(0, -50%) rotate(0);
 }
@@ -3276,7 +3282,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   display: -ms-flexbox;
   display: flex;
   margin-bottom: 40px;
-  padding: 19px;
+  padding: 20px;
+  background-color: #02CA82;
+  border-radius: 40px;
 }
 @media screen and (max-width: 576px) {
   .cards-plan-block .swiper-cards-plan .swiper-wrapper .card-item .bottom-card .btn-global {
@@ -3385,15 +3393,16 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .slider-reviews .swiper-reviews {
   position: relative;
-  overflow: visible;
 }
 .slider-reviews .swiper-reviews .slide-reviews {
   height: 100%;
   -webkit-transform: scale(0);
           transform: scale(0);
   opacity: 0;
-  -webkit-transition: all 1.5s ease;
-  transition: all 1.5s ease;
+  -webkit-transition: opacity 0.3s ease, -webkit-transform 1s ease;
+  transition: opacity 0.3s ease, -webkit-transform 1s ease;
+  transition: transform 1s ease, opacity 0.3s ease;
+  transition: transform 1s ease, opacity 0.3s ease, -webkit-transform 1s ease;
   will-change: transform;
   position: static !important;
 }
@@ -3495,8 +3504,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   width: 336px;
   height: 327px;
   margin: 0 auto 30px auto;
-  -webkit-transition: all 0.8s ease;
-  transition: all 0.8s ease;
+  -webkit-transition: all 1s ease;
+  transition: all 1s ease;
 }
 @media screen and (max-width: 1050px) {
   .slider-reviews .swiper-reviews .image {
@@ -4332,7 +4341,12 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  padding-top: 3px;
+  -webkit-appearance: none !important;
+}
+.zoom-button svg {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
 }
 
 .zoom-button:focus {
@@ -5403,6 +5417,11 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   padding: 9px 33px;
   line-height: 1;
   font-family: "Store Norske Skandia", sans-serif;
+  font-size: 14px;
+  border-radius: 40px;
+}
+.contact-form-container .form-content .wpcf7 .btn-group input[type=submit]:hover {
+  border-radius: 3px;
 }
 .contact-form-container .form-content .wpcf7 .btn-group a.small {
   background-color: transparent;
@@ -6168,7 +6187,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .slider-with-big-images .wrapper {
   position: relative;
-  height: 912px;
+  min-height: calc(100vh - 54px);
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -6178,16 +6197,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -webkit-box-pack: start;
       -ms-flex-pack: start;
           justify-content: flex-start;
-}
-@media screen and (min-width: 1730px) {
-  .slider-with-big-images .wrapper {
-    height: 85vh;
-  }
-}
-@media (max-width: 1410px) {
-  .slider-with-big-images .wrapper {
-    height: 65vh;
-  }
 }
 @media (max-width: 576px) {
   .slider-with-big-images .wrapper {
@@ -6298,9 +6307,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   }
 }
 .slider-with-big-images .wrapper .row1548 .slide-text {
-  -webkit-backdrop-filter: blur(40px);
-  backdrop-filter: blur(40px);
-  background: rgba(181, 181, 181, 0.5);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  background: rgba(241, 241, 241, 0.2);
   border-radius: 0 20px 0 0;
   padding: 20px;
   max-width: 518px;
@@ -6368,6 +6377,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   line-height: 100%;
   letter-spacing: -0.01em;
   color: #fff;
+  font-family: "Store Norske Tango", sans-serif;
   margin-bottom: 40px;
 }
 @media (max-width: 1140px) {
@@ -6700,8 +6710,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 768px) {
   .premises-layout-overview .wrapper .right-content .item-circle {
-    -webkit-transform: translate(40%, 20%);
-            transform: translate(40%, 20%);
+    -webkit-transform: translate(31%, 27%);
+            transform: translate(31%, 27%);
   }
 }
 
@@ -6801,8 +6811,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
   position: absolute;
-  -webkit-transition: 0.5s all ease;
-  transition: 0.5s all ease;
+  -webkit-transition: 2.5s all ease;
+  transition: 2.5s all ease;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -7229,6 +7239,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   font-size: 30px;
   color: #171717;
   margin-bottom: 10px;
+  font-family: "Store Norske Tango", sans-serif;
 }
 @media (max-width: 1140px) {
   .horizontal-scroll-block .scroll-card .title-card {

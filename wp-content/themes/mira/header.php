@@ -24,9 +24,12 @@ $text_number_phone = get_field( 'text_number_phone', 'options' );
 $number_phone = get_field( 'number_phone', 'options' );
 ?>
 <script>
-    $(window).on('resize', function() {
-        location.reload();
-    });
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+    } else {
+        $(window).on('resize', function() {
+            location.reload();
+        });
+    }
 </script>
 <div id="wrap">
     <header class="header">

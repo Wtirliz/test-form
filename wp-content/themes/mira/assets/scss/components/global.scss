@@ -556,6 +556,7 @@ div.wpcf7 form.submitting .ajax-loader {
         }
         @media screen and (max-width: 620px) {
          flex-direction: column;
+          margin-bottom: 80px;
         }
       }
       .additional_link {
@@ -578,7 +579,10 @@ div.wpcf7 form.submitting .ajax-loader {
         }
         @media screen and (max-width: 620px) {
           width: 100%;
-          top: 328px;
+          top: 300px;
+          a {
+            font-size: 16px;
+          }
         }
       }
       .privacy-links {
@@ -692,12 +696,11 @@ div.wpcf7 form.submitting .ajax-loader {
         height: 400px;
       }
       @media screen and (max-width: 620px) {
-        height: 280px;
+        height: 245px;
       }
       > li {
         &.current-menu-item {
           > a {
-            color: $blue;
             pointer-events: none;
           }
         }
@@ -723,6 +726,7 @@ div.wpcf7 form.submitting .ajax-loader {
           }
           @media screen and (max-width: 620px) {
             font-size: 26px;
+            padding-bottom: 14px;
           }
           &:hover {
             color: $blue;
