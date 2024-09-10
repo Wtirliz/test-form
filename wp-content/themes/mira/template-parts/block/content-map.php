@@ -16,8 +16,16 @@ $logo_modal = get_field( 'logo_modal', 'options' );
     <div id="map"></div>
     <div class="row1670">
         <div class="map-controls">
-            <button id="zoom-in" class="zoom-button">+</button>
-            <button id="zoom-out" class="zoom-button">−</button>
+            <button id="zoom-in" class="zoom-button">
+                <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9.99723 0.524414V20.5244M0 10.5272L20 10.5272" stroke="#171717" stroke-width="3"/>
+                </svg>
+            </button>
+            <button id="zoom-out" class="zoom-button">
+                <svg width="20" height="4" viewBox="0 0 20 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 2.02442L20 2.02441" stroke="#171717" stroke-width="3"/>
+                </svg>
+            </button>
         </div>
         <div class="info-map">
             <span class="btn-show">
@@ -104,10 +112,8 @@ $logo_modal = get_field( 'logo_modal', 'options' );
         zoom: 11
     });
 
-    // Отключаем изменение масштаба при прокрутке колесика мыши
     map.scrollZoom.disable();
 
-    // Добавляем обработчики для кастомных кнопок
     document.getElementById('zoom-in').addEventListener('click', () => {
         map.zoomIn();
     });
@@ -119,7 +125,16 @@ $logo_modal = get_field( 'logo_modal', 'options' );
     const points = <?php echo json_encode($locations); ?>;
 
     points.forEach((point) => {
-        new mapboxgl.Marker()
+        const markerElement = document.createElement('div');
+        markerElement.innerHTML = `
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="7.54297" cy="7.84375" r="7" fill="#35A8F3"/>
+        </svg>
+    `;
+        markerElement.style.width = '15px';
+        markerElement.style.height = '15px';
+
+        new mapboxgl.Marker(markerElement)
             .setLngLat([point['x_coordinates'], point['y_coordinates']])
             .addTo(map);
     });
@@ -169,4 +184,5 @@ $logo_modal = get_field( 'logo_modal', 'options' );
             });
         });
     });
+
 </script>

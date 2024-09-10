@@ -10,6 +10,12 @@ $current_post_id = get_the_ID();
 
 $title_bottom_section = get_post_meta(get_option('page_for_posts'), 'title_bottom_section', true);
 $button_bottom_section = get_post_meta(get_option('page_for_posts'), 'button_bottom_section', true);
+$select_section_type = get_post_meta(get_option('page_for_posts'), 'select_section_type', true);
+if ($select_section_type === 'pink'){
+    $wrapper_class = 'pink';
+} else {
+    $wrapper_class = 'green';
+}
 
 $visible_faq = get_post_meta(get_option('page_for_posts'), 'visible_faq', true);
 $titleQuestion = get_field('title_question', 'options');
@@ -42,7 +48,7 @@ $questions = get_field('questions', 'options');
 <?php if ($title_bottom_section || $button_bottom_section) { ?>
     <div class="title-and-button-section">
         <div class="row1548">
-            <div class="title-and-button-wrapper">
+            <div class="title-and-button-wrapper <?php echo $wrapper_class ?>">
                 <?php if ($title_bottom_section) { ?>
                     <h2 class="title-big">
                         <?php echo $title_bottom_section; ?>
@@ -53,7 +59,7 @@ $questions = get_field('questions', 'options');
                     $link_title = $button_bottom_section['title'];
                     $link_target = $button_bottom_section['target'] ? $button_bottom_section['target'] : '_self';
                     ?>
-                    <a class="btn-pink" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>"><?php echo esc_html( $link_title ); ?></a>
+                    <a class="btn-global big" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>"><?php echo esc_html( $link_title ); ?></a>
                 <?php } ?>
             </div>
         </div>
