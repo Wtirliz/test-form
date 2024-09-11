@@ -187,20 +187,33 @@ i {
   line-height: 1;
   font-weight: bold;
   color: $dark;
+  position: relative;
+  overflow: hidden;
   &:hover {
     border-radius: 3px;
     text-decoration: none;
   }
   &.big {
+    &:before {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      transition: all 0.5s ease;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M3.06791 10.074C4.81137 4.97099 9.86565 2.47836 15.2525 2.22873C31.496 1.47599 71.2605 0 133.332 0C195.245 0 234.965 1.46849 251.287 2.22298C256.75 2.47555 261.856 5.03914 263.571 10.2331C264.991 14.5341 266.266 20.8837 266.266 29.818C266.266 38.7621 264.988 45.1158 263.566 49.4171C261.853 54.6021 256.756 57.1636 251.301 57.4207C234.989 58.1897 195.264 59.6876 133.332 59.6876C71.2549 59.6876 31.4888 58.1827 15.248 57.4154C9.86394 57.161 4.81429 54.6653 3.07124 49.5648C1.60025 45.2604 0.265625 38.8615 0.265625 29.812C0.265625 20.7693 1.59823 14.3756 3.06791 10.074Z' fill='%23D1F3E1'/%3E%3C/svg%3E");
+    }
     padding: 22px 52.5px;
     font-size: 16px;
-    transition: background 1s ease;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M3.06791 10.074C4.81137 4.97099 9.86565 2.47836 15.2525 2.22873C31.496 1.47599 71.2605 0 133.332 0C195.245 0 234.965 1.46849 251.287 2.22298C256.75 2.47555 261.856 5.03914 263.571 10.2331C264.991 14.5341 266.266 20.8837 266.266 29.818C266.266 38.7621 264.988 45.1158 263.566 49.4171C261.853 54.6021 256.756 57.1636 251.301 57.4207C234.989 58.1897 195.264 59.6876 133.332 59.6876C71.2549 59.6876 31.4888 58.1827 15.248 57.4154C9.86394 57.161 4.81429 54.6653 3.07124 49.5648C1.60025 45.2604 0.265625 38.8615 0.265625 29.812C0.265625 20.7693 1.59823 14.3756 3.06791 10.074Z' fill='%23D1F3E1'/%3E%3C/svg%3E");
-    &:hover {
-      background-color: $light_green;
+    transition: all 0.5s ease;
+    &:hover:before {
+      transform: scale(1.2);
     }
   }
   &.small {

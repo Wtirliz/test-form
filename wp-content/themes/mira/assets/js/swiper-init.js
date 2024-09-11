@@ -99,6 +99,7 @@
                 speed: 1000,
                 slidesPerView: 3,
                 centeredSlides: true,
+                // freeMode: true,
                 loop: true,
                 autoplay: {
                     delay: 1500,
@@ -112,6 +113,7 @@
                         swiperBottom.update();
                     }
                 },
+
             });
         });
         //end swiper reviews

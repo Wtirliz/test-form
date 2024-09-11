@@ -290,6 +290,8 @@ i {
   line-height: 1;
   font-weight: bold;
   color: #171717;
+  position: relative;
+  overflow: hidden;
 }
 .btn-global:hover {
   border-radius: 3px;
@@ -298,15 +300,28 @@ i {
 .btn-global.big {
   padding: 22px 52.5px;
   font-size: 16px;
-  -webkit-transition: background 1s ease;
-  transition: background 1s ease;
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
+}
+.btn-global.big:before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M3.06791 10.074C4.81137 4.97099 9.86565 2.47836 15.2525 2.22873C31.496 1.47599 71.2605 0 133.332 0C195.245 0 234.965 1.46849 251.287 2.22298C256.75 2.47555 261.856 5.03914 263.571 10.2331C264.991 14.5341 266.266 20.8837 266.266 29.818C266.266 38.7621 264.988 45.1158 263.566 49.4171C261.853 54.6021 256.756 57.1636 251.301 57.4207C234.989 58.1897 195.264 59.6876 133.332 59.6876C71.2549 59.6876 31.4888 58.1827 15.248 57.4154C9.86394 57.161 4.81429 54.6653 3.07124 49.5648C1.60025 45.2604 0.265625 38.8615 0.265625 29.812C0.265625 20.7693 1.59823 14.3756 3.06791 10.074Z' fill='%23D1F3E1'/%3E%3C/svg%3E");
 }
-.btn-global.big:hover {
-  background-color: #D1F3E1;
+.btn-global.big:hover:before {
+  -webkit-transform: scale(1.2);
+          transform: scale(1.2);
 }
 .btn-global.small {
   padding: 10px 31px;
@@ -1348,6 +1363,11 @@ div.wpcf7 form.submitting .ajax-loader {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+@media screen and (max-width: 620px) {
+  .mobile_menu_container {
+    padding-top: 80px;
+  }
+}
 .mobile_menu_container::-webkit-scrollbar {
   width: 0;
 }
@@ -1401,6 +1421,13 @@ div.wpcf7 form.submitting .ajax-loader {
       -ms-flex: 1;
           flex: 1;
 }
+@media screen and (max-width: 768px) {
+  .mobile_menu_container .center-content {
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+  }
+}
 .mobile_menu_container .bottom-content {
   margin-top: auto;
   display: -webkit-box;
@@ -1409,7 +1436,7 @@ div.wpcf7 form.submitting .ajax-loader {
   -webkit-box-align: end;
       -ms-flex-align: end;
           align-items: flex-end;
-  padding-bottom: 30px;
+  padding-bottom: 20px;
 }
 @media screen and (max-width: 768px) {
   .mobile_menu_container .bottom-content {
@@ -1420,6 +1447,11 @@ div.wpcf7 form.submitting .ajax-loader {
     -webkit-box-align: start;
         -ms-flex-align: start;
             align-items: start;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
+    padding-bottom: 0;
+    height: 100%;
   }
 }
 .mobile_menu_container .bottom-content .wrapper-links {
@@ -1446,7 +1478,7 @@ div.wpcf7 form.submitting .ajax-loader {
     -webkit-box-pack: justify;
         -ms-flex-pack: justify;
             justify-content: space-between;
-    margin-bottom: 30px;
+    height: unset;
   }
 }
 @media screen and (max-width: 620px) {
@@ -1455,7 +1487,6 @@ div.wpcf7 form.submitting .ajax-loader {
     -webkit-box-direction: normal;
         -ms-flex-direction: column;
             flex-direction: column;
-    margin-bottom: 80px;
   }
 }
 .mobile_menu_container .bottom-content .additional_link {
@@ -1486,7 +1517,7 @@ div.wpcf7 form.submitting .ajax-loader {
 @media screen and (max-width: 620px) {
   .mobile_menu_container .bottom-content .additional_link {
     width: 100%;
-    top: 300px;
+    top: 264px;
   }
   .mobile_menu_container .bottom-content .additional_link a {
     font-size: 16px;
@@ -1494,12 +1525,14 @@ div.wpcf7 form.submitting .ajax-loader {
 }
 @media screen and (max-width: 768px) {
   .mobile_menu_container .bottom-content .privacy-links {
-    width: calc(50% - 15px);
+    width: 100%;
+    margin-bottom: 80px;
   }
 }
 @media screen and (max-width: 620px) {
   .mobile_menu_container .bottom-content .privacy-links {
     width: 100%;
+    margin-bottom: 20px;
   }
 }
 .mobile_menu_container .bottom-content .privacy-links a {
@@ -1527,6 +1560,7 @@ div.wpcf7 form.submitting .ajax-loader {
 @media screen and (max-width: 768px) {
   .mobile_menu_container .bottom-content .image_with_input {
     width: 100%;
+    padding-bottom: 20px;
   }
 }
 .mobile_menu_container .bottom-content .image_with_input img {
@@ -1613,7 +1647,8 @@ div.wpcf7 form.submitting .ajax-loader {
 }
 @media screen and (max-width: 620px) {
   .mobile_menu_container .level_a {
-    height: 245px;
+    height: 240px;
+    margin-bottom: 0;
   }
 }
 .mobile_menu_container .level_a > li {
@@ -2275,6 +2310,8 @@ footer .row1674 .footer-wrapper .right-content .form-block form .submit-button .
   font-weight: 700;
   font-size: 14px;
   line-height: 93%;
+  color: #171717;
+  -webkit-appearance: none !important;
   cursor: pointer;
 }
 footer .row1674 .footer-wrapper .right-content .form-block form .submit-button .wpcf7-submit:hover {
@@ -3067,6 +3104,12 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   max-width: 96%;
   margin: 0 auto;
 }
+@media screen and (min-width: 1729px) {
+  .small-faq-section .row1674 {
+    width: 100%;
+    margin: 0 34.563px;
+  }
+}
 @media (max-width: 576px) {
   .small-faq-section .row1674 {
     max-width: 89.84%;
@@ -3139,7 +3182,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 @media (max-width: 576px) {
   .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:before, .small-faq-section .row1674 .small-faq-wrapper .acc_faq .item h3:after {
-    height: 1px;
+    height: 1.5px;
     top: 13px;
   }
 }
@@ -3291,6 +3334,9 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
     margin-bottom: 20px;
     padding: 15px;
   }
+}
+.cards-plan-block .swiper-cards-plan .swiper-wrapper .card-item .bottom-card .btn-global:hover {
+  border-radius: 3px;
 }
 .cards-plan-block .swiper-cards-plan .swiper-wrapper .card-item .bottom-card .wys p {
   font-weight: 700;
@@ -4288,7 +4334,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 
 .iphone .map-wrapper .info-map {
-  margin-bottom: 75px;
+  max-height: 86vh;
 }
 
 .map-controls {
@@ -4838,6 +4884,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
           flex: 1;
   width: 266px;
   color: #ffffff;
+}
+.cards-scroll-block .swiper-scroll-cards .card-item .right-content .big:before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M2.89604 10.074C4.63949 4.97099 9.69377 2.47836 15.0806 2.22873C31.3242 1.47599 71.0886 0 133.16 0C195.073 0 234.793 1.4685 251.115 2.22298C256.578 2.47555 261.685 5.03913 263.399 10.2331C264.819 14.5341 266.094 20.8837 266.094 29.818C266.094 38.7621 264.816 45.1158 263.394 49.4171C261.681 54.6021 256.584 57.1636 251.129 57.4207C234.817 58.1897 195.092 59.6876 133.16 59.6876C71.083 59.6876 31.3169 58.1827 15.0762 57.4154C9.69206 57.161 4.64242 54.6653 2.89937 49.5648C1.42837 45.2604 0.09375 38.8615 0.09375 29.812C0.09375 20.7693 1.42636 14.3756 2.89604 10.074Z' fill='%23171717'/%3E%3C/svg%3E");
 }
 @media (max-width: 820px) {
@@ -4847,9 +4895,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
             flex: unset;
     margin: 0 auto;
   }
-}
-.cards-scroll-block .swiper-scroll-cards .card-item .right-content .big:hover {
-  background-color: #171717;
 }
 
 .error-page main {
@@ -5429,6 +5474,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   color: #ffffff;
   padding: 7.2px 29px;
   margin-left: 10px;
+  -webkit-transition: all 0.5s ease;
+  transition: all 0.5s ease;
 }
 
 .modal-thanks {
@@ -5629,17 +5676,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   line-height: 100%;
   text-align: center;
   color: #fff;
-  margin-top: 60px;
-}
-@media (max-width: 1140px) {
-  .banner-section-home .row-full .banner-full-wrapper .text-wrap .pop-up-form-button {
-    margin-top: 50px;
-  }
-}
-@media (max-width: 768px) {
-  .banner-section-home .row-full .banner-full-wrapper .text-wrap .pop-up-form-button {
-    margin-top: 40px;
-  }
+  margin-top: 40px;
 }
 .banner-section-home .row-full .banner-full-wrapper .text-wrap .pop-up-form-button:hover {
   border-radius: 3px;
@@ -6227,7 +6264,7 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
 }
 .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap {
   width: 100%;
-  max-height: 912px;
+  height: 100%;
   opacity: 0;
   -webkit-transition: 3s all ease;
   transition: 3s all ease;
@@ -6236,17 +6273,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap {
     max-height: unset;
     height: 100%;
-  }
-}
-@media (max-width: 1410px) {
-  .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap {
-    position: absolute;
-    height: 65vh;
-  }
-}
-@media (max-width: 576px) {
-  .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap {
-    height: 690px;
   }
 }
 .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap img {
@@ -6259,21 +6285,6 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -o-object-position: top;
      object-position: top;
   height: 100%;
-}
-@media (max-width: 1410px) {
-  .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap img {
-    height: 65vh;
-  }
-}
-@media (max-width: 576px) {
-  .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap img {
-    height: 690px;
-  }
-}
-@media screen and (min-width: 1730px) {
-  .slider-with-big-images .wrapper .swiper .swiper-wrapper .swiper-slide .img-wrap img {
-    height: 100%;
-  }
 }
 .slider-with-big-images .wrapper .row1548 {
   position: relative;
@@ -6811,8 +6822,8 @@ footer .row1674 .footer-wrapper .right-content .logo-block a:hover {
   -webkit-transform: translate(-50%, -50%);
           transform: translate(-50%, -50%);
   position: absolute;
-  -webkit-transition: 2.5s all ease;
-  transition: 2.5s all ease;
+  -webkit-transition: 1.8s all ease;
+  transition: 1.8s all ease;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
