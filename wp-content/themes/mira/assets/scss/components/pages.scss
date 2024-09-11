@@ -352,6 +352,8 @@ footer {
                 font-weight: 700;
                 font-size: 14px;
                 line-height: 93%;
+                color: $dark;
+                -webkit-appearance: none !important;
                 cursor: pointer;
                 &:hover {
                   color: $blue;
@@ -1004,6 +1006,10 @@ footer {
     width: 1674px;
     max-width: 96%;
     margin: 0 auto;
+    @media screen and (min-width: 1729px) {
+      width: 100%;
+      margin: 0 34.563px;
+    }
     @include for-size($xs) {
       max-width: 89.84%;
     }
@@ -1065,7 +1071,7 @@ footer {
                 height: 2px;
               }
               @include for-size($xs){
-                height: 1px;
+                height: 1.5px;
                 top: 13px;
               }
             }
@@ -1184,6 +1190,9 @@ footer {
             @media screen and (max-width: 576px) {
               margin-bottom: 20px;
               padding: 15px;
+            }
+            &:hover {
+             border-radius: 3px;
             }
           }
           .wys {
@@ -2022,7 +2031,7 @@ footer {
 .iphone {
   .map-wrapper {
     .info-map {
-      margin-bottom: 75px;
+      max-height: calc(86vh);
     }
   }
 }
@@ -2436,14 +2445,16 @@ footer {
           flex: 1;
           width: 266px;
           color: $white;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M2.89604 10.074C4.63949 4.97099 9.69377 2.47836 15.0806 2.22873C31.3242 1.47599 71.0886 0 133.16 0C195.073 0 234.793 1.4685 251.115 2.22298C256.578 2.47555 261.685 5.03913 263.399 10.2331C264.819 14.5341 266.094 20.8837 266.094 29.818C266.094 38.7621 264.816 45.1158 263.394 49.4171C261.681 54.6021 256.584 57.1636 251.129 57.4207C234.817 58.1897 195.092 59.6876 133.16 59.6876C71.083 59.6876 31.3169 58.1827 15.0762 57.4154C9.69206 57.161 4.64242 54.6653 2.89937 49.5648C1.42837 45.2604 0.09375 38.8615 0.09375 29.812C0.09375 20.7693 1.42636 14.3756 2.89604 10.074Z' fill='%23171717'/%3E%3C/svg%3E");
+          &:before {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M2.89604 10.074C4.63949 4.97099 9.69377 2.47836 15.0806 2.22873C31.3242 1.47599 71.0886 0 133.16 0C195.073 0 234.793 1.4685 251.115 2.22298C256.578 2.47555 261.685 5.03913 263.399 10.2331C264.819 14.5341 266.094 20.8837 266.094 29.818C266.094 38.7621 264.816 45.1158 263.394 49.4171C261.681 54.6021 256.584 57.1636 251.129 57.4207C234.817 58.1897 195.092 59.6876 133.16 59.6876C71.083 59.6876 31.3169 58.1827 15.0762 57.4154C9.69206 57.161 4.64242 54.6653 2.89937 49.5648C1.42837 45.2604 0.09375 38.8615 0.09375 29.812C0.09375 20.7693 1.42636 14.3756 2.89604 10.074Z' fill='%23171717'/%3E%3C/svg%3E");
+          }
           @include for-size(820px) {
             flex: unset;
             margin: 0 auto;
           }
-          &:hover {
-            background-color: $dark;
-          }
+          //&:hover {
+          //  background-color: $dark;
+          //}
         }
       }
     }

@@ -167,6 +167,7 @@ $number_phone = get_field( 'number_phone', 'options' );
                 ?>
             </nav>
             <div class="bottom-content">
+                <div class="hide"></div>
                 <div class="wrapper-links">
                     <?php if ($additional_links) { ?>
                         <div class="additional_link">

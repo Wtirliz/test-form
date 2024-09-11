@@ -553,7 +553,7 @@
 
             $('.exterior-overview-house .image-wrapper .points_desk .item:first, .tabs .item:first, .points_mobile .item:first').click();
 
-            var intervalTime = 5000;
+            var intervalTime = 2200;
             var currentIndex = 0;
             var items = $('.exterior-overview-house .image-wrapper .points_desk .item, .tabs .item, .points_mobile .item');
             var totalItems = items.length;
@@ -650,8 +650,8 @@
                                 y: 0,
                                 ease: "none",
                                 scrollTrigger: {
-                                    trigger: ".card-item:nth-child(2)",
-                                    start: 'top bottom',
+                                    trigger: ".swiper-scroll-cards",
+                                    start: 'top center+=100',
                                     end: '+=200',
                                     scrub: true,
                                 }
@@ -664,8 +664,8 @@
                                 y: 0,
                                 ease: "none",
                                 scrollTrigger: {
-                                    trigger: ".card-item:nth-child(2)",
-                                    start: 'top bottom ',
+                                    trigger: ".swiper-scroll-cards",
+                                    start: 'top center+=100',
                                     end: '+=400',
                                     scrub: true,
                                 }
