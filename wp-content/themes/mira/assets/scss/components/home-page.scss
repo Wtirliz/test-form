@@ -1345,6 +1345,7 @@
 body.pop-up-form-active{
   overflow: hidden;
 }
+
 .pop-up-form{
   position: fixed;
   top: 0;
@@ -1392,7 +1393,7 @@ body.pop-up-form-active{
       }
       &:hover{
         &:before, &:after{
-          background: #171717;
+          background: $white;
         }
       }
       &:before, &:after{

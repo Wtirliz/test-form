@@ -46,8 +46,7 @@ $author_post = get_field('author_post');
                     <?php } ?>
                     <div class="date">
                         <?php
-                        $formatted_date = $post_date->format('M d, Y');
-                        echo $formatted_date;
+                        echo date('M d, Y');
                         ?>
                     </div>
                     <span class="read">
