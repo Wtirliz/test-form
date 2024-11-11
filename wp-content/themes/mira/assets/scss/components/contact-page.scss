@@ -183,3 +183,153 @@
     }
   }
 }
+
+.text-before-buttons {
+  color: $white;
+  margin-bottom: 7px;
+  margin-top: 30px;
+  span {
+    font-weight: 700;
+  }
+  @include for-size(576px) {
+    font-size: 14px;
+    margin-top: 20px;
+  }
+}
+.button-group {
+  margin-bottom: 20px;
+  .wpcf7-form-control.wpcf7-checkbox {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 7px;
+    row-gap: 8px;
+    .wpcf7-list-item {
+      label {
+        margin-bottom: 0;
+      }
+      input[type=checkbox] {
+        display: none;
+      }
+      .wpcf7-list-item-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 26px;
+        border-radius: 40px;
+        padding: 4px 19px;
+        border: 0.75px dashed;
+        cursor: pointer;
+        transition: all 0.4s ease;
+      }
+      &.active {
+        .wpcf7-list-item-label {
+          border-color: $white;
+          background-color: $white;
+          color: $dark;
+        }
+      }
+    }
+  }
+}
+
+.contact-form-container .form-content .wpcf7 .btn-group {
+  margin-top: 0px;
+}
+
+.pop-up-form{
+  .wrapper{
+    @include for-size($sm){
+      margin: 0 auto;
+      max-width: 409px;
+    }
+    .media-wrapper {
+      @include for-size($sm){
+        display: none;
+      }
+    }
+    .close-button-form{
+      @include for-size($sm){
+        width: 18px;
+        height: 18px;
+        top: 20px;
+        right: 20px;
+        &:before, &:after{
+          width: 18px;
+        }
+      }
+      &:hover{
+        &:before, &:after{
+          background: $white;
+        }
+      }
+    }
+    .form-content {
+      max-height: 614px;
+      min-height: 479px;
+      height: 50vw;
+      @include for-size($sm){
+        max-width: 100%;
+        border-radius: 0 35px 0 0;
+      }
+      .title-form {
+        font-size: 20px;
+        color: $white;
+        @include for-size($sm){
+          font-size: 16px;
+        }
+        @include for-size($xs) {
+          font-size: 14px;
+        }
+      }
+      .wpcf7 {
+        height: calc(100% - 40px);
+        form {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+        p {
+          color: $white;
+        }
+        label {
+          color: $white;
+        }
+        .btn-group {
+          margin-top: auto !important;
+          display: flex;
+        }
+      }
+    }
+  }
+}
+
+.form-gutenberg-block {
+  .wrapper {
+    .form-content {
+      .wpcf7 {
+        .btn-group {
+          margin-top: 20px;
+        }
+        .text-before-buttons {
+          color: $dark;
+        }
+        .button-group {
+          .wpcf7-form-control.wpcf7-checkbox {
+            .wpcf7-list-item {
+              &.active {
+                .wpcf7-list-item-label {
+                  color: #171717;
+                  border-color: $white;
+                }
+              }
+              .wpcf7-list-item-label {
+                color: #171717B2;
+                border-color: #171717B2;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

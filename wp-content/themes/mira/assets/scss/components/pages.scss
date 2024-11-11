@@ -2327,6 +2327,7 @@ footer {
 .cards-scroll-block {
   margin: 170px 0 100px;
   min-height: 600px;
+  text-align: center;
   @include for-size(820px) {
     overflow: hidden;
     min-height: 0;
@@ -2338,12 +2339,24 @@ footer {
     margin: 80px 0 100px 0;
   }
   .title-section {
-    margin-bottom: 60px;
+    margin-bottom: 10px;
     font-style: normal;
     font-weight: bold;
     font-size: 20px;
     line-height: 100%;
     text-align: center;
+    @include for-size(576px) {
+      margin-bottom: 20px;
+    }
+  }
+  .link {
+    text-align: center;
+    color: #35A8F3;
+    margin: 0 auto 60px auto;
+    display: inline-flex;
+    &::after {
+      background-image: url("data:image/svg+xml,%3Csvg width='7' height='12' viewBox='0 0 7 12' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.26212 6.26212L1.25225 11.272L0 10.0198L4.38375 5.636L0 1.25225L1.25225 0L6.26212 5.00988C6.42815 5.17595 6.52142 5.40117 6.52142 5.636C6.52142 5.87083 6.42815 6.09605 6.26212 6.26212Z' fill='%2335A8F3'/%3E%3C/svg%3E%0A");
+    }
     @include for-size(576px) {
       margin-bottom: 40px;
     }
@@ -2352,37 +2365,65 @@ footer {
   .swiper-scroll-cards {
     overflow: visible;
     padding-bottom: 40px;
-    position: relative;
-    .swiper-wrapper {
-      flex-direction: column;
-      row-gap: 20px;
-      @include for-size(820px) {
-        flex-direction: unset;
-      }
-    }
+    text-align: left;
     .card-item {
-      transition: all 1s ease;
       border-radius: 0px 40px 0px 0px;
-      padding: 60px;
+      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       z-index: 10;
-      -webkit-filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
-      filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
-      @include for-size(820px) {
-        filter: unset;
-        position: static;
-        height: auto;
+      height: 364px;
+      position: relative;
+      color: $white;
+      overflow: hidden;
+      &:hover {
+        color: $dark;
+        @include for-size(1024px) {
+          color: $white;
+        }
+        .bg-image {
+          opacity: 0;
+          @include for-size(1024px) {
+            opacity: 1;
+          }
+        }
+        .left-content {
+          .text-content {
+            h3 {
+              transform: translateY(0%);
+            }
+            .description {
+              opacity: 1;
+            }
+          }
+        }
+      }
+      .bg-image {
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        transition: all 0.5s ease;
+        @include for-size(1024px) {
+          opacity: 1;
+        }
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
       }
       &:nth-child(1) {
-        background-color: #A4A82A;
-      }
-      &:nth-child(2) {
         background-color: #FFE4F2;
       }
-      &:nth-child(3) {
+      &:nth-child(2) {
         background-color: #C14F2B;
+      }
+      &:nth-child(3) {
+        background-color: #EFE464;
       }
 
       &:not(:first-of-type) {
@@ -2391,70 +2432,46 @@ footer {
           margin-top: 0;
         }
       }
-      &.active {
-        margin-top: 0;
-      }
 
-      @include for-size(820px) {
-        flex-direction: column;
-        align-items: start;
-        padding: 20px 20px 24px 20px;
-      }
       .left-content {
         display: flex;
-        align-items: center;
-        @include for-size(820px) {
-          flex-direction: column;
-          align-items: start;
-          margin-bottom: 80px;
-        }
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: start;
         .num {
-          margin-right: 113px;
-          font-size: 70px;
+          font-size: 60px;
           line-height: 1;
-          @include for-size(1024px) {
-            margin-right: 50px;
-          }
-          @include for-size(820px) {
-            margin-bottom: 10px;
-            font-size: 64px;
-          }
+          margin-bottom: 10px;
+          font-weight: 400;
+          transition: all 0.5s ease;
         }
         .text-content {
           h3 {
+            transform: translateY(63%);
+            transition: all 0.4s ease;
             margin-bottom: 10px;
             font-size: 40px;
             line-height: 1;
+            will-change: transform;
+            @include for-size(1024px) {
+              transform: translateY(0%);
+            }
             @include for-size(576px) {
-              font-size: 30px;
+              font-size: 32px;
             }
           }
           .description {
+            opacity: 0;
+            transition: all 0.6s ease;
+            @include for-size(1024px) {
+              opacity: 1;
+            }
             @include for-size(576px) {
               font-size: 14px;
             }
           }
-        }
-      }
-      .right-content {
-        @include for-size(820px) {
-          width: 100%;
-        }
-        display: flex;
-        .big {
-          flex: 1;
-          width: 266px;
-          color: $white;
-          &:before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='267' height='60' viewBox='0 0 267 60' fill='none'%3E%3Cpath d='M2.89604 10.074C4.63949 4.97099 9.69377 2.47836 15.0806 2.22873C31.3242 1.47599 71.0886 0 133.16 0C195.073 0 234.793 1.4685 251.115 2.22298C256.578 2.47555 261.685 5.03913 263.399 10.2331C264.819 14.5341 266.094 20.8837 266.094 29.818C266.094 38.7621 264.816 45.1158 263.394 49.4171C261.681 54.6021 256.584 57.1636 251.129 57.4207C234.817 58.1897 195.092 59.6876 133.16 59.6876C71.083 59.6876 31.3169 58.1827 15.0762 57.4154C9.69206 57.161 4.64242 54.6653 2.89937 49.5648C1.42837 45.2604 0.09375 38.8615 0.09375 29.812C0.09375 20.7693 1.42636 14.3756 2.89604 10.074Z' fill='%23171717'/%3E%3C/svg%3E");
-          }
-          @include for-size(820px) {
-            flex: unset;
-            margin: 0 auto;
-          }
-          //&:hover {
-          //  background-color: $dark;
-          //}
         }
       }
     }

@@ -7,6 +7,7 @@
 
 $title = get_field('title');
 $cards = get_field('cards');
+$link = get_field('link');
 ?>
 <div class="cards-scroll-block" id="card_scroll">
     <div class="row1286">
@@ -14,6 +15,13 @@ $cards = get_field('cards');
             <h2 class="title-section title-h1">
                 <?php echo $title ?>
             </h2>
+        <?php } ?>
+        <?php if( $link ) {
+            $link_url = $link['url'];
+            $link_title = $link['title'];
+            $link_target = $link['target'] ? $link['target'] : '_self';
+            ?>
+            <a class="link" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>"><?php echo esc_html( $link_title ); ?></a>
         <?php } ?>
         <?php if ($cards) { ?>
             <div class="swiper swiper-scroll-cards">
@@ -23,9 +31,12 @@ $cards = get_field('cards');
                         $a++;
                         $title_card = $card['title_card'];
                         $card_description = $card['card_description'];
-                        $button = $card['button']; ?>
-                        <?php if ($title_card || $card_description || $button) { ?>
+                        $bg = $card['bg_image']; ?>
+                        <?php if ($title_card || $card_description || $bg) { ?>
                             <div class="card-item swiper-slide">
+                                <div class="bg-image">
+                                    <img src="<?php echo $bg;?>" alt="">
+                                </div>
                                 <div class="left-content">
                                     <div class="num large-number">
                                         <?php echo $a; ?>
@@ -42,18 +53,6 @@ $cards = get_field('cards');
                                             </div>
                                         <?php } ?>
                                     </div>
-                                </div>
-                                <div class="right-content">
-                                    <?php if( $button ) {
-                                        $link_url = $button['url'];
-                                        $link_title = $button['title'];
-                                        $link_target = $button['target'] ? $button['target'] : '_self';
-                                        ?>
-                                        <a class="btn-global big" href="<?php echo esc_url( $link_url ); ?>"
-                                           target="<?php echo esc_attr( $link_target ); ?>">
-                                            <?php echo esc_html( $link_title ); ?>
-                                        </a>
-                                    <?php } ?>
                                 </div>
                             </div>
                         <?php } ?>

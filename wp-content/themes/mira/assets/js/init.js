@@ -641,37 +641,37 @@
                         });
                     }
 
-                    if ($(window).width() >= 821) {
-                        gsap.registerPlugin(ScrollTrigger);
-
-                        gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
-                            { y: -170 },
-                            {
-                                y: 0,
-                                ease: "none",
-                                scrollTrigger: {
-                                    trigger: ".swiper-scroll-cards",
-                                    start: 'top center+=100',
-                                    end: '+=200',
-                                    scrub: true,
-                                }
-                            }
-                        );
-
-                        gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
-                            { y: -340 },
-                            {
-                                y: 0,
-                                ease: "none",
-                                scrollTrigger: {
-                                    trigger: ".swiper-scroll-cards",
-                                    start: 'top center+=100',
-                                    end: '+=400',
-                                    scrub: true,
-                                }
-                            }
-                        );
-                    }
+                    // if ($(window).width() >= 821) {
+                    //     gsap.registerPlugin(ScrollTrigger);
+                    //
+                    //     gsap.fromTo(".cards-scroll-block .card-item:nth-child(2)",
+                    //         { y: -170 },
+                    //         {
+                    //             y: 0,
+                    //             ease: "none",
+                    //             scrollTrigger: {
+                    //                 trigger: ".swiper-scroll-cards",
+                    //                 start: 'top center+=100',
+                    //                 end: '+=200',
+                    //                 scrub: true,
+                    //             }
+                    //         }
+                    //     );
+                    //
+                    //     gsap.fromTo(".cards-scroll-block .card-item:nth-child(3)",
+                    //         { y: -340 },
+                    //         {
+                    //             y: 0,
+                    //             ease: "none",
+                    //             scrollTrigger: {
+                    //                 trigger: ".swiper-scroll-cards",
+                    //                 start: 'top center+=100',
+                    //                 end: '+=400',
+                    //                 scrub: true,
+                    //             }
+                    //         }
+                    //     );
+                    // }
                 });
             }
 
@@ -800,7 +800,61 @@
         //
         // scrollImage();
 
+        //CHECKBOX
+        function checkbox() {
+            $.each($('.button-group .wpcf7-list-item'), function(index, val) {
+                if($(this).find('input').prop('checked')==true){
+                    $(this).addClass('active');
+                }
+            });
+            $(document).on('click', '.button-group .wpcf7-list-item', function(event) {
+                if($(this).hasClass('active')){
+                    $(this).find('input').prop('checked',false);
+                }else{
+                    $(this).find('input').prop('checked',true);
+                }
+                $(this).toggleClass('active');
 
+                return false;
+            });
+        }
+        checkbox();
+        document.addEventListener( 'wpcf7mailsent', function( event ) {
+            $('.wpcf7-response-output').show();
+            $.each($('.button-group .wpcf7-list-item'), function(index, val) {
+                if($(this).find('input').prop('checked')==true){
+                    $(this).removeClass('active');
+                }
+            });
+        }, false );
+        //CHECKBOX
+
+        //POP UP FORM
+        function openPopUp() {
+            if (!sessionStorage.getItem('popupClosed')) {
+                setTimeout(function() {
+                    $('.pop-up-form').addClass('active');
+                }, 20000);
+            }
+
+            $('.close-button-form').click(function() {
+                $('.pop-up-form').removeClass('active');
+                sessionStorage.setItem('popupClosed', 'true');
+            });
+
+
+            document.addEventListener('wpcf7mailsent', function(event) {
+                setTimeout(function() {
+                    $('.pop-up-form').removeClass('active');
+                    localStorage.setItem('popupClosed', 'true');
+                    sessionStorage.setItem('popupClosed', 'true');
+                }, 5000);
+                setTimeout(function() {
+                    localStorage.removeItem('popupClosed');
+                }, 86400000)
+            }, false);
+        }
+        openPopUp();
     });
 }(jQuery));
 

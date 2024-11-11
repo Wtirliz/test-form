@@ -28,24 +28,29 @@
 
         //swiper cards scroll
         if ($(window).width() <= 820) {
-            const swiperCardsScroll = new Swiper('.swiper-scroll-cards', {
-                speed: 800,
-                pagination: {
-                    el: ".cards-scroll-block .swiper-pagination",
-                    clickable: true
-                },
-                breakpoints: {
-                    240: {
-                        slidesPerView: 1.15,
-                        spaceBetween: 15,
-                    },
-                    675: {
-                        slidesPerView: 2,
-                        spaceBetween: 20,
-                    },
-                },
-            });
+
         }
+        const swiperCardsScroll = new Swiper('.swiper-scroll-cards', {
+            speed: 800,
+            pagination: {
+                el: ".cards-scroll-block .swiper-pagination",
+                clickable: true
+            },
+            breakpoints: {
+                240: {
+                    slidesPerView: 1.06,
+                    spaceBetween: 15,
+                },
+                675: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                992: {
+                    slidesPerView: 3,
+                    spaceBetween: 20,
+                },
+            },
+        });
         //end swiper cards-plan
 
         //swiper reviews
@@ -155,9 +160,9 @@
                     let newTabContent = tabContents.eq(activeIndex);
                     let newHeight = newTabContent.outerHeight();
 
-                    tabContents.parent().animate({ height: newHeight }, 1000, function () {
-                        tabContents.filter(':visible').fadeOut(300, function() {
-                            newTabContent.fadeIn(300);
+                    tabContents.parent().animate({ height: newHeight }, 100, function () {
+                        tabContents.filter(':visible').fadeOut(800, function() {
+                            newTabContent.fadeIn(800);
                         });
                     });
                 });
