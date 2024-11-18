@@ -12,6 +12,7 @@
     $formTitle = get_field('form_title_footer', 'options');
     $formSubTitle = get_field('form_subtitle_footer', 'options');
     $formShort = get_field('form_short', 'options');
+    $pop_up_show = get_field('pop_up_show', 'options');
     ?>
     <div class="row1674">
         <div class="footer-wrapper">
@@ -231,9 +232,36 @@ $number_phone = get_field( 'number_phone', 'options' );
         </div>
     </div>
 </div>
-
 <?php get_template_part('/template-parts/pop-up-form');?>
+<?php if ($pop_up_show) { ?>
+<script>
+    function openPopUp() {
+        if (!sessionStorage.getItem('popupClosed')) {
+            setTimeout(function() {
+                $('.pop-up-form').addClass('active');
+            }, 20000);
+        }
 
+        $('.close-button-form').click(function() {
+            $('.pop-up-form').removeClass('active');
+            sessionStorage.setItem('popupClosed', 'true');
+        });
+
+
+        document.addEventListener('wpcf7mailsent', function(event) {
+            setTimeout(function() {
+                $('.pop-up-form').removeClass('active');
+                localStorage.setItem('popupClosed', 'true');
+                sessionStorage.setItem('popupClosed', 'true');
+            }, 5000);
+            setTimeout(function() {
+                localStorage.removeItem('popupClosed');
+            }, 86400000)
+        }, false);
+    }
+    openPopUp();
+</script>
+<?php } ?>
 <?php wp_footer(); ?>
 </body>
 </html>
