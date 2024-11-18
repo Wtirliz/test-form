@@ -830,31 +830,7 @@
         //CHECKBOX
 
         //POP UP FORM
-        function openPopUp() {
-            if (!sessionStorage.getItem('popupClosed')) {
-                setTimeout(function() {
-                    $('.pop-up-form').addClass('active');
-                }, 20000);
-            }
 
-            $('.close-button-form').click(function() {
-                $('.pop-up-form').removeClass('active');
-                sessionStorage.setItem('popupClosed', 'true');
-            });
-
-
-            document.addEventListener('wpcf7mailsent', function(event) {
-                setTimeout(function() {
-                    $('.pop-up-form').removeClass('active');
-                    localStorage.setItem('popupClosed', 'true');
-                    sessionStorage.setItem('popupClosed', 'true');
-                }, 5000);
-                setTimeout(function() {
-                    localStorage.removeItem('popupClosed');
-                }, 86400000)
-            }, false);
-        }
-        openPopUp();
     });
 }(jQuery));
 
