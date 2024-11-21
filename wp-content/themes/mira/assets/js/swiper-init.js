@@ -161,8 +161,8 @@
                     let newHeight = newTabContent.outerHeight();
 
                     tabContents.parent().animate({ height: newHeight }, 100, function () {
-                        tabContents.filter(':visible').fadeOut(800, function() {
-                            newTabContent.fadeIn(800);
+                        tabContents.filter(':visible').fadeOut(0, function() {
+                            newTabContent.fadeIn(300);
                         });
                     });
                 });
