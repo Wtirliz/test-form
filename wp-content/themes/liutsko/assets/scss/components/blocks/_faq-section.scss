@@ -1,0 +1,228 @@
+.faq-section {
+  padding: 160px 0 120px;
+  background: #f6f6f6;
+  margin-top: -40px;
+  border-radius: 0 0 40px 40px;
+  @include for-size(992px) {
+    border-radius: 0 0 30px 30px;
+  }
+  @include for-size(576px) {
+    padding: 100px 0 80px;
+    margin-top: -20px;
+    border-radius: 0 0 20px 20px;
+  }
+  &.page {
+    margin-top: 0;
+    @include for-size(576px) {
+      padding: 40px 0 80px;
+    }
+  }
+
+  .background {
+    .title-block {
+      text-align: center;
+      margin-bottom: 32px;
+      .breadcrumb-section {
+        max-width: 868px;
+        margin: 0 auto 20px;
+        text-align: left;
+        .row889 {
+          width: 100%;
+          max-width: 100%;
+          span {
+            color: rgba(21, 21, 66, 0.7);
+            &.breadcrumb_last {
+              color:  #151542;
+            }
+          }
+          a {
+            color: rgba(21, 21, 66, 0.7);
+          }
+        }
+      }
+
+      h2, h1 {
+        color: #151542;
+        padding-bottom: 16px;
+      }
+
+      .text {
+        font-family: $font1;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 135%;
+        text-align: center;
+        color: #151542;
+        @include for-size(576px){
+          font-size: 16px;
+        }
+      }
+    }
+
+    .tab-list {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 16px;
+      column-gap: 24px;
+      position: relative;
+      width: 100%;
+      max-width: 868px;
+      overflow-x: auto;
+      &::-webkit-scrollbar {
+        height: 5px;
+      }
+      &::-webkit-scrollbar-track {
+        background-color: transparent;
+        border-left: none; }
+
+      &::-webkit-scrollbar-thumb {
+        background-color: rgba(21, 21, 66, 0.2);
+      }
+      border-bottom: 1px solid rgba(21, 21, 66, 0.2);
+      border-top: 1px solid rgba(21, 21, 66, 0.2);
+
+      .tab-item {
+        width: calc((100% - 72px) / 4);
+        min-width: 150px;
+        cursor: pointer;
+        padding: 24px 0;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 120%;
+        text-align: center;
+        color: rgba(21, 21, 66, 0.7);
+        overflow: hidden;
+        position: relative;
+        @include for-size($md){
+          font-size: 18px;
+        }
+        @include for-size($sm){
+          font-size: 16px;
+        }
+        @include for-size(576px) {
+          padding: 12px 0;
+        }
+
+        &:before {
+          content: '';
+          position: absolute;
+          bottom: 1px;
+          left: 0;
+          background: $green;
+          width: 0;
+          height: 4px;
+          transition: 0.3s all ease;
+        }
+
+        &.active {
+          color: #151542;
+
+          &:before {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .tabs {
+      .tab-content {
+        display: none;
+        will-change: transform;
+
+        &.active {
+          display: block;
+        }
+
+        .accordion {
+          cursor: pointer;
+          border: 1px solid rgba(21, 21, 66, 0.1);
+          border-radius: 10px;
+          padding: 20px 20px 20px 24px;
+          box-shadow: 0 0px 2px 0 rgba(25, 33, 61, 0.1);
+          background: #fff;
+          transition: 0.3s all ease;
+          margin-bottom: 16px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+
+          &.open {
+            background: rgba(21, 21, 66, 0.2);
+
+            .accordion-title {
+              .group-el {
+              }
+
+              .sign {
+                &:after {
+                  transform: rotate(45deg);
+                }
+
+                &:before {
+                  transform: rotate(135deg);
+                }
+              }
+            }
+          }
+
+          .accordion-title {
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .title {
+              font-weight: 600;
+              font-size: 20px;
+              line-height: 135%;
+              color: #151542;
+            }
+
+            .sign {
+              width: 32px;
+              height: 14px;
+              margin-left: 62px;
+              position: relative;
+              @include for-size(576px) {
+                margin-left: 10px;
+              }
+
+              &:before, &:after {
+                content: '';
+                width: 22px;
+                height: 1.5px;
+                background: $background;
+                display: block;
+                position: absolute;
+                top: 6px;
+                transition: all 0.4s ease;
+                will-change: transform;
+              }
+
+              &:before {
+                transform: rotate(90deg);
+              }
+            }
+          }
+
+          .accordion-content {
+            display: none;
+            padding-top: 16px;
+
+            .text-content_acc {
+              p {
+                font-family: $font1;
+                font-weight: 400;
+                font-size: 20px;
+                line-height: 135%;
+                color: $background;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+}

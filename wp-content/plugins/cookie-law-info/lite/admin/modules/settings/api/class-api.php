@@ -224,10 +224,10 @@ class Api extends Rest_Controller {
 			array(
 				'slug'        => 'ccpa',
 				'title'       => __( 'CCPA (California Consumer Privacy Act)', 'cookie-law-info' ),
-				'description' => __( 'Choose CCPA if most of your targeted audience are from California or US. This will create a customizable banner with a “Do Not Sell My Personal Information” link that allows your visitors to refuse the use of cookies.', 'cookie-law-info' ),
+				'description' => __( 'Choose CCPA if most of your targeted audience are from California or US. This will create a customizable banner with a "Do Not Sell My Personal Information" link that allows your visitors to refuse the use of cookies.', 'cookie-law-info' ),
 				'tooltip'     => __(
 					'Choose CCPA if most of your targeted audience are from California or US.
-					It creates a customizable banner with a “Do Not Sell My Personal Information” link that allows your visitors to refuse the use of cookies.',
+					It creates a customizable banner with a "Do Not Sell My Personal Information" link that allows your visitors to refuse the use of cookies.',
 					'cookie-law-info'
 				),
 			),
@@ -380,6 +380,12 @@ class Api extends Rest_Controller {
 	 * @return stdClass
 	 */
 	public function prepare_item_for_database( $request ) {
+		$clear = $request->get_param('clear');
+		if ( is_null( $clear ) ) {
+			$clear = true;
+		} else {
+			$clear = filter_var( $clear, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE );
+		}
 		$object     = new Settings();
 		$data       = $object->get();
 		$schema     = $this->get_item_schema();
@@ -398,7 +404,7 @@ class Api extends Rest_Controller {
 				$data[ $key ] = $value;
 			}
 		}
-		$object->update( $data );
+		$object->update( $data, $clear );
 		return $object->get();
 	}
 

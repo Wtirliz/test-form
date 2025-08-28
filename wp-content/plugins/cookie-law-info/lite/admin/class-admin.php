@@ -118,7 +118,7 @@ class Admin {
 	 *
 	 * @return void
 	 */
-	public function add_review_notice() {
+	public function add_review_notice() {		
 		$expiry    = 30 * DAY_IN_SECONDS;
 		$settings  = new \CookieYes\Lite\Admin\Modules\Settings\Includes\Settings();
 		$installed = $settings->get_installed_date();
@@ -133,6 +133,7 @@ class Admin {
 			)
 		);
 	}
+
 	/**
 	 * Get the default modules array
 	 *
@@ -154,6 +155,8 @@ class Admin {
 			'review_feedback',
 			'upgrade',
 			'pageviews',
+			'dashboard_widget',
+			'connect_banner',
 		);
 		return $modules;
 	}
@@ -165,6 +168,7 @@ class Admin {
 	 */
 	public function get_active_modules() {
 	}
+
 	/**
 	 * Load all the modules
 	 *
@@ -228,6 +232,7 @@ class Admin {
 			}
 		}
 	}
+
 	/**
 	 * Register the JavaScript for the admin area.
 	 *
@@ -272,7 +277,7 @@ class Admin {
 						'loginUrl'   => CKY_APP_URL . '/login',
 						'signUpUrl'  => CKY_APP_URL . '/signup',
 						'pricingUrl' => CKY_APP_URL . '/plans-list',
-						'checkoutUrl'=> CKY_APP_URL . '/checkout',
+						'checkoutUrl'=> CKY_APP_URL . '/trial',
 					),
 					'path'         => array(
 						'base'  => plugin_dir_path( __FILE__ ),
@@ -386,6 +391,7 @@ class Admin {
 		);
 		return $data;
 	}
+
 	/**
 	 * Register main menu and sub menus
 	 *
@@ -449,6 +455,7 @@ class Admin {
 		}
 		return $menus;
 	}
+
 	/**
 	 * Main menu template
 	 *
@@ -559,6 +566,7 @@ class Admin {
 			delete_option( 'cky_first_time_activated_plugin' );
 		}
 	}
+
 	/**
 	 * Redirect the plugin to dashboard.
 	 *

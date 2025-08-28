@@ -98,4 +98,34 @@ class Log_Levels {
 
 		return $str_translated;
 	}
+
+	/**
+	 * Get all valid log levels.
+	 *
+	 * @since 5.13.1
+	 * @return array Array of valid log levels.
+	 */
+	public static function get_valid_log_levels() {
+		return array(
+			self::EMERGENCY,
+			self::ALERT,
+			self::CRITICAL,
+			self::ERROR,
+			self::WARNING,
+			self::NOTICE,
+			self::INFO,
+			self::DEBUG,
+		);
+	}
+
+	/**
+	 * Check if a string is a valid log level.
+	 *
+	 * @since 4.0.0
+	 * @param string $level Level to check.
+	 * @return bool True if valid log level, false otherwise.
+	 */
+	public static function is_valid_level( $level ) {
+		return in_array( strtolower( $level ), self::get_valid_log_levels(), true );
+	}
 }

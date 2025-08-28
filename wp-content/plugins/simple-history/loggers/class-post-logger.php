@@ -4,7 +4,6 @@ namespace Simple_History\Loggers;
 
 use Simple_History\Helpers;
 
-
 /**
  * Logs changes to posts and pages, including custom post types.
  */
@@ -89,7 +88,7 @@ class Post_Logger extends Logger {
 	}
 
 	/**
-	 * Add hooks to catch updates via REST API, i.e. the new Gutenberg editor.
+	 * Add hooks to catch updates via REST API, i.e. from the Gutenberg editor.
 	 */
 	public function add_rest_hooks() {
 		/**
@@ -112,7 +111,38 @@ class Post_Logger extends Logger {
 
 			// Rest insert happens after the post has been updated: "Fires after a single post is completely created or updated via the REST API.".
 			add_filter( "rest_after_insert_{$post_type->name}", array( $this, 'on_rest_after_insert' ), 10, 3 );
+
+			// Rest delete is fired "immediately after a single post is deleted or trashed via the REST API".
+			add_filter( "rest_delete_{$post_type->name}", array( $this, 'on_rest_delete' ), 10, 3 );
+
 		}
+	}
+
+	/**
+	 * Fired after a single post is deleted or trashed via the REST API.
+	 *
+	 * @param \WP_Post          $post     The deleted or trashed post.
+	 * @param \WP_REST_Response $response The response data.
+	 * @param \WP_REST_Request  $request  The request sent to the API.
+
+	 */
+	public function on_rest_delete( $post, $response, $request ) {
+		if ( ! $post instanceof \WP_Post ) {
+			return;
+		}
+
+		if ( ! $this->ok_to_log_post_posttype( $post ) ) {
+			return;
+		}
+
+		$this->info_message(
+			'post_trashed',
+			[
+				'post_id' => $post->ID,
+				'post_type' => $post->post_type,
+				'post_title' => $post->post_title,
+			]
+		);
 	}
 
 	/**
@@ -468,6 +498,8 @@ class Post_Logger extends Logger {
 			'jp_img_sitemap',
 			'jp_sitemap_master',
 			'attachment',
+			// SecuPress logs.
+			'secupress_log_action',
 		);
 
 		/**
@@ -815,6 +847,17 @@ class Post_Logger extends Logger {
 			'_encloseme',
 		);
 
+		/**
+		 * Filters the array with custom field keys to ignore.
+		 *
+		 * @param  array $arr_meta_keys_to_ignore Array with custom field keys to ignore.
+		 * @param  array $context                 Array with context.
+		 * @return array                          Filtered array with custom field keys to ignore.
+		 *
+		 * @since 5.8.2
+		 */
+		$arr_meta_keys_to_ignore = apply_filters( 'simple_history/post_logger/meta_keys_to_ignore', $arr_meta_keys_to_ignore, $context );
+
 		$meta_changes = array(
 			'added' => array(),
 			'removed' => array(),
@@ -1060,7 +1103,9 @@ class Post_Logger extends Logger {
 			$context['post_type'] = strtolower( $post_type_obj->labels->singular_name );
 		}
 
-		$context['edit_link'] = get_edit_post_link( $post_id );
+		// Only try to get edit link if post is available. This _may_ fix some issues with edit links in
+		// for example old versions of WPML.
+		$context['edit_link'] = $post_is_available ? get_edit_post_link( $post_id ) : null;
 
 		// If post is not available any longer then we can't link to it, so keep plain message then.
 		// Also keep plain format if user is not allowed to edit post (edit link is empty).
@@ -1393,6 +1438,14 @@ class Post_Logger extends Logger {
 	 * @return string
 	 */
 	protected function label_for( $key, $label, $context ) {
+		/**
+		 * Filters the label for a key.
+		 *
+		 * @param string $label Label.
+		 * @param string $key Key.
+		 * @param array  $context Context.
+		 * @return string
+		 */
 		return apply_filters( 'simple_history/post_logger/label_for_key', $label, $key, $context );
 	}
 
@@ -1478,6 +1531,12 @@ class Post_Logger extends Logger {
 	 * @return array
 	 */
 	protected function add_keys_to_diff( $arr_keys_to_diff ) {
+		/**
+		 * Filters the keys to diff.
+		 *
+		 * @param array $arr_keys_to_diff Array with keys to diff.
+		 * @return array
+		 */
 		return apply_filters( 'simple_history/post_logger/keys_to_diff', $arr_keys_to_diff );
 	}
 

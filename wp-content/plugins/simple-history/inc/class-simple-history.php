@@ -13,11 +13,16 @@ use Simple_History\Services\Service;
 use Simple_History\Event_Details\Event_Details_Simple_Container;
 use Simple_History\Event_Details\Event_Details_Container_Interface;
 use Simple_History\Event_Details\Event_Details_Group;
+use Simple_History\Services\Setup_Settings_Page;
+use Simple_History\Services\Email_Report_Service;
 
 /**
  * Main class for Simple History.
  *
  * This is used to init the plugin.
+ *
+ * @method bool registerSettingsTab(array $arr_tab_settings) Register a new tab in the settings.
+ * @method string get_avatar(...$args) Get avatar image. Moved to Helpers class.
  */
 class Simple_History {
 	public const NAME = 'Simple History';
@@ -35,6 +40,9 @@ class Simple_History {
 
 	/** @var Array with external dropins to load. */
 	private array $external_dropins = [];
+
+	/** @var Array with external services to load. */
+	private array $external_services = [];
 
 	/** @var array Array with all instantiated loggers. */
 	private array $instantiated_loggers = [];
@@ -60,7 +68,23 @@ class Simple_History {
 	/** @var string $plugin_basename */
 	public $plugin_basename = SIMPLE_HISTORY_BASENAME;
 
-	/** Slug for the settings menu */
+	/** Slug for the admin menu main page. */
+	public const MENU_PAGE_SLUG = 'simple_history_admin_menu_page';
+
+	/** Slug for the view events subpage_default page */
+	public const VIEW_EVENTS_PAGE_SLUG = 'simple_history_view_events_page';
+
+	/**
+	 * Settings page menu slug used in WordPress admin.
+	 *
+	 * This constant defines the unique identifier (slug) used for the Simple History
+	 * settings page in the WordPress admin menu.
+	 *
+	 * @var string
+	 */
+	public const SETTINGS_MENU_PAGE_SLUG = 'simple_history_settings_page';
+
+	/** Slug for the settings menu. Is this the slug for options groups? */
 	public const SETTINGS_MENU_SLUG = 'simple_history_settings_menu_slug';
 
 	/** Slug for the settings menu */
@@ -116,33 +140,84 @@ class Simple_History {
 	 * @return array<string> Array with classnames.
 	 */
 	private function get_services() {
-		return [
-			Services\Setup_Database::class,
-			Services\Scripts_And_Templates::class,
-			Services\Admin_Pages::class,
-			Services\Setup_Settings_Page::class,
-			Services\Loggers_Loader::class,
-			Services\Dropins_Loader::class,
-			Services\Setup_Log_Filters::class,
-			Services\Setup_Pause_Resume_Actions::class,
-			Services\Setup_Purge_DB_Cron::class,
-			Services\API::class,
-			Services\Dashboard_Widget::class,
-			Services\Network_Menu_Items::class,
-			Services\Plugin_List_Link::class,
-			Services\AddOns_Licences::class,
-			Services\Licences_Settings_Page::class,
-			Services\Plugin_List_Info::class,
-		];
+		$services = [];
+		$services_dir = SIMPLE_HISTORY_PATH . 'inc/services';
+		$service_files = glob( $services_dir . '/*.php' );
+
+		foreach ( $service_files as $file ) {
+			// Skip service main class that other classes depend on.
+			if ( basename( $file ) === 'class-service.php' ) {
+				continue;
+			}
+
+			// Skip non-class files.
+			if ( strpos( basename( $file ), 'class-' ) !== 0 ) {
+				continue;
+			}
+
+			// Convert filename to class name.
+			// e.g. class-admin-pages.php -> Admin_Pages.
+			$class_name = str_replace( 'class-', '', basename( $file, '.php' ) );
+			$class_name = str_replace( '-', '_', $class_name );
+			$class_name = ucwords( $class_name, '_' );
+
+			// Add full namespace.
+			$class_name = "Simple_History\\Services\\{$class_name}";
+
+			$services[] = $class_name;
+		}
+
+		/**
+		 * Filter the array with class names of core services.
+		 *
+		 * @since 4.0
+		 *
+		 * @param array $services Array with class names.
+		 */
+		$services = apply_filters( 'simple_history/core_services', $services );
+
+		return $services;
 	}
 
 	/**
 	 * Load services that are required for Simple History to work.
 	 */
 	private function load_services() {
-		foreach ( $this->get_services() as $service_classname ) {
+		$services_to_load = $this->get_services();
+
+		/**
+		 * Fires after the list of services to load are populated.
+		 * Can be used to register custom services.
+		 *
+		 * @since 4.0
+		 *
+		 * @param Simple_History $instance Simple History instance.
+		 */
+		do_action( 'simple_history/add_custom_service', $this );
+
+		$services_to_load = array_merge( $services_to_load, $this->get_external_services() );
+
+		/**
+		 * Filter the array with service classnames to instantiate.
+		 *
+		 * @since 4.0
+		 *
+		 * @param array $services_to_load Array with service class names.
+		 */
+		$services_to_load = apply_filters( 'simple_history/services_to_load', $services_to_load );
+
+		foreach ( $services_to_load as $service_classname ) {
 			$this->load_service( $service_classname );
 		}
+
+		/**
+		 * Fires after all services are loaded.
+		 *
+		 * @since 4.0
+		 *
+		 * @param Simple_History $instance Simple History instance.
+		 */
+		do_action( 'simple_history/services/loaded', $this );
 	}
 
 	/**
@@ -152,6 +227,33 @@ class Simple_History {
 	 */
 	private function load_service( $service_classname ) {
 		if ( ! class_exists( $service_classname ) ) {
+			_doing_it_wrong(
+				__METHOD__,
+				sprintf(
+					esc_html(
+						// translators: 1: service class name.
+						__( 'A service was not found. Classname was "%1$s".', 'simple-history' )
+					),
+					esc_html( $service_classname ),
+				),
+				'4.0'
+			);
+			return;
+		}
+
+		// Verify that service extends base Service class.
+		if ( ! is_subclass_of( $service_classname, Service::class ) ) {
+			_doing_it_wrong(
+				__METHOD__,
+				sprintf(
+					esc_html(
+						// translators: 1: service class name.
+						__( 'A service must extend the Service base class. Classname was "%1$s".', 'simple-history' )
+					),
+					esc_html( $service_classname ),
+				),
+				'4.0'
+			);
 			return;
 		}
 
@@ -333,7 +435,7 @@ class Simple_History {
 	/**
 	 * Get an instantiated service by its class name.
 	 *
-	 * @param string $service_classname Class name of service to get.
+	 * @param string $service_classname Full class name of service to get. Example: AddOns_Licences::class.
 	 * @return Service|null Found service or null if no service found.
 	 */
 	public function get_service( $service_classname ) {
@@ -391,6 +493,7 @@ class Simple_History {
 			Loggers\Categories_Logger::class,
 			Loggers\Comments_Logger::class,
 			Loggers\Core_Updates_Logger::class,
+			Loggers\Core_Files_Integrity_Logger::class,
 			Loggers\Export_Logger::class,
 			Loggers\Simple_Logger::class,
 			Loggers\Media_Logger::class,
@@ -401,6 +504,7 @@ class Simple_History {
 			Loggers\Theme_Logger::class,
 			Loggers\User_Logger::class,
 			Loggers\Simple_History_Logger::class,
+			Loggers\Custom_Entry_Logger::class,
 		);
 
 		/**
@@ -421,25 +525,33 @@ class Simple_History {
 	 * @return array
 	 */
 	public function get_core_dropins() {
-		$dropins = array(
-			Dropins\Detective_Mode_Dropin::class,
-			Dropins\Donate_Dropin::class,
-			Dropins\Export_Dropin::class,
-			Dropins\Filter_Dropin::class,
-			Dropins\IP_Info_Dropin::class,
-			Dropins\New_Rows_Notifier_Dropin::class,
-			Dropins\Plugin_Patches_Dropin::class,
-			Dropins\RSS_Dropin::class,
-			Dropins\Settings_Debug_Tab_Dropin::class,
-			Dropins\Sidebar_Stats_Dropin::class,
-			Dropins\Sidebar_Dropin::class,
-			Dropins\Sidebar_Settings_Dropin::class,
-			Dropins\WP_CLI_Dropin::class,
-			Dropins\Event_Details_Dev_Dropin::class,
-			Dropins\Quick_Stats::class,
-			Dropins\Sidebar_Add_Ons_Dropin::class,
-			Dropins\Action_Links_Dropin::class,
-		);
+		$dropins = [];
+		$dropins_dir = SIMPLE_HISTORY_PATH . 'dropins';
+		$dropin_files = glob( $dropins_dir . '/*.php' );
+
+		foreach ( $dropin_files as $file ) {
+			// Skip dropin main class that other classes depend on.
+			if ( basename( $file ) === 'class-dropin.php' ) {
+				continue;
+			}
+
+			// Skip non-class files.
+			if ( strpos( basename( $file ), 'class-' ) !== 0 ) {
+				continue;
+			}
+
+			// Convert filename to class name.
+			// e.g. class-quick-stats.php -> Quick_Stats.
+			$class_name = str_replace( 'class-', '', basename( $file, '.php' ) );
+			$class_name = str_replace( '-', '_', $class_name );
+			$class_name = str_replace( 'dropin', 'Dropin', $class_name );
+			$class_name = ucwords( $class_name, '_' );
+
+			// Add full namespace.
+			$class_name = "Simple_History\\Dropins\\{$class_name}";
+
+			$dropins[] = $class_name;
+		}
 
 		/**
 		 * Filter the array with class names of core dropins.
@@ -514,6 +626,7 @@ class Simple_History {
 	/**
 	 * Register a settings tab.
 	 *
+	 * @deprecated 5.7.0 Use Menu_Page class instead. See Message_Control_Module or Failed_Login_Attempts_Settings_Module for examples.
 	 * @param array $arr_tab_settings {
 	 *     An array of default site sign-up variables.
 	 *
@@ -526,23 +639,51 @@ class Simple_History {
 	 * }
 	 */
 	public function register_settings_tab( $arr_tab_settings ) {
-		$arr_tab_settings = wp_parse_args(
-			$arr_tab_settings,
-			[
-				'slug' => null,
-				'parent_slug' => null,
-				'name' => null,
-				'icon' => null,
-				'function' => null,
-				'order' => 10,
-			]
+		_deprecated_function(
+			__METHOD__,
+			'5.7.0',
+			'Menu_Page class. See Message_Control_Module or Failed_Login_Attempts_Settings_Module for examples.'
 		);
 
-		$this->arr_settings_tabs[] = $arr_tab_settings;
+		// This is called early from add-ons, while the new menu manager expects
+		// registration to be called on menu_manager hook.
+		// Also we want to call it after Simple History core has done its init stuff.
+		add_action(
+			'admin_menu',
+			function () use ( $arr_tab_settings ) {
+				// Create new Menu_Page instance using method chaining pattern.
+				$menu_page = ( new Menu_Page() )
+				->set_page_title( $arr_tab_settings['name'] )
+				->set_menu_title( $arr_tab_settings['name'] )
+				->set_menu_slug( $arr_tab_settings['slug'] )
+				->set_callback( $arr_tab_settings['function'] )
+				->set_order( $arr_tab_settings['order'] ?? 10 );
+
+				// Set icon if provided.
+				if ( ! empty( $arr_tab_settings['icon'] ) ) {
+					$menu_page->set_icon( $arr_tab_settings['icon'] );
+				}
+
+				// Set parent.
+				$parent_slug = $arr_tab_settings['parent_slug'] ?? null;
+
+				if ( $parent_slug === null || $parent_slug === 'settings' ) {
+					// In premium and extended settings parent was always "settings".
+					$parent_slug = Setup_Settings_Page::SETTINGS_GENERAL_SUBTAB_SLUG;
+				}
+
+				$menu_page->set_parent( $parent_slug );
+
+				$menu_page->add();
+			},
+			20
+		);
 	}
 
 	/**
 	 * Get the registered settings tabs.
+	 *
+	 * @deprecated 5.7.0 Use Menu_Page class instead. See Message_Control_Module or Failed_Login_Attempts_Settings_Module for examples.
 	 *
 	 * The tabs are ordered by the order key, where higher number means earlier output,
 	 * i.e. the tab is outputted more to the left in the settings page.
@@ -718,7 +859,8 @@ class Simple_History {
 	 * @param object $row Log row object.
 	 * @return string
 	 */
-	private function get_log_row_sender_image_output( $row ) {
+	public function get_log_row_sender_image_output( $row ) {
+		/** @var Loggers\Logger $row_logger */
 		$row_logger = $row->logger;
 		$row->context = isset( $row->context ) && is_array( $row->context ) ? $row->context : array();
 
@@ -835,14 +977,28 @@ class Simple_History {
 			// Div with information about add-ons that can limit the number of login attempts stored.
 			// Only show for SimpleUserLogger and login failed events and if the add-on is not active.
 			$logger = $one_log_row->logger;
-			$is_simple_history_extended_settings_active = Helpers::is_plugin_active( 'simple-history-extended-settings/index.php' );
+
+			$is_simple_history_extended_settings_active = Helpers::is_extended_settings_add_on_active();
+			$is_simple_history_premium_active = Helpers::is_premium_add_on_active();
+
 			if ( $logger === 'SimpleUserLogger' && in_array( $message_key, [ 'user_login_failed', 'user_unknown_login_failed' ], true ) ) {
+
+				$ƒailed_login_attempts_settings_page_url = Helpers::get_settings_page_tab_url( 'failed-login-attempts' );
 
 				if ( $is_simple_history_extended_settings_active ) {
 					// Show link to extended settings settings page if extended settings plugin is active.
 					$occasions_html .= '<div class="SimpleHistoryLogitem__occasionsAddOns">';
 					$occasions_html .= '<p class="SimpleHistoryLogitem__occasionsAddOnsText">';
-					$occasions_html .= '<a href="' . admin_url( 'options-general.php?page=simple_history_settings_menu_slug&selected-sub-tab=failed-login-attempts' ) . '">';
+					$occasions_html .= '<a href="' . esc_url( $ƒailed_login_attempts_settings_page_url ) . '">';
+					$occasions_html .= __( 'Configure failed login attempts', 'simple-history' );
+					$occasions_html .= '</a>';
+					$occasions_html .= '</p>';
+					$occasions_html .= '</div>';
+				} elseif ( $is_simple_history_premium_active ) {
+					// Show link to premium settings page if extended settings plugin is active.
+					$occasions_html .= '<div class="SimpleHistoryLogitem__occasionsAddOns">';
+					$occasions_html .= '<p class="SimpleHistoryLogitem__occasionsAddOnsText">';
+					$occasions_html .= '<a href="' . esc_url( $ƒailed_login_attempts_settings_page_url ) . '">';
 					$occasions_html .= __( 'Configure failed login attempts', 'simple-history' );
 					$occasions_html .= '</a>';
 					$occasions_html .= '</p>';
@@ -851,7 +1007,7 @@ class Simple_History {
 					// Show link to add-on if extended settings plugin is not active.
 					$occasions_html .= '<div class="SimpleHistoryLogitem__occasionsAddOns">';
 					$occasions_html .= '<p class="SimpleHistoryLogitem__occasionsAddOnsText">';
-					$occasions_html .= '<a href="https://simple-history.com/add-ons/extended-settings/?utm_source=wpadmin#limit-number-of-failed-login-attempts" class="sh-ExternalLink" target="_blank">';
+					$occasions_html .= '<a href="https://simple-history.com/add-ons/extended-settings/?utm_source=wordpress_admin&utm_medium=Simple_History&utm_campaign=premium_upsell&utm_content=login-attempts-limit" class="sh-ExternalLink" target="_blank">';
 					$occasions_html .= __( 'Limit logged login attempts', 'simple-history' );
 					$occasions_html .= '</a>';
 					$occasions_html .= '</p>';
@@ -1229,7 +1385,7 @@ class Simple_History {
 	 *
 	 * @param int|null $user_id Id of user to get loggers for. Defaults to current user id.
 	 * @param string   $format format to return loggers in. Default is array. Can also be "sql".
-	 * @return array|string Array or SQL string with loggers that user can read.
+	 * @return array<\Simple_History\Loggers\Simple_Logger>|string Array or SQL string with loggers that user can read.
 	 */
 	public function get_loggers_that_user_can_read( $user_id = null, $format = 'array' ) {
 		$arr_loggers_user_can_view = [];
@@ -1329,7 +1485,7 @@ class Simple_History {
 	 *
 	 * @deprecated 4.8 Use Helpers::get_num_events_last_n_days().
 	 * @param int $period_days Number of days to get events for.
-	 * @return int Number of days.
+	 * @return int
 	 */
 	public function get_num_events_last_n_days( $period_days = 28 ) {
 		_deprecated_function( __METHOD__, '4.8', 'Helpers::get_num_events_last_n_days()' );
@@ -1403,6 +1559,26 @@ class Simple_History {
 
 		// Bail if method name is nothing to act on.
 		if ( ! isset( $methods_mapping[ $name ] ) ) {
+			if ( function_exists( 'wp_trigger_error' ) ) {
+				wp_trigger_error(
+					$name,
+					sprintf(
+						'Call to undefined or deprecated method %s::%s(). This indicates a bug in the calling code.',
+						__CLASS__,
+						$name
+					),
+				);
+			} else {
+				// Fallback for WordPress versions before 6.4.0.
+				error_log(
+					sprintf(
+						'Call to undefined or deprecated method %s::%s(). This indicates a bug in the calling code.',
+						__CLASS__,
+						$name
+					)
+				);
+			}
+
 			return false;
 		}
 
@@ -1417,11 +1593,34 @@ class Simple_History {
 	}
 
 	/**
-	 * Get the URL to the admin page where user views the history feed.
+	 * Get the menu manager class from the menu_service class instance.
 	 *
-	 * @return string URL to admin page, for example http://wordpress-stable.test/wordpress/wp-admin/index.php?page=simple_history_page.
+	 * @return Menu_Manager Menu manager instance or null if menu service is not available.
 	 */
-	public function get_view_history_page_admin_url() {
-		return admin_url( apply_filters( 'simple_history/admin_location', 'index' ) . '.php?page=simple_history_page' );
+	public function get_menu_manager() {
+		/** @var Services\Menu_Service $menu_service */
+		$menu_service = $this->get_service( Services\Menu_Service::class );
+
+		return $menu_service->get_menu_manager();
+	}
+
+	/**
+	 * Register an external service so Simple History knows about it.
+	 * Does not load the service, so file with service class must be loaded already.
+	 *
+	 * @since 4.0
+	 * @param string $serviceClassName Class name of service to register.
+	 */
+	public function register_service( $serviceClassName ) {
+		$this->external_services[] = $serviceClassName;
+	}
+
+	/**
+	 * Get array with classnames of all external services.
+	 *
+	 * @return array
+	 */
+	public function get_external_services() {
+		return $this->external_services;
 	}
 }

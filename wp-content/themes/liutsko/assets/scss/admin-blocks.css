@@ -1,0 +1,14 @@
+html :where(.wp-block) {
+    max-width: 1140px;
+}
+.wp-block .banner-home {
+    background-color: #151542;
+}
+
+.wp-block .banner-home .row1312 .right-content {
+    margin-right: 20px;
+}
+
+.wp-block-acf-table-price-section .tabs__body:first-child {
+    display: block!important;
+}

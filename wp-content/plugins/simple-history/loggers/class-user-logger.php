@@ -94,6 +94,11 @@ class User_Logger extends Logger {
 					'User revoke application password',
 					'simple-history'
 				),
+				'user_admin_page_access_denied' => _x(
+					'Was denied access to admin page "{admin_page}"',
+					'User was denied access to an admin page',
+					'simple-history'
+				),
 			),
 			'labels'      => array(
 				'search' => array(
@@ -129,7 +134,9 @@ class User_Logger extends Logger {
 						_x( 'User application password deletion', 'User logger: search', 'simple-history' ) => array(
 							'user_application_password_revoked',
 						),
-
+						_x( 'Admin page access denied', 'User logger: search', 'simple-history' ) => array(
+							'user_admin_page_access_denied',
+						),
 					),
 				),
 
@@ -144,7 +151,7 @@ class User_Logger extends Logger {
 	 */
 	public function loaded() {
 		// Plain logins and logouts.
-		add_action( 'wp_login', array( $this, 'onWpLogin' ), 10, 2 );
+		add_action( 'wp_login', array( $this, 'on_wp_login' ), 1, 2 );
 		add_action( 'wp_logout', array( $this, 'onWpLogout' ), 10, 1 );
 
 		// Failed login attempt to username that exists.
@@ -183,6 +190,9 @@ class User_Logger extends Logger {
 		add_action( 'wp_create_application_password', array( $this, 'on_action_wp_create_application_password' ), 10, 4 );
 		add_action( 'wp_delete_application_password', array( $this, 'on_action_wp_delete_application_password' ), 10, 2 );
 		// TODO: there is also an action "wp_update_application_password". Used by rest api and fired when a user updates app password there.
+
+		// Admin page access denied.
+		add_action( 'admin_page_access_denied', array( $this, 'on_admin_page_access_denied' ), 10 );
 
 		$this->add_wp_cli_hooks();
 	}
@@ -528,7 +538,6 @@ class User_Logger extends Logger {
 			'edited_user_id' => $user_id,
 			'edited_user_email' => $user_before_update->user_email,
 			'edited_user_login' => $user_before_update->user_login,
-			'server_http_user_agent' => sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ),
 		);
 
 		if ( $password_changed ) {
@@ -670,7 +679,6 @@ class User_Logger extends Logger {
 			'deleted_user_login' => $wp_user_to_delete->user_login,
 			'deleted_user_role' => implode( ', ', $wp_user_to_delete->roles ),
 			'reassign_user_id' => $reassign,
-			'server_http_user_agent' => sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ),
 		);
 
 		$this->notice_message( 'user_deleted', $context );
@@ -750,7 +758,7 @@ class User_Logger extends Logger {
 	 * @param string $user_login Username.
 	 * @param object $user   WP_User object.
 	 */
-	public function onWpLogin( $user_login = null, $user = null ) {
+	public function on_wp_login( $user_login = null, $user = null ) {
 
 		$user_obj = null;
 		$context = array(
@@ -846,7 +854,6 @@ class User_Logger extends Logger {
 			'created_user_url' => $wp_user_added->user_url,
 			'created_user_role' => implode( ', ', $roles ),
 			'send_user_notification' => $send_user_notification,
-			'server_http_user_agent' => sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ),
 		);
 
 		$this->info_message( 'user_created', $context );
@@ -1053,6 +1060,7 @@ class User_Logger extends Logger {
 				),
 			);
 
+			/** @phpstan-ignore requireOnce.fileNotFound */
 			require_once ABSPATH . 'wp-admin/includes/translation-install.php';
 			$translations = wp_get_available_translations();
 
@@ -1134,7 +1142,7 @@ class User_Logger extends Logger {
 					'title' => _x( 'Website', 'User logger', 'simple-history' ),
 				),
 				'send_user_notification' => array(
-					'title' => _x( 'User notification email sent', 'User logger', 'simple-history' ),
+					'title' => _x( 'Send notification', 'User logger', 'simple-history' ),
 				),
 			);
 
@@ -1142,8 +1150,9 @@ class User_Logger extends Logger {
 				if ( isset( $context[ $key ] ) && trim( $context[ $key ] ) ) {
 					if ( 'send_user_notification' == $key ) {
 						if ( (int) $context[ $key ] == 1 ) {
+							// The checkbox for notification was checked.
 							$sent_status = _x(
-								'Yes, email with account details was sent',
+								'Checked',
 								'User logger',
 								'simple-history'
 							);
@@ -1157,7 +1166,7 @@ class User_Logger extends Logger {
                                     <td>%1$s</td>
                                     <td>%2$s</td>
                                 </tr>',
-								_x( 'Notification', 'User logger', 'simple-history' ),
+								$val['title'],
 								sprintf(
 									'<ins class="SimpleHistoryLogitem__keyValueTable__addedThing">%1$s</ins>',
 									esc_html( $sent_status ) // 1
@@ -1213,5 +1222,30 @@ class User_Logger extends Logger {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * Fires when a user is denied access to an admin page due to insufficient capabilities.
+	 */
+	public function on_admin_page_access_denied() {
+		$admin_page = '';
+
+		$admin_page = sanitize_text_field( wp_unslash( $_GET['page'] ?? '' ) );
+
+		// Get the current admin page file.
+		$pagenow = $GLOBALS['pagenow'] ?? '';
+
+		// Construct full page path.
+		$full_page = $pagenow;
+		if ( $admin_page ) {
+			$full_page .= '?page=' . $admin_page;
+		}
+
+		$this->info_message(
+			'user_admin_page_access_denied',
+			[
+				'admin_page' => $full_page,
+			]
+		);
 	}
 }

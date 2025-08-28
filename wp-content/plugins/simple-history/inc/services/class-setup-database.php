@@ -31,6 +31,9 @@ class Setup_Database extends Service {
 		$this->setup_version_1_to_version_2();
 		$this->setup_version_2_to_version_3();
 		$this->setup_version_3_to_version_4();
+		$this->setup_version_4_to_version_5();
+		$this->setup_version_5_to_version_6();
+		$this->setup_version_6_to_version_7();
 	}
 
 	/**
@@ -40,6 +43,16 @@ class Setup_Database extends Service {
 	 */
 	private function get_db_version() {
 		return (int) get_option( 'simple_history_db_version', false );
+	}
+
+	/**
+	 * Update the database version to a new version.
+	 * This is done by updating the option simple_history_db_version.
+	 *
+	 * @param int $new_version The new version to set.
+	 */
+	private function update_db_to_version( $new_version ) {
+		update_option( 'simple_history_db_version', $new_version, true );
 	}
 
 	/**
@@ -59,6 +72,7 @@ class Setup_Database extends Service {
 		global $wpdb;
 		$table_name = $this->simple_history->get_events_table_name();
 
+		/** @phpstan-ignore requireOnce.fileNotFound */
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		// Table creation, used to be in register_activation_hook
@@ -80,12 +94,7 @@ class Setup_Database extends Service {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$wpdb->query( $sql );
 
-		$db_version = 1;
-
-		update_option( 'simple_history_db_version', $db_version );
-
-		// We are not 100% sure that this is a first install,
-		// but it is at least a very old version that is being updated.
+		$this->update_db_to_version( 1 );
 	}
 
 	/**
@@ -118,11 +127,11 @@ class Setup_Database extends Service {
 			$option_value = get_option( $one_option['name'] );
 			if ( false === ( $option_value ) ) {
 				// Value is not set in db, so set it to a default.
-				update_option( $one_option['name'], $one_option['default_value'] );
+				update_option( $one_option['name'], $one_option['default_value'], true );
 			}
 		}
 
-		update_option( 'simple_history_db_version', 2 );
+		$this->update_db_to_version( 2 );
 	}
 
 	/**
@@ -144,6 +153,7 @@ class Setup_Database extends Service {
 		$table_name = $this->simple_history->get_events_table_name();
 		$table_name_contexts = $this->simple_history->get_contexts_table_name();
 
+		/** @phpstan-ignore requireOnce.fileNotFound */
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		// Update old table.
@@ -194,7 +204,7 @@ class Setup_Database extends Service {
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$wpdb->query( $sql );
 
-		update_option( 'simple_history_db_version', 3 );
+		$this->update_db_to_version( 3 );
 
 		// Say welcome, however loggers are not added this early so we need to
 		// use a filter to load it later.
@@ -222,6 +232,7 @@ class Setup_Database extends Service {
 
 		$table_name = $this->simple_history->get_events_table_name();
 
+		/** @phpstan-ignore requireOnce.fileNotFound */
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		// If old columns exist = this is an old install, then modify the columns so we still can keep them
@@ -246,8 +257,72 @@ class Setup_Database extends Service {
 			$wpdb->query( $sql );
 		}
 
-		update_option( 'simple_history_db_version', 4 );
+		$this->update_db_to_version( 4 );
 	}
+
+	/**
+	 * Uppdate from db version 4 to version 5.
+	 *
+	 * Set default values for simple_history_detective_mode_enabled and simple_history_experimental_features_enabled
+	 * so no additional SQL queries are needed.
+	 */
+	private function setup_version_4_to_version_5() {
+		if ( $this->get_db_version() !== 4 ) {
+			return;
+		}
+
+		// Set default value for simple_history_detective_mode_enabled and simple_history_experimental_features_enabled.
+		$default_values = [
+			'simple_history_detective_mode_enabled' => 0,
+			'simple_history_experimental_features_enabled' => 0,
+		];
+
+		foreach ( $default_values as $option_name => $default_value ) {
+			$option_existing_value = get_option( $option_name );
+			$option_value_to_set = $default_value;
+
+			if ( $option_existing_value !== false ) {
+				$option_value_to_set = $option_existing_value;
+			}
+
+			// Re-set (possibly existing) value, but with autoload set to true.
+			update_option( $option_name, $option_value_to_set, true );
+		}
+
+		$this->update_db_to_version( 5 );
+	}
+
+	/**
+	 * Uppdate from db version 5 to version 6.
+	 *
+	 * Set default value for option simple_history_show_in_admin_bar to 1.
+	 */
+	private function setup_version_5_to_version_6() {
+		if ( $this->get_db_version() !== 5 ) {
+			return;
+		}
+
+		// Set default value for simple_history_show_in_admin_bar.
+		update_option( 'simple_history_show_in_admin_bar', 1, true );
+
+		$this->update_db_to_version( 6 );
+	}
+
+	/**
+	 * Update from db version 6 to version 7.
+	 *
+	 * Sets the install date for the plugin.
+	 */
+	private function setup_version_6_to_version_7() {
+		if ( $this->get_db_version() !== 6 ) {
+			return;
+		}
+
+		update_option( 'simple_history_install_date_gmt', gmdate( 'Y-m-d H:i:s' ), false );
+
+		$this->update_db_to_version( 7 );
+	}
+
 
 	/**
 	 * Add welcome messages to the log.
@@ -355,7 +430,7 @@ class Setup_Database extends Service {
 					'Extend Simple History with more features using <a href="%1$s" target="_blank">add-ons</a>.',
 					'simple-history'
 				),
-				esc_url( 'https://simple-history.com/add-ons/?utm_source=wpadmin' )
+				esc_url( 'https://simple-history.com/add-ons/?utm_source=wordpress_admin&utm_medium=Simple_History&utm_campaign=premium_upsell&utm_content=welcome-message' )
 			)
 		);
 

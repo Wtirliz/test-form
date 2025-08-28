@@ -3,7 +3,7 @@
  * The base configuration for WordPress
  *
  * The wp-config.php creation script uses this file during the installation.
- * You don't have to use the web site, you can copy this file to "wp-config.php"
+ * You don't have to use the website, you can copy this file to "wp-config.php"
  * and fill in the values.
  *
  * This file contains the following configurations:
@@ -13,29 +13,26 @@
  * * Database table prefix
  * * ABSPATH
  *
- * @link https://wordpress.org/support/article/editing-wp-config-php/
+ * @link https://developer.wordpress.org/advanced-administration/wordpress/wp-config/
  *
  * @package WordPress
  */
 
-define( 'WP_HOME', 'https://mira.wpwp.dev' );
-define( 'WP_SITEURL', 'https://mira.wpwp.dev' );
-
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'mira_db' );
+define( 'DB_NAME', 'database_name_here' );
 
 /** Database username */
-define( 'DB_USER', 'mira_db' );
+define( 'DB_USER', 'username_here' );
 
 /** Database password */
-define( 'DB_PASSWORD', 'H/]bYaTy9$#PCjbrOls:SpO-^o:1roKb' );
+define( 'DB_PASSWORD', 'password_here' );
 
 /** Database hostname */
 define( 'DB_HOST', 'localhost' );
 
 /** Database charset to use in creating database tables. */
-define( 'DB_CHARSET', 'utf8mb4' );
+define( 'DB_CHARSET', 'utf8' );
 
 /** The database collate type. Don't change this if in doubt. */
 define( 'DB_COLLATE', '' );
@@ -51,14 +48,15 @@ define( 'DB_COLLATE', '' );
  *
  * @since 2.6.0
  */
-define('AUTH_KEY',         'wbA+H,-b[-*=kq!==!#kg_w|ST|B;0Ebp{TX`38o)?KcbV g|2`e4n11f$_~Pfmu');
-define('SECURE_AUTH_KEY',  '|t#PdiGGM%Nm`z;5iiC1U?jk#)+<HZ@ECprUJ!kMRe&u$ !EVu+LIi9|ZVZ]{$S]');
-define('LOGGED_IN_KEY',    '$(V[ET@NWL]:&/eZB+Nxw=..Sl.EKx_4d@{&IcG?Z:y;]X.Pob_!J`Mk)rl|0H83');
-define('NONCE_KEY',        'dj:4#5kG(c,v8 w]2[Ctdz*Mn?;d#]sP|:)w!,zO3sLdaQXI.+5V>>):1L=+O6^^');
-define('AUTH_SALT',        ';C^]=>j:GpH_/~Vb0]zcyYaUP45 ?6R.6!_]|)&*EyW`QhmGxDZ1-`Q-7VN+Q0(]');
-define('SECURE_AUTH_SALT', '(~:D[#CXq+f]W-s8<8Vn6g8wfQs|A+h :hhxLXb:3&+P91&~uQ_4c:fUws)%*UAd');
-define('LOGGED_IN_SALT',   'DJI]4ju&bUx4==Jt7W7jZ?N$j8n?r}|AStw.Vg dWHQ!d4SvWUXd(),;+]!#I|IP');
-define('NONCE_SALT',       'UYQY7tP(h4o|}:cJn4bu^y1}f>f`TSHXo1V0H@#|U_^Eo^[I#gcU+,FdUnFN9A`l');
+define( 'AUTH_KEY',         'put your unique phrase here' );
+define( 'SECURE_AUTH_KEY',  'put your unique phrase here' );
+define( 'LOGGED_IN_KEY',    'put your unique phrase here' );
+define( 'NONCE_KEY',        'put your unique phrase here' );
+define( 'AUTH_SALT',        'put your unique phrase here' );
+define( 'SECURE_AUTH_SALT', 'put your unique phrase here' );
+define( 'LOGGED_IN_SALT',   'put your unique phrase here' );
+define( 'NONCE_SALT',       'put your unique phrase here' );
+
 /**#@-*/
 
 /**
@@ -66,6 +64,12 @@ define('NONCE_SALT',       'UYQY7tP(h4o|}:cJn4bu^y1}f>f`TSHXo1V0H@#|U_^Eo^[I#gcU
  *
  * You can have multiple installations in one database if you give each
  * a unique prefix. Only numbers, letters, and underscores please!
+ *
+ * At the installation time, database tables are created with the specified prefix.
+ * Changing this value after WordPress is installed will make your site think
+ * it has not been installed.
+ *
+ * @link https://developer.wordpress.org/advanced-administration/wordpress/wp-config/#table-prefix
  */
 $table_prefix = 'wp_';
 
@@ -79,7 +83,7 @@ $table_prefix = 'wp_';
  * For information on other constants that can be used for debugging,
  * visit the documentation.
  *
- * @link https://wordpress.org/support/article/debugging-in-wordpress/
+ * @link https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/
  */
 define( 'WP_DEBUG', false );
 
